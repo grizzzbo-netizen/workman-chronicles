@@ -62,7 +62,7 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
   background:radial-gradient(ellipse at 50% 50%, rgba(255,245,215,.8), rgba(255,245,215,0) 60%); animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-6%)} to{transform:translateX(8%)}}
 .reeds{position:fixed; left:0; bottom:0; width:min(240px,40vw); height:60vh; z-index:-1; pointer-events:none}
-.reeds path{transform-origin:bottom center; animation:sway 5s ease-in-out infinite alternate}
+.reeds path{transform-box:view-box; animation:sway 5s ease-in-out infinite alternate}
 .reeds path:nth-child(2){animation-duration:6.5s; animation-delay:-2s}
 .reeds path:nth-child(3){animation-duration:4.2s; animation-delay:-1s}
 @keyframes sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
@@ -79,9 +79,9 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 <div class="shimmer"></div>
 <svg class="reeds" viewBox="0 0 240 360" aria-hidden="true">
   <g fill="none" stroke="#3f6b2e" stroke-width="3" stroke-linecap="round">
-    <path d="M40 360 Q30 200 55 60"/>
-    <path d="M90 360 Q80 190 110 30"/>
-    <path d="M150 360 Q160 200 135 90"/>
+    <path style="transform-origin:40px 360px" d="M40 360 Q30 200 55 60"/>
+    <path style="transform-origin:90px 360px" d="M90 360 Q80 190 110 30"/>
+    <path style="transform-origin:150px 360px" d="M150 360 Q160 200 135 90"/>
   </g>
   <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
 </svg>
