@@ -93,6 +93,16 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 .story-top{background:rgba(246,234,208,.0)}
 
 article.paper{position:relative; margin-top:12px}
+article.paper{
+  background-color:#f3e3bd;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    repeating-linear-gradient(92deg, rgba(120,80,40,0.05) 0px, rgba(120,80,40,0.05) 2px, rgba(255,255,255,0) 2px, rgba(255,255,255,0) 11px),
+    repeating-linear-gradient(3deg, rgba(160,110,50,0.035) 0px, rgba(160,110,50,0.035) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 17px),
+    radial-gradient(ellipse at 30% 20%, rgba(255,250,230,0.5), rgba(255,250,230,0) 60%);
+  box-shadow:inset 0 0 40px rgba(120,70,30,0.18), 0 8px 20px rgba(59,36,18,0.25);
+}
+
 .back{margin-bottom:44px !important}
 .gl{position:absolute; color:var(--lapis); font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; overflow:hidden; white-space:nowrap; pointer-events:none; background:var(--sand); border:2px solid var(--gold)}
 .gl-top,.gl-bottom{left:-8px; right:-8px; height:30px; line-height:30px; font-size:17px; letter-spacing:.25em; display:flex; justify-content:center}
