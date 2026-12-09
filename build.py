@@ -64,9 +64,9 @@ article{background:var(--sand-light); border:3px double var(--gold); border-radi
   padding:40px 46px; box-shadow:0 8px 20px rgba(90,46,22,.2)}
 article h1{font-size:2.2rem; color:var(--deep); text-align:center; margin:0 0 6px}
 article .byline{text-align:center; color:var(--lapis); font-style:italic; margin-bottom:28px}
-article h2{color:var(--terracotta); padding-top:0; margin-top:40px; font-size:1.5rem; text-align:center}
+article h2{color:var(--terracotta); padding-top:0; margin-top:40px; font-size:calc(1.5rem * var(--text-scale,1)); text-align:center}
 article h2::before{content:"\\13002 \\132F9 \\131F3 \\132F9 \\13002"; display:block; font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; color:var(--lapis); font-size:1.4rem; letter-spacing:.35em; margin-bottom:8px}
-article p{font-size:1.1rem; text-indent:1.6em; margin:0 0 1em; text-align:justify}
+article p{font-size:calc(1.1rem * var(--text-scale,1)); text-indent:1.6em; margin:0 0 1em; text-align:justify}
 article p.noindent{text-indent:0}
 .dropcap::first-letter{float:left; font-size:3.8rem; line-height:.9; padding:6px 10px 0 0; color:var(--lapis); font-weight:bold}
 .back{display:inline-block; margin:0 0 18px; color:var(--deep); font-weight:bold; text-decoration:none}
@@ -122,6 +122,30 @@ body.home a, body.home button, body.home .card{cursor:url("data:image/svg+xml;ut
 .bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
 .bm-toast.bm-hide{opacity:0}
 @media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+
+
+.rd-panel{position:fixed; left:14px; bottom:14px; z-index:55; display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--sand-light); border:2px solid var(--gold); border-radius:14px; padding:8px 12px; box-shadow:0 6px 14px rgba(59,36,18,.3); font-family:Georgia,serif; color:var(--deep); max-width:calc(100vw - 150px)}
+.rd-panel .rd-title{font-weight:bold; letter-spacing:.08em; text-transform:uppercase; font-size:.75rem}
+.rd-panel button{font-family:Georgia,serif; font-weight:bold; background:var(--terracotta); color:var(--sand-light); border:none; border-radius:8px; padding:4px 10px; font-size:1rem}
+.rd-panel .rd-size{min-width:44px; text-align:center; font-size:.9rem}
+.rd-panel .rd-label{font-size:.85rem; display:flex; align-items:center; gap:6px}
+.rd-panel select{font-family:Georgia,serif; padding:3px 6px; border-radius:6px; border:1px solid var(--gold); background:#fff8e6; color:var(--ink)}
+html[data-theme=contrast] article.paper{background:#ffffff !important; background-image:none !important; color:#000 !important; box-shadow:0 0 0 3px #000 inset, 0 8px 20px rgba(0,0,0,.2)}
+html[data-theme=contrast] article p, html[data-theme=contrast] article h1, html[data-theme=contrast] article h2, html[data-theme=contrast] article .byline{color:#000 !important; text-shadow:none}
+html[data-theme=contrast] article p{font-weight:500}
+html[data-theme=contrast] article h2{color:#5a0000 !important}
+html[data-theme=contrast] .gl{background:#ffffff !important; color:#000 !important; border-color:#000 !important}
+html[data-theme=sepia] article.paper{background:#efdcaa !important; background-image:none !important; color:#3b2412 !important}
+html[data-theme=sepia] article p{color:#3b2412 !important}
+html[data-theme=sepia] .gl{background:#efdcaa !important}
+html[data-theme=dark] article.paper{background:#2a1d12 !important; background-image:none !important; color:#f3e6c8 !important; box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html[data-theme=dark] article p{color:#f3e6c8 !important}
+html[data-theme=dark] article h1{color:#f3e6c8 !important}
+html[data-theme=dark] article h2{color:#e9b860 !important}
+html[data-theme=dark] article .byline{color:#c9b38a !important}
+html[data-theme=dark] .gl{background:#2a1d12 !important; color:#e9b860 !important; border-color:#c99a2e !important}
+html[data-theme=dark] .back{color:#e9b860 !important}
+@media (max-width:600px){ .rd-panel{left:8px; bottom:auto; top:auto; bottom:70px; max-width:calc(100vw - 16px)} }
 
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
@@ -204,7 +228,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script>' if active == 'story' else ''}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else ''}
 </body></html>
 """
 
