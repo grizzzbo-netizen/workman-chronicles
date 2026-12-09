@@ -91,6 +91,16 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 .panel{background:rgba(246,234,208,.94); border:3px double var(--gold); border-radius:14px; padding:22px 26px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
 .intro{background:rgba(246,234,208,.92); border:3px double var(--gold); border-radius:14px; padding:18px 22px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
 .story-top{background:rgba(246,234,208,.0)}
+
+article.paper{position:relative; margin-top:12px}
+.back{margin-bottom:44px !important}
+.gl{position:absolute; color:var(--lapis); font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; overflow:hidden; white-space:nowrap; pointer-events:none; background:var(--sand); border:2px solid var(--gold)}
+.gl-top,.gl-bottom{left:-8px; right:-8px; height:30px; line-height:30px; font-size:17px; letter-spacing:.25em; display:flex; justify-content:center}
+.gl-top{top:-40px} .gl-bottom{bottom:-40px}
+.gl-left,.gl-right{top:-8px; bottom:-8px; width:30px; font-size:17px; line-height:1.5; writing-mode:vertical-rl; text-align:center; letter-spacing:.25em}
+.gl-left{left:-40px} .gl-right{right:-40px}
+@media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
+
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
@@ -228,9 +238,13 @@ def parse_story(lines, fallback_title):
     return title, byline, blocks
 
 
+GLYPH_ROW = '𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 '
+
 def story_html(title, byline, blocks, prev_link, next_link):
     out = [f'<a class="back" href="../index.html">&larr; Back to all stories</a>']
-    out.append('<article>')
+    out.append('<article class="paper">')
+    out.append(f'<div class="gl gl-top">{GLYPH_ROW}</div><div class="gl gl-bottom">{GLYPH_ROW}</div>')
+    out.append(f'<div class="gl gl-left">{GLYPH_ROW}</div><div class="gl gl-right">{GLYPH_ROW}</div>')
     out.append(f"<h1>{html.escape(title)}</h1>")
     if byline:
         out.append(f'<div class="byline">{html.escape(byline)}</div>')
