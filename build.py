@@ -120,6 +120,7 @@ def make_frieze():
 
 
 
+STORY_PAD_CSS = "main{padding-bottom:75vh}"
 CRICKET_CSS = """
 .cricket-wrap{position:fixed; left:0; top:0; width:70px; height:70px; z-index:-1; pointer-events:none;
   animation: crick-x 26s ease-in-out infinite alternate, crick-y 17s ease-in-out infinite alternate}
@@ -278,7 +279,7 @@ def build():
         body = story_html(s["title"], s["byline"], s["blocks"], prev_l, next_l)
         scene_file = BOOK_SCENES[i] if i < len(BOOK_SCENES) else None
         scene_url = f"../images/{scene_file}" if scene_file else None
-        extra = dict(extra_css=CRICKET_CSS, extra_html=CRICKET_HTML) if i == 3 else {}
+        extra = dict(extra_css=STORY_PAD_CSS + (CRICKET_CSS if i == 3 else ""), extra_html=CRICKET_HTML if i == 3 else "")
         (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url, **extra), encoding="utf-8")
 
     # Home page
