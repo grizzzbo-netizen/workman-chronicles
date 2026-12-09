@@ -43,6 +43,39 @@
     "</select></label>";
   document.body.appendChild(panel);
 
+  // Small tab that opens and closes the panel
+  var tab = document.createElement("button");
+  tab.type = "button";
+  tab.className = "rd-tab";
+  tab.setAttribute("aria-label", "Show or hide reading options");
+  tab.setAttribute("aria-expanded", "true");
+  tab.textContent = "Aa";
+  document.body.appendChild(tab);
+
+  function setOpen(open) {
+    panel.classList.toggle("rd-closed", !open);
+    tab.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tab.addEventListener("click", function () {
+    setOpen(panel.classList.contains("rd-closed"));
+  });
+
+  // Scroll down: tuck the panel away. Scroll up: bring it back.
+  var lastY = window.scrollY;
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (y - lastY > 12) setOpen(false);
+      else if (lastY - y > 12) setOpen(true);
+      if (Math.abs(y - lastY) > 12) lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+  setOpen(true);
+
   document.getElementById("rd-smaller").addEventListener("click", function () {
     prefs.step = Math.max(0, prefs.step - 1); save(); apply();
   });

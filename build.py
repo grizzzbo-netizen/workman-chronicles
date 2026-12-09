@@ -147,6 +147,13 @@ html[data-theme=dark] .gl{background:#2a1d12 !important; color:#e9b860 !importan
 html[data-theme=dark] .back{color:#e9b860 !important}
 @media (max-width:600px){ .rd-panel{left:8px; bottom:auto; top:auto; bottom:70px; max-width:calc(100vw - 16px)} }
 
+
+.rd-panel{transition:transform .35s ease}
+.rd-panel.rd-closed{transform:translateX(calc(-100% - 40px))}
+.rd-tab{position:fixed; left:0; bottom:14px; z-index:56; font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--lapis),#15365f); border:2px solid var(--gold); border-left:none; border-radius:0 12px 12px 0; padding:8px 12px; box-shadow:0 4px 10px rgba(59,36,18,.3)}
+.rd-tab:hover{filter:brightness(1.12)}
+@media (prefers-reduced-motion: reduce){ .rd-panel{transition:none} }
+
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
