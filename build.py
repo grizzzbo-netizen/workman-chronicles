@@ -111,6 +111,16 @@ article.paper{
 .gl-left{left:-40px} .gl-right{right:-40px}
 @media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
 
+
+html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
+a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
+.bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
+.bm-btn:hover{filter:brightness(1.1)}
+.bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
+.bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
+.bm-toast.bm-hide{opacity:0}
+@media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
@@ -192,6 +202,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
+{'<script src="../bookmarks.js" defer></script>' if active == 'story' else ''}
 </body></html>
 """
 
@@ -259,13 +270,16 @@ def story_html(title, byline, blocks, prev_link, next_link):
     if byline:
         out.append(f'<div class="byline">{html.escape(byline)}</div>')
     first_para = True
+    para_no = 0
     for kind, text in blocks:
         if kind == "h2":
             out.append(f"<h2>{html.escape(text)}</h2>")
             first_para = True
         else:
             cls = "dropcap" if first_para else ""
-            out.append(f'<p class="{cls}">{html.escape(text)}</p>' if cls else f"<p>{html.escape(text)}</p>")
+            pid = f' id="p-{para_no}"'
+            para_no += 1
+            out.append(f'<p class="{cls}"{pid}>{html.escape(text)}</p>' if cls else f"<p{pid}>{html.escape(text)}</p>")
             first_para = False
     out.append('<div class="end">&#10086; &#10086; &#10086;</div>')
     out.append("</article>")

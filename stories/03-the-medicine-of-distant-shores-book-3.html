@@ -90,6 +90,16 @@ article.paper{
 .gl-left{left:-40px} .gl-right{right:-40px}
 @media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
 
+
+html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
+a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
+.bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
+.bm-btn:hover{filter:brightness(1.1)}
+.bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
+.bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
+.bm-toast.bm-hide{opacity:0}
+@media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
@@ -160,296 +170,297 @@ main{padding-bottom:75vh}</style>
 <h1>The Medicine of Distant Shores: Book 3</h1>
 <div class="byline">The Workman Family</div>
 <h2>Part One: The Hunt</h2>
-<p class="dropcap">The pre-dawn air carried a chill that would burn away within hours, but for now, Brayden savored the coolness as he checked his bow for the third time. The weapon was simple but well-crafted—acacia wood curved and strung with twisted sinew, arrows tipped with bronze points he&#x27;d traded for during his last copper voyage. Beside him, his four-year-old son Asher clutched a smaller bow, carved specifically for his tiny hands, his face serious with the weight of being included in a man&#x27;s expedition.</p>
-<p>&quot;Remember,&quot; Brayden said quietly, kneeling to his son&#x27;s level, &quot;we move slowly and silently. Gazelle have better eyes than we do, better ears, and they&#x27;re faster than the wind. Our only advantage is patience and planning.&quot;</p>
-<p>&quot;I&#x27;ll be very quiet, Papa,&quot; Asher whispered, his dark eyes wide with earnest determination.</p>
-<p>&quot;I know you will.&quot; Brayden ruffled his son&#x27;s hair, remembering how this same child had caught a scorpion bare-handed to save his brother just weeks ago. Four years old and already showing courage that some men never found.</p>
-<p>&quot;Is everyone ready?&quot; Connor appeared from around Bop&#x27;s modest farmhouse, his own bow slung across his back. At twenty-seven, Brayden&#x27;s younger brother had the lean, muscular build of a man who worked hard for his living—in Connor&#x27;s case, as a stonemason working on the pyramid construction. His hands bore the scars and calluses of his trade, but he handled his hunting bow with practiced ease.</p>
-<p>&quot;Ready as we&#x27;ll be,&quot; Bop confirmed, emerging with his own weapon. At fifty-six, Brayden&#x27;s Dad  moved with the careful deliberation of age, but his eyes were still sharp and his aim still true. &quot;The gazelle have been watering at the oasis northeast of my fields. If we position ourselves correctly, we can take two, maybe three before the herd scatters.&quot;</p>
-<p>&quot;Three would feed both our families for weeks,&quot; Connor said thoughtfully. His wife Briana was perpetually hungry these days—not with child, as they&#x27;d hoped, but simply exhausted from her work as a data collector for the pyramid project. She spent her days in the brutal sun, measuring and recording the placement of every stone, calculating angles and distances with a precision that left her drained by evening. Fresh meat would do her good.</p>
-<p>They set out as the first hint of dawn touched the eastern sky, moving in single file along a well-worn game trail. Brayden led, followed by Asher who stepped carefully in his Dad &#x27;s footprints, then Connor, with Bop bringing up the rear. They carried water skins and a few provisions, but traveled light—if the hunt was successful, they&#x27;d have meat to carry back, and weight would matter then.</p>
-<p>The oasis was perhaps two hours&#x27; walk from Bop&#x27;s farm, a small miracle of green in the desert brown—a spring that never dried even in the harshest seasons, surrounded by date palms and thorny acacia trees. Animals came from miles around to drink there, and hunters who knew its location were blessed with opportunity.</p>
-<p>They reached the oasis as the sun cleared the horizon, the light turning everything golden. Bop pointed silently to a cluster of rocks overlooking the water, and they positioned themselves there, downwind of the oasis, invisible to anything approaching from the desert.</p>
-<p>Then they waited.</p>
-<p>Hunting, Brayden had long ago learned, was mostly waiting. The skill was in the patience, in the ability to remain still when every muscle ached to move, to stay silent when boredom urged you to speak. He glanced at Asher, worried the boy would fidget or grow restless, but his son sat like a small statue, watching the oasis with unwavering attention.</p>
-<p>*He has the patience of his mother,* Brayden thought with a smile, remembering Brooklyn at her basket weaving, her fingers working for hours without complaint, creating beauty through repetitive, meticulous effort.</p>
-<p>The sun climbed higher. A pair of ibis landed at the water&#x27;s edge, drank, and flew away. A family of rock hyrax emerged from crevices in the nearby rocks, chittering to each other before disappearing again. The heat began to build.</p>
-<p>And then, like spirits materializing from the desert shimmer, the gazelle came.</p>
-<p>There were perhaps twenty of them—does and fawns, and three magnificent bucks with horns that curved back in elegant arcs. They approached the water cautiously, pausing frequently to scan for danger, their large eyes missing nothing, their ears swiveling to catch the slightest sound.</p>
-<p>Bop touched Brayden&#x27;s arm and pointed—not at the largest buck, which would be tough and gamey, but at two younger males, their meat more tender, their size still sufficient to feed a family for many days.</p>
-<p>Brayden nodded understanding. He and Connor would each take one. Bop would provide backup if either shot failed.</p>
-<p>They drew their bows with agonizing slowness, the movement so gradual that it registered as nothing more threatening than a branch swaying in the breeze. The gazelle continued to drink, unaware that death waited in the rocks above them.</p>
-<p>Brayden sighted along his arrow, picking his target—a young buck drinking at the far edge of the herd. He could see the animal&#x27;s pulse in its throat, could count its breaths. The distance was perhaps fifty paces, a challenging shot but not impossible. He waited for the moment, that perfect instant when everything aligned.</p>
-<p>It came. The gazelle lifted its head, presenting a clear profile, and Brayden released.</p>
-<p>The arrow flew true, taking the animal in the chest. Connor&#x27;s arrow followed a heartbeat later, dropping a second buck even as the first stumbled. The rest of the herd exploded into motion, scattering in all directions with breathtaking speed, gone in seconds as if they&#x27;d never been there at all.</p>
-<p>&quot;Clean kills,&quot; Bop said with satisfaction, already moving down from the rocks. &quot;Well done, both of you.&quot;</p>
-<p>They reached the fallen gazelle quickly. Both were dead, their suffering ended in moments—the only respectful way to take a life, to make it quick and clean. Brayden whispered a prayer of thanks to the gods for the gift of food, for the success of the hunt, for the skill that had made it possible.</p>
-<p>&quot;Can I help?&quot; Asher asked, watching as his Dad  prepared to field dress the animal.</p>
-<p>&quot;You can,&quot; Brayden said, pulling out his bronze knife. &quot;But you need to understand—this gazelle died so your family can eat. We honor its sacrifice by wasting nothing and being grateful for everything. Can you do that?&quot;</p>
-<p>&quot;Yes, Papa.&quot;</p>
-<p>Brayden showed his son how to dress a kill, explaining each step, teaching the same lessons his own Dad  had taught him. The work was bloody and unglamorous, nothing like the excitement of the hunt itself, but it was necessary. Connor worked on the second gazelle while Bop prepared wooden frames to carry the meat.</p>
-<p>By the time they finished, the sun was approaching its zenith, and they were all covered in blood and sweat. But they had meat—good, clean meat that would feed both families, that could be dried and preserved, that represented successful stewardship of the land and its gifts.</p>
-<p>&quot;You guys rest here through the worst of the heat,&quot; Bop decided, &quot;then head back in late afternoon. No point in trying to carry this load through the midday sun. I&#x27;m going to get a head start and fuel the fires to dry the meat out. Asher is to young to walk in the sun. I&#x27;ll see you guys in a few hours.”</p>
-<p>They moved to the shade of a large acacia tree, sharing water and bread, comfortable in the satisfaction of a hunt well executed. Asher, exhausted from the early morning and the excitement, curled up against his Dad  and fell asleep almost immediately.</p>
-<p>&quot;He did well,&quot; Connor observed, watching his nephew sleep. &quot;Quiet as a tomb for two hours. Not many four-year-olds could manage that.&quot;</p>
-<p>&quot;He&#x27;s special,&quot; Brayden agreed. &quot;All my children are, but Asher has something—a calmness, a focus. He&#x27;ll be good at whatever he chooses to do.&quot;</p>
-<p>&quot;Do you think he&#x27;ll follow you to sea?&quot;</p>
-<p>&quot;Maybe. Or maybe he&#x27;ll farm like Dad , or build like you, or weave like his mother. I just want him to find work that fills his soul, not just his belly.&quot;</p>
-<p>Connor was quiet for a moment, then said, &quot;Briana and I are thinking of moving closer to the pyramid site. There&#x27;s a workers&#x27; village being built, houses for the craftsmen and their families. The pay would be better, and she wouldn&#x27;t have to walk so far each day.&quot;</p>
-<p>&quot;You&#x27;d leave Dad &#x27;s farm?&quot;</p>
-<p>&quot;I&#x27;d visit often,&quot; Connor said. &quot;But I need to build my own life, Brayden. You understand that—you went to sea. I need to do the same, in my own way.&quot;</p>
-<p>Brayden did understand. The pull to forge your own path, to step out from your Dad’s shadow even while respecting everything he&#x27;d taught you—he&#x27;d felt it himself when he&#x27;d first taken to the boats, had seen it in Bop&#x27;s eyes when he&#x27;d announced his intention to be a sailor rather than a farmer.</p>
-<p>&quot;When will you tell Dad?&quot;</p>
-<p>&quot;Soon. Maybe after we get back from this hunt—full bellies and successful kills make everything easier to discuss.&quot;</p>
-<p>They rested through the heat of midday, then began the long walk home as the afternoon shadows stretched long. The meat was heavy, the frames cutting into their shoulders, but it was the good weight of success. Even Asher helped, carrying a small bundle of choice cuts that Brayden had wrapped specifically for him to manage.</p>
-<p>They sang as they walked, work songs and hunting songs, their voices carrying across the empty desert. Brayden felt contentment settle over him like a comfortable cloak. His next copper voyage wasn&#x27;t for another week—plenty of time to help cure and dry this meat, to spend time with his family, to simply be present in their lives rather than absent on the Red Sea.</p>
-<p>The sun was approaching the western horizon when they finally saw Bop&#x27;s farmhouse in the distance, its familiar outline a welcome sight. But as they drew closer, Brayden noticed something wrong.</p>
-<p>The door stood open, unusual this late in the day when the evening insects would be seeking entry. No smoke rose from the cooking fire. And most telling—there was no one outside to greet them, no children running to meet them, no wives eager to see their husbands and the results of the hunt.</p>
-<p>&quot;Something&#x27;s not right,&quot; Connor said, voicing what they were all thinking.</p>
-<p>They quickened their pace, the joy of the hunt evaporating into worry. Brayden reached the house first, calling out, &quot;Brooklyn? We&#x27;re home!&quot;</p>
-<p>No answer came, and the silence felt heavy, ominous.</p>
-<p>He stepped through the door and stopped, his blood turning cold.</p>
+<p class="dropcap" id="p-0">The pre-dawn air carried a chill that would burn away within hours, but for now, Brayden savored the coolness as he checked his bow for the third time. The weapon was simple but well-crafted—acacia wood curved and strung with twisted sinew, arrows tipped with bronze points he&#x27;d traded for during his last copper voyage. Beside him, his four-year-old son Asher clutched a smaller bow, carved specifically for his tiny hands, his face serious with the weight of being included in a man&#x27;s expedition.</p>
+<p id="p-1">&quot;Remember,&quot; Brayden said quietly, kneeling to his son&#x27;s level, &quot;we move slowly and silently. Gazelle have better eyes than we do, better ears, and they&#x27;re faster than the wind. Our only advantage is patience and planning.&quot;</p>
+<p id="p-2">&quot;I&#x27;ll be very quiet, Papa,&quot; Asher whispered, his dark eyes wide with earnest determination.</p>
+<p id="p-3">&quot;I know you will.&quot; Brayden ruffled his son&#x27;s hair, remembering how this same child had caught a scorpion bare-handed to save his brother just weeks ago. Four years old and already showing courage that some men never found.</p>
+<p id="p-4">&quot;Is everyone ready?&quot; Connor appeared from around Bop&#x27;s modest farmhouse, his own bow slung across his back. At twenty-seven, Brayden&#x27;s younger brother had the lean, muscular build of a man who worked hard for his living—in Connor&#x27;s case, as a stonemason working on the pyramid construction. His hands bore the scars and calluses of his trade, but he handled his hunting bow with practiced ease.</p>
+<p id="p-5">&quot;Ready as we&#x27;ll be,&quot; Bop confirmed, emerging with his own weapon. At fifty-six, Brayden&#x27;s Dad  moved with the careful deliberation of age, but his eyes were still sharp and his aim still true. &quot;The gazelle have been watering at the oasis northeast of my fields. If we position ourselves correctly, we can take two, maybe three before the herd scatters.&quot;</p>
+<p id="p-6">&quot;Three would feed both our families for weeks,&quot; Connor said thoughtfully. His wife Briana was perpetually hungry these days—not with child, as they&#x27;d hoped, but simply exhausted from her work as a data collector for the pyramid project. She spent her days in the brutal sun, measuring and recording the placement of every stone, calculating angles and distances with a precision that left her drained by evening. Fresh meat would do her good.</p>
+<p id="p-7">They set out as the first hint of dawn touched the eastern sky, moving in single file along a well-worn game trail. Brayden led, followed by Asher who stepped carefully in his Dad &#x27;s footprints, then Connor, with Bop bringing up the rear. They carried water skins and a few provisions, but traveled light—if the hunt was successful, they&#x27;d have meat to carry back, and weight would matter then.</p>
+<p id="p-8">The oasis was perhaps two hours&#x27; walk from Bop&#x27;s farm, a small miracle of green in the desert brown—a spring that never dried even in the harshest seasons, surrounded by date palms and thorny acacia trees. Animals came from miles around to drink there, and hunters who knew its location were blessed with opportunity.</p>
+<p id="p-9">They reached the oasis as the sun cleared the horizon, the light turning everything golden. Bop pointed silently to a cluster of rocks overlooking the water, and they positioned themselves there, downwind of the oasis, invisible to anything approaching from the desert.</p>
+<p id="p-10">Then they waited.</p>
+<p id="p-11">Hunting, Brayden had long ago learned, was mostly waiting. The skill was in the patience, in the ability to remain still when every muscle ached to move, to stay silent when boredom urged you to speak. He glanced at Asher, worried the boy would fidget or grow restless, but his son sat like a small statue, watching the oasis with unwavering attention.</p>
+<p id="p-12">*He has the patience of his mother,* Brayden thought with a smile, remembering Brooklyn at her basket weaving, her fingers working for hours without complaint, creating beauty through repetitive, meticulous effort.</p>
+<p id="p-13">The sun climbed higher. A pair of ibis landed at the water&#x27;s edge, drank, and flew away. A family of rock hyrax emerged from crevices in the nearby rocks, chittering to each other before disappearing again. The heat began to build.</p>
+<p id="p-14">And then, like spirits materializing from the desert shimmer, the gazelle came.</p>
+<p id="p-15">There were perhaps twenty of them—does and fawns, and three magnificent bucks with horns that curved back in elegant arcs. They approached the water cautiously, pausing frequently to scan for danger, their large eyes missing nothing, their ears swiveling to catch the slightest sound.</p>
+<p id="p-16">Bop touched Brayden&#x27;s arm and pointed—not at the largest buck, which would be tough and gamey, but at two younger males, their meat more tender, their size still sufficient to feed a family for many days.</p>
+<p id="p-17">Brayden nodded understanding. He and Connor would each take one. Bop would provide backup if either shot failed.</p>
+<p id="p-18">They drew their bows with agonizing slowness, the movement so gradual that it registered as nothing more threatening than a branch swaying in the breeze. The gazelle continued to drink, unaware that death waited in the rocks above them.</p>
+<p id="p-19">Brayden sighted along his arrow, picking his target—a young buck drinking at the far edge of the herd. He could see the animal&#x27;s pulse in its throat, could count its breaths. The distance was perhaps fifty paces, a challenging shot but not impossible. He waited for the moment, that perfect instant when everything aligned.</p>
+<p id="p-20">It came. The gazelle lifted its head, presenting a clear profile, and Brayden released.</p>
+<p id="p-21">The arrow flew true, taking the animal in the chest. Connor&#x27;s arrow followed a heartbeat later, dropping a second buck even as the first stumbled. The rest of the herd exploded into motion, scattering in all directions with breathtaking speed, gone in seconds as if they&#x27;d never been there at all.</p>
+<p id="p-22">&quot;Clean kills,&quot; Bop said with satisfaction, already moving down from the rocks. &quot;Well done, both of you.&quot;</p>
+<p id="p-23">They reached the fallen gazelle quickly. Both were dead, their suffering ended in moments—the only respectful way to take a life, to make it quick and clean. Brayden whispered a prayer of thanks to the gods for the gift of food, for the success of the hunt, for the skill that had made it possible.</p>
+<p id="p-24">&quot;Can I help?&quot; Asher asked, watching as his Dad  prepared to field dress the animal.</p>
+<p id="p-25">&quot;You can,&quot; Brayden said, pulling out his bronze knife. &quot;But you need to understand—this gazelle died so your family can eat. We honor its sacrifice by wasting nothing and being grateful for everything. Can you do that?&quot;</p>
+<p id="p-26">&quot;Yes, Papa.&quot;</p>
+<p id="p-27">Brayden showed his son how to dress a kill, explaining each step, teaching the same lessons his own Dad  had taught him. The work was bloody and unglamorous, nothing like the excitement of the hunt itself, but it was necessary. Connor worked on the second gazelle while Bop prepared wooden frames to carry the meat.</p>
+<p id="p-28">By the time they finished, the sun was approaching its zenith, and they were all covered in blood and sweat. But they had meat—good, clean meat that would feed both families, that could be dried and preserved, that represented successful stewardship of the land and its gifts.</p>
+<p id="p-29">&quot;You guys rest here through the worst of the heat,&quot; Bop decided, &quot;then head back in late afternoon. No point in trying to carry this load through the midday sun. I&#x27;m going to get a head start and fuel the fires to dry the meat out. Asher is to young to walk in the sun. I&#x27;ll see you guys in a few hours.”</p>
+<p id="p-30">They moved to the shade of a large acacia tree, sharing water and bread, comfortable in the satisfaction of a hunt well executed. Asher, exhausted from the early morning and the excitement, curled up against his Dad  and fell asleep almost immediately.</p>
+<p id="p-31">&quot;He did well,&quot; Connor observed, watching his nephew sleep. &quot;Quiet as a tomb for two hours. Not many four-year-olds could manage that.&quot;</p>
+<p id="p-32">&quot;He&#x27;s special,&quot; Brayden agreed. &quot;All my children are, but Asher has something—a calmness, a focus. He&#x27;ll be good at whatever he chooses to do.&quot;</p>
+<p id="p-33">&quot;Do you think he&#x27;ll follow you to sea?&quot;</p>
+<p id="p-34">&quot;Maybe. Or maybe he&#x27;ll farm like Dad , or build like you, or weave like his mother. I just want him to find work that fills his soul, not just his belly.&quot;</p>
+<p id="p-35">Connor was quiet for a moment, then said, &quot;Briana and I are thinking of moving closer to the pyramid site. There&#x27;s a workers&#x27; village being built, houses for the craftsmen and their families. The pay would be better, and she wouldn&#x27;t have to walk so far each day.&quot;</p>
+<p id="p-36">&quot;You&#x27;d leave Dad &#x27;s farm?&quot;</p>
+<p id="p-37">&quot;I&#x27;d visit often,&quot; Connor said. &quot;But I need to build my own life, Brayden. You understand that—you went to sea. I need to do the same, in my own way.&quot;</p>
+<p id="p-38">Brayden did understand. The pull to forge your own path, to step out from your Dad’s shadow even while respecting everything he&#x27;d taught you—he&#x27;d felt it himself when he&#x27;d first taken to the boats, had seen it in Bop&#x27;s eyes when he&#x27;d announced his intention to be a sailor rather than a farmer.</p>
+<p id="p-39">&quot;When will you tell Dad?&quot;</p>
+<p id="p-40">&quot;Soon. Maybe after we get back from this hunt—full bellies and successful kills make everything easier to discuss.&quot;</p>
+<p id="p-41">They rested through the heat of midday, then began the long walk home as the afternoon shadows stretched long. The meat was heavy, the frames cutting into their shoulders, but it was the good weight of success. Even Asher helped, carrying a small bundle of choice cuts that Brayden had wrapped specifically for him to manage.</p>
+<p id="p-42">They sang as they walked, work songs and hunting songs, their voices carrying across the empty desert. Brayden felt contentment settle over him like a comfortable cloak. His next copper voyage wasn&#x27;t for another week—plenty of time to help cure and dry this meat, to spend time with his family, to simply be present in their lives rather than absent on the Red Sea.</p>
+<p id="p-43">The sun was approaching the western horizon when they finally saw Bop&#x27;s farmhouse in the distance, its familiar outline a welcome sight. But as they drew closer, Brayden noticed something wrong.</p>
+<p id="p-44">The door stood open, unusual this late in the day when the evening insects would be seeking entry. No smoke rose from the cooking fire. And most telling—there was no one outside to greet them, no children running to meet them, no wives eager to see their husbands and the results of the hunt.</p>
+<p id="p-45">&quot;Something&#x27;s not right,&quot; Connor said, voicing what they were all thinking.</p>
+<p id="p-46">They quickened their pace, the joy of the hunt evaporating into worry. Brayden reached the house first, calling out, &quot;Brooklyn? We&#x27;re home!&quot;</p>
+<p id="p-47">No answer came, and the silence felt heavy, ominous.</p>
+<p id="p-48">He stepped through the door and stopped, his blood turning cold.</p>
 <h2>Part Two: The Sickness</h2>
-<p class="dropcap">Brooklyn lay on her sleeping mat, her skin flushed with fever, her breathing shallow and rapid. Beside her, Paisley curled in a small ball, whimpering in her sleep. Across the room, he could see Teal&#x27;c, usually so active and energetic, lying still and sick. And baby Hattie—seven months old and the light of his life—cried weakly from her basket, a pitiful sound that spoke of illness and discomfort.</p>
-<p>&quot;Brooklyn,&quot; Brayden knelt beside his wife, touching her forehead. She was burning up, the heat radiating from her skin like a kiln. &quot;Brooklyn, can you hear me?&quot;</p>
-<p>Her eyes fluttered open, unfocused. &quot;Brayden? You&#x27;re back. The children... all sick. This morning... we were fine. Then...&quot;</p>
-<p>Her words trailed off as another fit of coughing seized her, harsh and rattling.</p>
-<p>Connor appeared in the doorway, his face pale. &quot;Briana is the same. And I just checked on Mom—she&#x27;s sick too. All of them, Brayden. All the women and children.&quot;</p>
-<p>&quot;But not Dad ?&quot;</p>
-<p>&quot;I&#x27;m well enough,&quot; Bop said, entering the house with deliberate calm despite the worry clear in his eyes. &quot;And you three seem unaffected. Whatever this is, it came on fast. They were fine when you left this morning. By midday, Munga had a fever. She sent me to check on Brooklyn and found the same here. I&#x27;ve been trying to keep them cool, give them water, but...&quot;</p>
-<p>He didn&#x27;t finish the sentence, didn&#x27;t need to. They all knew that illness in Egypt could kill quickly, especially the young and old. Disease was no respecter of persons—it took pharaohs and farmers alike.</p>
-<p>&quot;What are the symptoms?&quot; Brayden asked, forcing himself into the practical mindset that served him in storms at sea. Panic helped no one.</p>
-<p>&quot;Fever, cough, weakness,&quot; Bop listed. &quot;Some have rashes on their arms and chests. None of them can keep down food, though I&#x27;ve managed to get them to take water.&quot;</p>
-<p>Brayden moved through the house, checking each patient. Teal&#x27;c burned with fever but was conscious, his eyes following his Dad  with frightened awareness. Paisley seemed worse, barely responsive, her small body limp with illness. And Hattie—his baby, so tiny and vulnerable—felt like she was on fire, her weak cries breaking his heart.</p>
-<p>&quot;We need a physician,&quot; Connor said. &quot;Someone who knows what this is and how to treat it.&quot;</p>
-<p>&quot;The nearest physician is in Thebes proper, two hours&#x27; walk,&quot; Bop said. &quot;I was about to go when I heard you returning.&quot;</p>
-<p>&quot;I&#x27;ll go,&quot; Connor volunteered immediately. &quot;I&#x27;m faster than either of you, and you need to be with your families.&quot;</p>
-<p>He was gone before Brayden could object, racing into the gathering dusk with the desperation of a man whose wife lay sick and helpless.</p>
-<p>Brayden spent the next hours doing what little he could—cooling fevered skin with damp cloths, coaxing water past parched lips, holding his children when they cried, whispering reassurances he wasn&#x27;t sure he believed. Across the compound, Bop did the same for Munga and Briana, moving between the two houses with steady determination despite his own exhaustion and fear.</p>
-<p>Night fell, and still Connor hadn&#x27;t returned. Brayden tried not to imagine the worst—his brother injured, unable to find help, lost in the dark. He focused instead on Hattie, who seemed to be weakening with each passing hour, her cries growing fainter, her fever refusing to break despite his best efforts.</p>
-<p>&quot;Please,&quot; he whispered to whatever gods might be listening. &quot;Please don&#x27;t take her. Take anything else, but not her. Not my children.&quot;</p>
-<p>It was nearly midnight when Connor finally returned, and he wasn&#x27;t alone. A priest-physician from the temple accompanied him—an older man named Khaemwaset, respected for his knowledge of healing arts.</p>
-<p>The physician examined each patient methodically, asking questions, checking symptoms, his face growing grimmer with each assessment.</p>
-<p>Finally, he stood and faced Brayden, Bop, and Connor.</p>
-<p>&quot;It&#x27;s a known illness,&quot; he said without preamble. &quot;We call it the Red Fever because of the rash. It comes on suddenly and burns through families like wildfire. Most who contract it recover, but the very young and very old are at risk.&quot;</p>
-<p>&quot;Most recover?&quot; Brayden seized on that word like a drowning man grabbing a rope. &quot;Then there&#x27;s treatment?&quot;</p>
-<p>&quot;There is,&quot; Khaemwaset said carefully, &quot;but not here. The medicine required is made from a rare herb that grows only on Crete. Some physicians there have learned to prepare it properly. Without it, the fever must run its course—perhaps five days, perhaps seven. With it, recovery begins within a day.&quot;</p>
-<p>&quot;Crete,&quot; Brayden said flatly. &quot;That&#x27;s a week&#x27;s voyage, at least.&quot;</p>
-<p>&quot;More like eight or nine days with variable winds,&quot; the physician confirmed. &quot;I understand you&#x27;re a sailor who crosses the Red Sea. The Mediterranean to Crete would be longer but not impossible.&quot;</p>
-<p>Brayden looked at his family—Brooklyn, unconscious now, her breath coming in shallow gasps. Teal&#x27;c, trying to be brave but clearly terrified. Paisley, so still she barely seemed alive. And Hattie, his baby, fighting a battle her tiny body might not be strong enough to win.</p>
-<p>&quot;My brother lives on Crete,&quot; he said slowly, the plan forming even as he spoke. &quot;Ryley. He&#x27;s a physician there, part of the Minoan court. If anyone has this medicine, it would be him.&quot;</p>
-<p>&quot;Then you have a better chance than most,&quot; Khaemwaset said. &quot;I&#x27;ll give you detailed descriptions of the medicine and how it should be prepared. But Brayden—you must understand. Even with the medicine, there are no guarantees. And eight days is a long time to leave sick family members.&quot;</p>
-<p>&quot;I can care for them,&quot; Bop said firmly. &quot;I&#x27;m strong enough, and the physician can instruct me on what to do. You go, son. Bring back the medicine. It&#x27;s their only real hope.&quot;</p>
-<p>Brayden wanted to argue, wanted to say he couldn&#x27;t leave his sick wife and children, that his place was here. But he looked at Hattie&#x27;s flushed face and knew that staying was just another way of failing them. The medicine was on Crete. His brother was on Crete. And he was perhaps the only man in this region capable of sailing there and back quickly enough to matter.</p>
-<p>&quot;Connor,&quot; he said, &quot;will you come with me? I need a crew, and I trust you more than anyone.&quot;</p>
-<p>&quot;Briana—&quot; Connor started, looking torn.</p>
-<p>&quot;Is in the same danger as the rest,&quot; Brayden finished gently. &quot;We save them all, or we save none. Your choice.&quot;</p>
-<p>Connor&#x27;s jaw tightened, but he nodded. &quot;I&#x27;ll come. When do we leave?&quot;</p>
-<p>&quot;Before dawn. We&#x27;ll need supplies for the journey, and I need to prepare my boat.&quot; He turned to Khaemwaset. &quot;You&#x27;ll stay here? Help my Dad  care for them?&quot;</p>
-<p>&quot;I&#x27;ll stay as long as needed,&quot; the physician promised. &quot;I&#x27;ll do everything in my power to keep them alive until you return.&quot;</p>
-<p>It wasn&#x27;t a guarantee, but it was all they had.</p>
-<p>Brayden spent what remained of the night preparing for the voyage—checking his boat&#x27;s rigging, loading supplies, consulting charts and star maps for the Mediterranean route. But he made time to sit with each family member, to speak to them even though most were too fevered to truly hear.</p>
-<p>To Brooklyn, he said, &quot;I&#x27;m going to save you. I&#x27;m going to Crete to get medicine, and I&#x27;m coming back. You hold on, you fight. For me, for the children. You hold on.&quot;</p>
-<p>To Teal&#x27;c: &quot;You&#x27;re the bravest boy I know. I need you to be brave a little longer. Help Bop  with your sisters. Can you do that?&quot;</p>
-<p>To Paisley: &quot;My little weaver, my clever girl. You survived the tomb, you can survive this. Keep breathing, keep fighting.&quot;</p>
-<p>And to Hattie, he whispered promises and prayers, holding her tiny hot body against his chest, feeling each fragile breath like a gift he didn&#x27;t deserve.</p>
-<p>As dawn approached, he found Asher sleeping curled up next to Teal&#x27;c&#x27;s sickbed, having refused to leave his brother despite Bop&#x27;s attempts to move him to a safer distance.</p>
-<p>&quot;Asher,&quot; Brayden shook his son gently. &quot;Wake up.&quot;</p>
-<p>The four-year-old&#x27;s eyes opened, and Brayden saw worry there that no child should have to carry.</p>
-<p>&quot;Is everyone going to die?&quot; Asher asked in a small voice.</p>
-<p>&quot;No,&quot; Brayden said firmly. &quot;No one is going to die. But I need your help to make sure of that. I need you to come with me on a voyage.&quot;</p>
-<p>&quot;To get medicine?&quot;</p>
-<p>&quot;Yes. To Crete, to see your Uncle Ryley. Can you be brave enough for that?&quot;</p>
-<p>Asher looked at his sick brother, at his sick sisters, and nodded. &quot;I can be brave.&quot;</p>
-<p>&quot;I know you can,&quot; Brayden said, pulling his son close. &quot;You&#x27;re my brave boy.&quot;</p>
+<p class="dropcap" id="p-49">Brooklyn lay on her sleeping mat, her skin flushed with fever, her breathing shallow and rapid. Beside her, Paisley curled in a small ball, whimpering in her sleep. Across the room, he could see Teal&#x27;c, usually so active and energetic, lying still and sick. And baby Hattie—seven months old and the light of his life—cried weakly from her basket, a pitiful sound that spoke of illness and discomfort.</p>
+<p id="p-50">&quot;Brooklyn,&quot; Brayden knelt beside his wife, touching her forehead. She was burning up, the heat radiating from her skin like a kiln. &quot;Brooklyn, can you hear me?&quot;</p>
+<p id="p-51">Her eyes fluttered open, unfocused. &quot;Brayden? You&#x27;re back. The children... all sick. This morning... we were fine. Then...&quot;</p>
+<p id="p-52">Her words trailed off as another fit of coughing seized her, harsh and rattling.</p>
+<p id="p-53">Connor appeared in the doorway, his face pale. &quot;Briana is the same. And I just checked on Mom—she&#x27;s sick too. All of them, Brayden. All the women and children.&quot;</p>
+<p id="p-54">&quot;But not Dad ?&quot;</p>
+<p id="p-55">&quot;I&#x27;m well enough,&quot; Bop said, entering the house with deliberate calm despite the worry clear in his eyes. &quot;And you three seem unaffected. Whatever this is, it came on fast. They were fine when you left this morning. By midday, Munga had a fever. She sent me to check on Brooklyn and found the same here. I&#x27;ve been trying to keep them cool, give them water, but...&quot;</p>
+<p id="p-56">He didn&#x27;t finish the sentence, didn&#x27;t need to. They all knew that illness in Egypt could kill quickly, especially the young and old. Disease was no respecter of persons—it took pharaohs and farmers alike.</p>
+<p id="p-57">&quot;What are the symptoms?&quot; Brayden asked, forcing himself into the practical mindset that served him in storms at sea. Panic helped no one.</p>
+<p id="p-58">&quot;Fever, cough, weakness,&quot; Bop listed. &quot;Some have rashes on their arms and chests. None of them can keep down food, though I&#x27;ve managed to get them to take water.&quot;</p>
+<p id="p-59">Brayden moved through the house, checking each patient. Teal&#x27;c burned with fever but was conscious, his eyes following his Dad  with frightened awareness. Paisley seemed worse, barely responsive, her small body limp with illness. And Hattie—his baby, so tiny and vulnerable—felt like she was on fire, her weak cries breaking his heart.</p>
+<p id="p-60">&quot;We need a physician,&quot; Connor said. &quot;Someone who knows what this is and how to treat it.&quot;</p>
+<p id="p-61">&quot;The nearest physician is in Thebes proper, two hours&#x27; walk,&quot; Bop said. &quot;I was about to go when I heard you returning.&quot;</p>
+<p id="p-62">&quot;I&#x27;ll go,&quot; Connor volunteered immediately. &quot;I&#x27;m faster than either of you, and you need to be with your families.&quot;</p>
+<p id="p-63">He was gone before Brayden could object, racing into the gathering dusk with the desperation of a man whose wife lay sick and helpless.</p>
+<p id="p-64">Brayden spent the next hours doing what little he could—cooling fevered skin with damp cloths, coaxing water past parched lips, holding his children when they cried, whispering reassurances he wasn&#x27;t sure he believed. Across the compound, Bop did the same for Munga and Briana, moving between the two houses with steady determination despite his own exhaustion and fear.</p>
+<p id="p-65">Night fell, and still Connor hadn&#x27;t returned. Brayden tried not to imagine the worst—his brother injured, unable to find help, lost in the dark. He focused instead on Hattie, who seemed to be weakening with each passing hour, her cries growing fainter, her fever refusing to break despite his best efforts.</p>
+<p id="p-66">&quot;Please,&quot; he whispered to whatever gods might be listening. &quot;Please don&#x27;t take her. Take anything else, but not her. Not my children.&quot;</p>
+<p id="p-67">It was nearly midnight when Connor finally returned, and he wasn&#x27;t alone. A priest-physician from the temple accompanied him—an older man named Khaemwaset, respected for his knowledge of healing arts.</p>
+<p id="p-68">The physician examined each patient methodically, asking questions, checking symptoms, his face growing grimmer with each assessment.</p>
+<p id="p-69">Finally, he stood and faced Brayden, Bop, and Connor.</p>
+<p id="p-70">&quot;It&#x27;s a known illness,&quot; he said without preamble. &quot;We call it the Red Fever because of the rash. It comes on suddenly and burns through families like wildfire. Most who contract it recover, but the very young and very old are at risk.&quot;</p>
+<p id="p-71">&quot;Most recover?&quot; Brayden seized on that word like a drowning man grabbing a rope. &quot;Then there&#x27;s treatment?&quot;</p>
+<p id="p-72">&quot;There is,&quot; Khaemwaset said carefully, &quot;but not here. The medicine required is made from a rare herb that grows only on Crete. Some physicians there have learned to prepare it properly. Without it, the fever must run its course—perhaps five days, perhaps seven. With it, recovery begins within a day.&quot;</p>
+<p id="p-73">&quot;Crete,&quot; Brayden said flatly. &quot;That&#x27;s a week&#x27;s voyage, at least.&quot;</p>
+<p id="p-74">&quot;More like eight or nine days with variable winds,&quot; the physician confirmed. &quot;I understand you&#x27;re a sailor who crosses the Red Sea. The Mediterranean to Crete would be longer but not impossible.&quot;</p>
+<p id="p-75">Brayden looked at his family—Brooklyn, unconscious now, her breath coming in shallow gasps. Teal&#x27;c, trying to be brave but clearly terrified. Paisley, so still she barely seemed alive. And Hattie, his baby, fighting a battle her tiny body might not be strong enough to win.</p>
+<p id="p-76">&quot;My brother lives on Crete,&quot; he said slowly, the plan forming even as he spoke. &quot;Ryley. He&#x27;s a physician there, part of the Minoan court. If anyone has this medicine, it would be him.&quot;</p>
+<p id="p-77">&quot;Then you have a better chance than most,&quot; Khaemwaset said. &quot;I&#x27;ll give you detailed descriptions of the medicine and how it should be prepared. But Brayden—you must understand. Even with the medicine, there are no guarantees. And eight days is a long time to leave sick family members.&quot;</p>
+<p id="p-78">&quot;I can care for them,&quot; Bop said firmly. &quot;I&#x27;m strong enough, and the physician can instruct me on what to do. You go, son. Bring back the medicine. It&#x27;s their only real hope.&quot;</p>
+<p id="p-79">Brayden wanted to argue, wanted to say he couldn&#x27;t leave his sick wife and children, that his place was here. But he looked at Hattie&#x27;s flushed face and knew that staying was just another way of failing them. The medicine was on Crete. His brother was on Crete. And he was perhaps the only man in this region capable of sailing there and back quickly enough to matter.</p>
+<p id="p-80">&quot;Connor,&quot; he said, &quot;will you come with me? I need a crew, and I trust you more than anyone.&quot;</p>
+<p id="p-81">&quot;Briana—&quot; Connor started, looking torn.</p>
+<p id="p-82">&quot;Is in the same danger as the rest,&quot; Brayden finished gently. &quot;We save them all, or we save none. Your choice.&quot;</p>
+<p id="p-83">Connor&#x27;s jaw tightened, but he nodded. &quot;I&#x27;ll come. When do we leave?&quot;</p>
+<p id="p-84">&quot;Before dawn. We&#x27;ll need supplies for the journey, and I need to prepare my boat.&quot; He turned to Khaemwaset. &quot;You&#x27;ll stay here? Help my Dad  care for them?&quot;</p>
+<p id="p-85">&quot;I&#x27;ll stay as long as needed,&quot; the physician promised. &quot;I&#x27;ll do everything in my power to keep them alive until you return.&quot;</p>
+<p id="p-86">It wasn&#x27;t a guarantee, but it was all they had.</p>
+<p id="p-87">Brayden spent what remained of the night preparing for the voyage—checking his boat&#x27;s rigging, loading supplies, consulting charts and star maps for the Mediterranean route. But he made time to sit with each family member, to speak to them even though most were too fevered to truly hear.</p>
+<p id="p-88">To Brooklyn, he said, &quot;I&#x27;m going to save you. I&#x27;m going to Crete to get medicine, and I&#x27;m coming back. You hold on, you fight. For me, for the children. You hold on.&quot;</p>
+<p id="p-89">To Teal&#x27;c: &quot;You&#x27;re the bravest boy I know. I need you to be brave a little longer. Help Bop  with your sisters. Can you do that?&quot;</p>
+<p id="p-90">To Paisley: &quot;My little weaver, my clever girl. You survived the tomb, you can survive this. Keep breathing, keep fighting.&quot;</p>
+<p id="p-91">And to Hattie, he whispered promises and prayers, holding her tiny hot body against his chest, feeling each fragile breath like a gift he didn&#x27;t deserve.</p>
+<p id="p-92">As dawn approached, he found Asher sleeping curled up next to Teal&#x27;c&#x27;s sickbed, having refused to leave his brother despite Bop&#x27;s attempts to move him to a safer distance.</p>
+<p id="p-93">&quot;Asher,&quot; Brayden shook his son gently. &quot;Wake up.&quot;</p>
+<p id="p-94">The four-year-old&#x27;s eyes opened, and Brayden saw worry there that no child should have to carry.</p>
+<p id="p-95">&quot;Is everyone going to die?&quot; Asher asked in a small voice.</p>
+<p id="p-96">&quot;No,&quot; Brayden said firmly. &quot;No one is going to die. But I need your help to make sure of that. I need you to come with me on a voyage.&quot;</p>
+<p id="p-97">&quot;To get medicine?&quot;</p>
+<p id="p-98">&quot;Yes. To Crete, to see your Uncle Ryley. Can you be brave enough for that?&quot;</p>
+<p id="p-99">Asher looked at his sick brother, at his sick sisters, and nodded. &quot;I can be brave.&quot;</p>
+<p id="p-100">&quot;I know you can,&quot; Brayden said, pulling his son close. &quot;You&#x27;re my brave boy.&quot;</p>
 <h2>Part Three: The Voyage Begins</h2>
-<p class="dropcap">They left as the sun broke over the horizon, Brayden&#x27;s sailing vessel cutting through the Nile&#x27;s gentle current toward the Mediterranean. The boat was designed for copper transport but would serve well enough for this journey—sturdy, reliable, with a good sail and sound rigging.</p>
-<p>Brayden stood at the tiller, Connor managed the sail, and Asher sat in the bow, watching the water pass beneath them with wide, worried eyes.</p>
-<p>&quot;We&#x27;re going fast, right Papa?&quot; Asher asked for perhaps the tenth time that morning.</p>
-<p>&quot;As fast as the wind allows,&quot; Brayden assured him. &quot;We&#x27;ll reach the Mediterranean by midday, then it&#x27;s straight across to Crete.&quot;</p>
-<p>&quot;Will Uncle Ryley be happy to see us?&quot;</p>
-<p>&quot;Very happy,&quot; Brayden said, though he hadn&#x27;t seen his youngest brother in three years, not since Ryley had left Egypt to study medicine with the Minoan physicians. Their parting had been warm, but much could change in three years.</p>
-<p>The Nile carried them swiftly northward, past fields and villages, past the great city of Thebes with its temples and pyramids under construction, past the world Brayden knew toward the vast unknown of the Mediterranean.</p>
-<p>They reached the sea by early afternoon, and Brayden turned his boat west, following the coast as long as possible before they&#x27;d have to strike out across open water. The Mediterranean was calmer than the Red Sea, but it was also vast, and navigation required careful attention to stars and currents and the subtle signs that separated experienced sailors from those who died lost at sea.</p>
-<p>Connor proved himself a capable crew, anticipating what needed doing before Brayden had to ask. He&#x27;d sailed with his brother before, short trips along the Nile, but never anything like this. Still, his strength and quick learning made him invaluable.</p>
-<p>&quot;Tell me about Crete,&quot; Connor said as they settled into the rhythm of open-water sailing. &quot;I&#x27;ve never been beyond Egypt&#x27;s borders.&quot;</p>
-<p>&quot;Crete is different,&quot; Brayden said, remembering his one previous visit, five years past. &quot;The Minoans build cities that put ours to shame—palaces with running water and painted walls, trade networks that span the entire sea. They&#x27;re wealthy from commerce, peaceful compared to empires built on conquest. And they&#x27;re advanced in arts and learning that we&#x27;re only beginning to explore.&quot;</p>
-<p>&quot;Including medicine?&quot;</p>
-<p>&quot;Especially medicine. Ryley wrote to me about it once—said their physicians don&#x27;t just pray to gods and hope, they study the body systematically, test different treatments, write down what works and what doesn&#x27;t. It&#x27;s more like engineering than prayer.&quot;</p>
-<p>&quot;But they still have gods?&quot;</p>
-<p>&quot;Everyone has gods,&quot; Brayden smiled. &quot;But the Minoans seem to think the gods gave them minds to think with, not just knees to kneel with.&quot;</p>
-<p>The afternoon passed into evening, and Brayden navigated by the setting sun, plotting their course by the angle of light and the color of water. They ate dried fish and bread, rationing their supplies carefully—they&#x27;d need food for the return journey too, and they&#x27;d packed in haste.</p>
-<p>Night fell, and the stars emerged in their countless thousands, a map for those trained to read it. Brayden had learned celestial navigation from old Khenti, his first mate who&#x27;d sailed the Red Sea for forty years. He could find his way by stars that most people didn&#x27;t even notice.</p>
-<p>&quot;You should sleep,&quot; he told Connor. &quot;I&#x27;ll take first watch.&quot;</p>
-<p>&quot;Will you sleep at all?&quot;</p>
-<p>&quot;Eventually. But I&#x27;m used to long nights at the tiller. Go on.&quot;</p>
-<p>Connor settled near Asher, who&#x27;d fallen asleep hours ago despite his worry, the rocking of the boat and the exhaustion of the hunt finally claiming him. The boy slept with his arms wrapped around the small bundle of gazelle meat he&#x27;d carried all the way from the oasis, unwilling to let go even in sleep.</p>
-<p>Alone with his thoughts, Brayden sailed through the darkness and tried not to imagine what was happening back home. Was Hattie still alive? Was Brooklyn holding on? Were any of them getting worse?</p>
-<p>He pushed the thoughts away. Worry accomplished nothing except to cloud his judgment, and he needed clarity more than he&#x27;d ever needed anything. His family&#x27;s survival depended on his ability to sail this boat faster than he&#x27;d ever sailed before, to navigate perfectly, to make no mistakes.</p>
-<p>The stars wheeled overhead, marking the passage of hours. A favorable wind held steady from the east, pushing them westward at a good pace. By his calculations, they were making excellent time—perhaps they could shave a day off the journey if luck held.</p>
-<p>Dawn of the second day found them well out of sight of land, surrounded by water in all directions. Asher woke and immediately asked about his family, and Brayden had to say he didn&#x27;t know, had no way of knowing until they returned.</p>
-<p>&quot; Bop is taking care of them,&quot; Brayden said. &quot;He&#x27;s strong and smart. They&#x27;re in good hands.&quot;</p>
-<p>&quot;I wish Mama was here,&quot; Asher said quietly.</p>
-<p>&quot;I know, son. I do too.&quot;</p>
+<p class="dropcap" id="p-101">They left as the sun broke over the horizon, Brayden&#x27;s sailing vessel cutting through the Nile&#x27;s gentle current toward the Mediterranean. The boat was designed for copper transport but would serve well enough for this journey—sturdy, reliable, with a good sail and sound rigging.</p>
+<p id="p-102">Brayden stood at the tiller, Connor managed the sail, and Asher sat in the bow, watching the water pass beneath them with wide, worried eyes.</p>
+<p id="p-103">&quot;We&#x27;re going fast, right Papa?&quot; Asher asked for perhaps the tenth time that morning.</p>
+<p id="p-104">&quot;As fast as the wind allows,&quot; Brayden assured him. &quot;We&#x27;ll reach the Mediterranean by midday, then it&#x27;s straight across to Crete.&quot;</p>
+<p id="p-105">&quot;Will Uncle Ryley be happy to see us?&quot;</p>
+<p id="p-106">&quot;Very happy,&quot; Brayden said, though he hadn&#x27;t seen his youngest brother in three years, not since Ryley had left Egypt to study medicine with the Minoan physicians. Their parting had been warm, but much could change in three years.</p>
+<p id="p-107">The Nile carried them swiftly northward, past fields and villages, past the great city of Thebes with its temples and pyramids under construction, past the world Brayden knew toward the vast unknown of the Mediterranean.</p>
+<p id="p-108">They reached the sea by early afternoon, and Brayden turned his boat west, following the coast as long as possible before they&#x27;d have to strike out across open water. The Mediterranean was calmer than the Red Sea, but it was also vast, and navigation required careful attention to stars and currents and the subtle signs that separated experienced sailors from those who died lost at sea.</p>
+<p id="p-109">Connor proved himself a capable crew, anticipating what needed doing before Brayden had to ask. He&#x27;d sailed with his brother before, short trips along the Nile, but never anything like this. Still, his strength and quick learning made him invaluable.</p>
+<p id="p-110">&quot;Tell me about Crete,&quot; Connor said as they settled into the rhythm of open-water sailing. &quot;I&#x27;ve never been beyond Egypt&#x27;s borders.&quot;</p>
+<p id="p-111">&quot;Crete is different,&quot; Brayden said, remembering his one previous visit, five years past. &quot;The Minoans build cities that put ours to shame—palaces with running water and painted walls, trade networks that span the entire sea. They&#x27;re wealthy from commerce, peaceful compared to empires built on conquest. And they&#x27;re advanced in arts and learning that we&#x27;re only beginning to explore.&quot;</p>
+<p id="p-112">&quot;Including medicine?&quot;</p>
+<p id="p-113">&quot;Especially medicine. Ryley wrote to me about it once—said their physicians don&#x27;t just pray to gods and hope, they study the body systematically, test different treatments, write down what works and what doesn&#x27;t. It&#x27;s more like engineering than prayer.&quot;</p>
+<p id="p-114">&quot;But they still have gods?&quot;</p>
+<p id="p-115">&quot;Everyone has gods,&quot; Brayden smiled. &quot;But the Minoans seem to think the gods gave them minds to think with, not just knees to kneel with.&quot;</p>
+<p id="p-116">The afternoon passed into evening, and Brayden navigated by the setting sun, plotting their course by the angle of light and the color of water. They ate dried fish and bread, rationing their supplies carefully—they&#x27;d need food for the return journey too, and they&#x27;d packed in haste.</p>
+<p id="p-117">Night fell, and the stars emerged in their countless thousands, a map for those trained to read it. Brayden had learned celestial navigation from old Khenti, his first mate who&#x27;d sailed the Red Sea for forty years. He could find his way by stars that most people didn&#x27;t even notice.</p>
+<p id="p-118">&quot;You should sleep,&quot; he told Connor. &quot;I&#x27;ll take first watch.&quot;</p>
+<p id="p-119">&quot;Will you sleep at all?&quot;</p>
+<p id="p-120">&quot;Eventually. But I&#x27;m used to long nights at the tiller. Go on.&quot;</p>
+<p id="p-121">Connor settled near Asher, who&#x27;d fallen asleep hours ago despite his worry, the rocking of the boat and the exhaustion of the hunt finally claiming him. The boy slept with his arms wrapped around the small bundle of gazelle meat he&#x27;d carried all the way from the oasis, unwilling to let go even in sleep.</p>
+<p id="p-122">Alone with his thoughts, Brayden sailed through the darkness and tried not to imagine what was happening back home. Was Hattie still alive? Was Brooklyn holding on? Were any of them getting worse?</p>
+<p id="p-123">He pushed the thoughts away. Worry accomplished nothing except to cloud his judgment, and he needed clarity more than he&#x27;d ever needed anything. His family&#x27;s survival depended on his ability to sail this boat faster than he&#x27;d ever sailed before, to navigate perfectly, to make no mistakes.</p>
+<p id="p-124">The stars wheeled overhead, marking the passage of hours. A favorable wind held steady from the east, pushing them westward at a good pace. By his calculations, they were making excellent time—perhaps they could shave a day off the journey if luck held.</p>
+<p id="p-125">Dawn of the second day found them well out of sight of land, surrounded by water in all directions. Asher woke and immediately asked about his family, and Brayden had to say he didn&#x27;t know, had no way of knowing until they returned.</p>
+<p id="p-126">&quot; Bop is taking care of them,&quot; Brayden said. &quot;He&#x27;s strong and smart. They&#x27;re in good hands.&quot;</p>
+<p id="p-127">&quot;I wish Mama was here,&quot; Asher said quietly.</p>
+<p id="p-128">&quot;I know, son. I do too.&quot;</p>
 <h2>Part Four: Bop&#x27;s Vigil</h2>
-<p class="dropcap">Back in Egypt, Bop was learning that caring for sick family members was perhaps harder than any work he&#x27;d done in his sixty-eight years. The physician Khaemwaset stayed true to his word, visiting twice daily to check patients and provide guidance, but the bulk of the care fell on Bop&#x27;s aging shoulders.</p>
-<p>He moved between the two houses—his own where Munga and Briana lay sick, and Brayden&#x27;s where Brooklyn and the three children fought their fevers. Back and forth, hour after hour, bringing water, changing sweat-soaked linens, cooling fevered skin, monitoring breathing, offering comfort to those conscious enough to hear.</p>
-<p>Munga was perhaps the easiest patient, despite being the oldest. She accepted care with quiet dignity, apologizing for the trouble, trying to help even though she could barely lift her head.</p>
-<p>&quot;Rest,&quot; Bop told her gently, spooning watered wine past her cracked lips. &quot;You&#x27;ve cared for me for thirty-five years. Let me care for you now.&quot;</p>
-<p>&quot;The children?&quot; she whispered. &quot;How are the little ones?&quot;</p>
-<p>&quot;Fighting,&quot; Bop said. &quot;Brave as their fathers.&quot;</p>
-<p>Briana proved more difficult—not because she was uncooperative, but because her illness seemed more severe. She drifted in and out of consciousness, sometimes lucid, sometimes delirious. In her delirium, she called for Connor, for her mother, for water that Bop couldn&#x27;t give her fast enough.</p>
-<p>But it was the children who broke his heart.</p>
-<p>Teal&#x27;c tried to be brave, tried to help even in his weakened state. &quot;Bop ,&quot; he&#x27;d whisper when Bop checked on him, &quot;I can get water for Paisley. I can help.&quot;</p>
-<p>&quot;You help by resting and getting strong,&quot; Bop told him. &quot;That&#x27;s your job right now.&quot;</p>
-<p>Paisley was the sickest of all, her small body ravaged by fever, her breathing so shallow that Bop sometimes had to put his ear to her chest to confirm she still lived. She was six years old—the same age Brayden had been when he&#x27;d first asked to go fishing on the Nile, the same age Connor had been when he&#x27;d caught his first rabbit with a sling.</p>
-<p>*Too young,* Bop thought, wiping her fevered face with cool water. *All of them too young.*</p>
-<p>And Hattie—seven months old, barely beginning to discover the world, burning up with a fever that should have killed her already. Bop didn&#x27;t know how she was still alive, didn&#x27;t understand what strength kept her tiny heart beating. But she clung to life with determination that seemed impossible for something so small.</p>
-<p>He&#x27;d taken to carrying her with him as he moved between houses, holding her against his chest the way he&#x27;d held his own children decades ago. Her weak cries were better than silence, evidence that she still fought.</p>
-<p>Brooklyn drifted in and out of awareness, sometimes knowing where she was, sometimes lost in fever dreams. When lucid, she asked for Brayden, for her children, and Bop had to explain again and again that Brayden had gone for medicine, that he&#x27;d be back soon, that everyone would be fine.</p>
-<p>&quot;Hattie,&quot; Brooklyn whispered one evening, her hand reaching out weakly. &quot;I need to feed her.&quot;</p>
-<p>&quot;I&#x27;m feeding her goat&#x27;s milk from a cloth,&quot; Bop said gently. &quot;She&#x27;s taking enough to stay alive. You rest, Rest and heal.&quot;</p>
-<p>On the third day, Paisley&#x27;s fever broke. Bop discovered it during his morning rounds, his hand on her forehead finding coolness instead of the terrible heat that had persisted for days. Relief flooded through him so intensely that he had to sit down, his old knees suddenly unable to hold him.</p>
-<p>&quot;Bop ?&quot; Paisley&#x27;s eyes opened, weak but aware. &quot;I&#x27;m thirsty.&quot;</p>
-<p>&quot;Of course you are, child.&quot; Bop&#x27;s hands shook as he brought water to her lips. &quot;Drink slowly. Small sips.&quot;</p>
-<p>She drank, and asked for more, and drank again, and then fell into what was clearly normal sleep rather than fevered unconsciousness. She would live. The fever had broken, and she would live.</p>
-<p>*One down,* Bop thought. *Five more to go.*</p>
-<p>But the others&#x27; fevers held. Munga remained sick but stable. Briana seemed to worsen, her breathing becoming more labored. Brooklyn drifted, neither improving nor declining. Teal&#x27;c held steady, his young body fighting hard. And Hattie—Hattie grew weaker each day, her cries fainter, her periods of sleep longer.</p>
-<p>Khaemwaset came and shook his head grimly. &quot;The baby is failing. Without the medicine, I don&#x27;t think she&#x27;ll last another two days. Maybe three if she&#x27;s very strong.&quot;</p>
-<p>&quot;She is strong,&quot; Bop said fiercely. &quot;She&#x27;s my granddaughter. She&#x27;s strong.&quot;</p>
-<p>&quot;Then pray your son is fast,&quot; the physician said. &quot;Because strength alone won&#x27;t save her much longer.&quot;</p>
-<p>That night, Bop sat with Hattie in his arms, the baby barely moving, her breath so shallow he had to watch carefully to see her chest rise and fall. Around him, the house was quiet except for the labored breathing of the sick, the occasional cough, the whisper of wind through the open windows.</p>
-<p>He was exhausted. Every muscle ached, his eyes burned from lack of sleep, his hands trembled with fatigue. He was fifty-six years old, and he felt every single year.</p>
-<p>But he didn&#x27;t sleep. He stayed awake, holding Hattie, willing his own strength into her tiny body, refusing to let death claim another victim from his family.</p>
-<p>&quot;Your Dad  is coming,&quot; he whispered to her. &quot;He&#x27;s sailing as fast as wind and water allow, and he&#x27;s bringing medicine. You just have to hold on a little longer. Can you do that? Can you hold on for your Bop?&quot;</p>
-<p>The baby&#x27;s eyes flickered open briefly, and in them Bop saw Brayden as an infant, saw Brooklyn, saw all his children and grandchildren stretching backward and forward through time. This tiny life was the future, the continuation of everything he and Munga had built together.</p>
-<p>&quot;Hold on,&quot; he whispered again. &quot;Just hold on.&quot;</p>
+<p class="dropcap" id="p-129">Back in Egypt, Bop was learning that caring for sick family members was perhaps harder than any work he&#x27;d done in his sixty-eight years. The physician Khaemwaset stayed true to his word, visiting twice daily to check patients and provide guidance, but the bulk of the care fell on Bop&#x27;s aging shoulders.</p>
+<p id="p-130">He moved between the two houses—his own where Munga and Briana lay sick, and Brayden&#x27;s where Brooklyn and the three children fought their fevers. Back and forth, hour after hour, bringing water, changing sweat-soaked linens, cooling fevered skin, monitoring breathing, offering comfort to those conscious enough to hear.</p>
+<p id="p-131">Munga was perhaps the easiest patient, despite being the oldest. She accepted care with quiet dignity, apologizing for the trouble, trying to help even though she could barely lift her head.</p>
+<p id="p-132">&quot;Rest,&quot; Bop told her gently, spooning watered wine past her cracked lips. &quot;You&#x27;ve cared for me for thirty-five years. Let me care for you now.&quot;</p>
+<p id="p-133">&quot;The children?&quot; she whispered. &quot;How are the little ones?&quot;</p>
+<p id="p-134">&quot;Fighting,&quot; Bop said. &quot;Brave as their fathers.&quot;</p>
+<p id="p-135">Briana proved more difficult—not because she was uncooperative, but because her illness seemed more severe. She drifted in and out of consciousness, sometimes lucid, sometimes delirious. In her delirium, she called for Connor, for her mother, for water that Bop couldn&#x27;t give her fast enough.</p>
+<p id="p-136">But it was the children who broke his heart.</p>
+<p id="p-137">Teal&#x27;c tried to be brave, tried to help even in his weakened state. &quot;Bop ,&quot; he&#x27;d whisper when Bop checked on him, &quot;I can get water for Paisley. I can help.&quot;</p>
+<p id="p-138">&quot;You help by resting and getting strong,&quot; Bop told him. &quot;That&#x27;s your job right now.&quot;</p>
+<p id="p-139">Paisley was the sickest of all, her small body ravaged by fever, her breathing so shallow that Bop sometimes had to put his ear to her chest to confirm she still lived. She was six years old—the same age Brayden had been when he&#x27;d first asked to go fishing on the Nile, the same age Connor had been when he&#x27;d caught his first rabbit with a sling.</p>
+<p id="p-140">*Too young,* Bop thought, wiping her fevered face with cool water. *All of them too young.*</p>
+<p id="p-141">And Hattie—seven months old, barely beginning to discover the world, burning up with a fever that should have killed her already. Bop didn&#x27;t know how she was still alive, didn&#x27;t understand what strength kept her tiny heart beating. But she clung to life with determination that seemed impossible for something so small.</p>
+<p id="p-142">He&#x27;d taken to carrying her with him as he moved between houses, holding her against his chest the way he&#x27;d held his own children decades ago. Her weak cries were better than silence, evidence that she still fought.</p>
+<p id="p-143">Brooklyn drifted in and out of awareness, sometimes knowing where she was, sometimes lost in fever dreams. When lucid, she asked for Brayden, for her children, and Bop had to explain again and again that Brayden had gone for medicine, that he&#x27;d be back soon, that everyone would be fine.</p>
+<p id="p-144">&quot;Hattie,&quot; Brooklyn whispered one evening, her hand reaching out weakly. &quot;I need to feed her.&quot;</p>
+<p id="p-145">&quot;I&#x27;m feeding her goat&#x27;s milk from a cloth,&quot; Bop said gently. &quot;She&#x27;s taking enough to stay alive. You rest, Rest and heal.&quot;</p>
+<p id="p-146">On the third day, Paisley&#x27;s fever broke. Bop discovered it during his morning rounds, his hand on her forehead finding coolness instead of the terrible heat that had persisted for days. Relief flooded through him so intensely that he had to sit down, his old knees suddenly unable to hold him.</p>
+<p id="p-147">&quot;Bop ?&quot; Paisley&#x27;s eyes opened, weak but aware. &quot;I&#x27;m thirsty.&quot;</p>
+<p id="p-148">&quot;Of course you are, child.&quot; Bop&#x27;s hands shook as he brought water to her lips. &quot;Drink slowly. Small sips.&quot;</p>
+<p id="p-149">She drank, and asked for more, and drank again, and then fell into what was clearly normal sleep rather than fevered unconsciousness. She would live. The fever had broken, and she would live.</p>
+<p id="p-150">*One down,* Bop thought. *Five more to go.*</p>
+<p id="p-151">But the others&#x27; fevers held. Munga remained sick but stable. Briana seemed to worsen, her breathing becoming more labored. Brooklyn drifted, neither improving nor declining. Teal&#x27;c held steady, his young body fighting hard. And Hattie—Hattie grew weaker each day, her cries fainter, her periods of sleep longer.</p>
+<p id="p-152">Khaemwaset came and shook his head grimly. &quot;The baby is failing. Without the medicine, I don&#x27;t think she&#x27;ll last another two days. Maybe three if she&#x27;s very strong.&quot;</p>
+<p id="p-153">&quot;She is strong,&quot; Bop said fiercely. &quot;She&#x27;s my granddaughter. She&#x27;s strong.&quot;</p>
+<p id="p-154">&quot;Then pray your son is fast,&quot; the physician said. &quot;Because strength alone won&#x27;t save her much longer.&quot;</p>
+<p id="p-155">That night, Bop sat with Hattie in his arms, the baby barely moving, her breath so shallow he had to watch carefully to see her chest rise and fall. Around him, the house was quiet except for the labored breathing of the sick, the occasional cough, the whisper of wind through the open windows.</p>
+<p id="p-156">He was exhausted. Every muscle ached, his eyes burned from lack of sleep, his hands trembled with fatigue. He was fifty-six years old, and he felt every single year.</p>
+<p id="p-157">But he didn&#x27;t sleep. He stayed awake, holding Hattie, willing his own strength into her tiny body, refusing to let death claim another victim from his family.</p>
+<p id="p-158">&quot;Your Dad  is coming,&quot; he whispered to her. &quot;He&#x27;s sailing as fast as wind and water allow, and he&#x27;s bringing medicine. You just have to hold on a little longer. Can you do that? Can you hold on for your Bop?&quot;</p>
+<p id="p-159">The baby&#x27;s eyes flickered open briefly, and in them Bop saw Brayden as an infant, saw Brooklyn, saw all his children and grandchildren stretching backward and forward through time. This tiny life was the future, the continuation of everything he and Munga had built together.</p>
+<p id="p-160">&quot;Hold on,&quot; he whispered again. &quot;Just hold on.&quot;</p>
 <h2>Part Five: The Storm</h2>
-<p class="dropcap">On the fourth day of the voyage, the weather changed.</p>
-<p>It started as a shift in the wind, a change in direction that forced Brayden to adjust their course. Nothing alarming initially—winds shifted constantly at sea, and a good sailor adapted. But the shift continued, and the wind strengthened, and the sky to the west began to darken in a way that made Brayden&#x27;s stomach clench.</p>
-<p>&quot;Storm coming,&quot; he told Connor. &quot;A big one from the look of it.&quot;</p>
-<p>&quot;Can we outrun it?&quot;</p>
-<p>Brayden studied the approaching wall of clouds, calculated speeds and distances, and shook his head. &quot;No. We&#x27;ll have to sail through it. Connor, secure everything that can move. Asher, come back here with me—you&#x27;ll need to hold on tight.&quot;</p>
-<p>They prepared quickly, lashing down supplies, reefing the sail to present less surface to the wind, checking and double-checking every rope and line. Asher watched with wide eyes, trying not to show his fear.</p>
-<p>&quot;Papa, will the boat break?&quot;</p>
-<p>&quot;Not if I can help it,&quot; Brayden said. &quot;This boat has been through storms before. She&#x27;s strong, and we&#x27;re experienced sailors. We&#x27;ll be fine.&quot;</p>
-<p>He said it with confidence he didn&#x27;t entirely feel. This boat was designed for the Red Sea, which could be brutal, but the Mediterranean had its own moods and dangers. And they were far from land, far from any shelter or rescue if things went wrong.</p>
-<p>The storm hit with the fury of an angry god.</p>
-<p>One moment they were sailing in rough but manageable seas, the next they were engulfed in chaos. Wind screamed through the rigging, rain lashed down in sheets that made it impossible to see more than a few feet, waves rose higher than the mast and crashed over the bow with crushing force.</p>
-<p>Brayden lashed himself to the tiller, one arm holding Asher tight against his chest, and fought to keep the boat pointed into the waves. The worst thing they could do was let the boat turn broadside—then they&#x27;d capsize for certain.</p>
-<p>Connor clung to the mast, his face pale but determined, ready to adjust the sail if needed though in this wind there was little they could do except survive.</p>
-<p>A wave broke over the bow, flooding the deck with seawater. Asher screamed, and Brayden held him tighter, shouting over the wind: &quot;It&#x27;s okay! The boat is designed to drain! We&#x27;re okay!&quot;</p>
-<p>Another wave hit, and another, and Brayden lost track of time. There was only the storm, the constant battle to keep the boat&#x27;s bow pointed right, the burning in his arms from fighting the tiller, the weight of his son pressed against him.</p>
-<p>Hours passed—how many, he couldn&#x27;t say. The storm raged without pause, wind and rain and waves trying their best to send them all to the bottom of the sea.</p>
-<p>*I&#x27;m coming,* Brayden thought fiercely, though he didn&#x27;t know if he was thinking to Brooklyn or to the medicine or to Crete itself. *I&#x27;m coming, and nothing will stop me. Not wind, not water, not the gods themselves.*</p>
-<p>The boat groaned under the assault, timbers flexing but holding. Water poured over the sides, but the drainage holes did their work, and the boat stayed afloat. The mast bent but didn&#x27;t break. The sail, though tattered now, held enough to give them control.</p>
-<p>They survived.</p>
-<p>The storm began to abate as suddenly as it had arrived, the wind dropping, the waves calming, the rain fading to drizzle and then stopping entirely. The clouds parted, revealing a sky full of stars that Brayden used immediately to check their position.</p>
-<p>&quot;How bad is it?&quot; Connor asked, his voice hoarse from screaming over the wind.</p>
-<p>Brayden consulted his mental calculations, checked the stars again, and allowed himself a small smile. &quot;The storm blew us west. We lost half a day&#x27;s progress, but we&#x27;re not as far off course as I feared. We might actually make up some time if the wind holds favorable.&quot;</p>
-<p>&quot;Papa, you&#x27;re bleeding,&quot; Asher said, pointing to Brayden&#x27;s hands.</p>
-<p>Indeed he was—his palms were raw and bloody from gripping the tiller through the storm, the skin torn by friction and pressure. He hadn&#x27;t even noticed during the chaos, adrenaline blocking the pain, but now he could feel it, sharp and burning.</p>
-<p>&quot;It&#x27;s nothing,&quot; he said, though Connor was already moving to wrap the wounds with strips of linen torn from a spare sail. &quot;The boat is sound, we&#x27;re alive, and we&#x27;re still heading toward Crete. That&#x27;s what matters.&quot;</p>
-<p>They sailed through the rest of that night in exhausted silence, taking turns at the tiller, none of them able to sleep despite their fatigue. The storm had reminded them how fragile their situation was, how easily they could fail.</p>
-<p>Dawn of the fifth day revealed a sight that made Brayden&#x27;s heart leap: land on the horizon.</p>
-<p>&quot;Is that Crete?&quot; Asher asked excitedly.</p>
-<p>Brayden studied the coastline, comparing it to his memories and the charts he&#x27;d consulted. &quot;Yes. That&#x27;s Crete. We made better time than I expected. We might reach Knossos by this evening.&quot;</p>
-<p>The wind stayed favorable, pushing them toward the island, and as they drew closer Brayden could make out details—the mountains rising behind the coast, the harbors dotted with ships, the white buildings of Minoan cities.</p>
-<p>They sailed into the harbor at Knossos just as the sun was setting on their fifth day at sea. The journey that should have taken eight or nine days had been completed in five—partly through favorable winds, partly through Brayden&#x27;s relentless sailing through night and day, and partly through the storm&#x27;s accidental assistance in blowing them west.</p>
-<p>The harbor was busy despite the evening hour, filled with trading vessels from across the Mediterranean. Brayden guided his boat to a mooring with the last of his strength, his hands so raw he could barely grip the lines, his body exhausted beyond anything he&#x27;d experienced even on his longest copper voyages.</p>
-<p>But they&#x27;d made it. They were in Crete.</p>
-<p>Now they just had to find Ryley.</p>
+<p class="dropcap" id="p-161">On the fourth day of the voyage, the weather changed.</p>
+<p id="p-162">It started as a shift in the wind, a change in direction that forced Brayden to adjust their course. Nothing alarming initially—winds shifted constantly at sea, and a good sailor adapted. But the shift continued, and the wind strengthened, and the sky to the west began to darken in a way that made Brayden&#x27;s stomach clench.</p>
+<p id="p-163">&quot;Storm coming,&quot; he told Connor. &quot;A big one from the look of it.&quot;</p>
+<p id="p-164">&quot;Can we outrun it?&quot;</p>
+<p id="p-165">Brayden studied the approaching wall of clouds, calculated speeds and distances, and shook his head. &quot;No. We&#x27;ll have to sail through it. Connor, secure everything that can move. Asher, come back here with me—you&#x27;ll need to hold on tight.&quot;</p>
+<p id="p-166">They prepared quickly, lashing down supplies, reefing the sail to present less surface to the wind, checking and double-checking every rope and line. Asher watched with wide eyes, trying not to show his fear.</p>
+<p id="p-167">&quot;Papa, will the boat break?&quot;</p>
+<p id="p-168">&quot;Not if I can help it,&quot; Brayden said. &quot;This boat has been through storms before. She&#x27;s strong, and we&#x27;re experienced sailors. We&#x27;ll be fine.&quot;</p>
+<p id="p-169">He said it with confidence he didn&#x27;t entirely feel. This boat was designed for the Red Sea, which could be brutal, but the Mediterranean had its own moods and dangers. And they were far from land, far from any shelter or rescue if things went wrong.</p>
+<p id="p-170">The storm hit with the fury of an angry god.</p>
+<p id="p-171">One moment they were sailing in rough but manageable seas, the next they were engulfed in chaos. Wind screamed through the rigging, rain lashed down in sheets that made it impossible to see more than a few feet, waves rose higher than the mast and crashed over the bow with crushing force.</p>
+<p id="p-172">Brayden lashed himself to the tiller, one arm holding Asher tight against his chest, and fought to keep the boat pointed into the waves. The worst thing they could do was let the boat turn broadside—then they&#x27;d capsize for certain.</p>
+<p id="p-173">Connor clung to the mast, his face pale but determined, ready to adjust the sail if needed though in this wind there was little they could do except survive.</p>
+<p id="p-174">A wave broke over the bow, flooding the deck with seawater. Asher screamed, and Brayden held him tighter, shouting over the wind: &quot;It&#x27;s okay! The boat is designed to drain! We&#x27;re okay!&quot;</p>
+<p id="p-175">Another wave hit, and another, and Brayden lost track of time. There was only the storm, the constant battle to keep the boat&#x27;s bow pointed right, the burning in his arms from fighting the tiller, the weight of his son pressed against him.</p>
+<p id="p-176">Hours passed—how many, he couldn&#x27;t say. The storm raged without pause, wind and rain and waves trying their best to send them all to the bottom of the sea.</p>
+<p id="p-177">*I&#x27;m coming,* Brayden thought fiercely, though he didn&#x27;t know if he was thinking to Brooklyn or to the medicine or to Crete itself. *I&#x27;m coming, and nothing will stop me. Not wind, not water, not the gods themselves.*</p>
+<p id="p-178">The boat groaned under the assault, timbers flexing but holding. Water poured over the sides, but the drainage holes did their work, and the boat stayed afloat. The mast bent but didn&#x27;t break. The sail, though tattered now, held enough to give them control.</p>
+<p id="p-179">They survived.</p>
+<p id="p-180">The storm began to abate as suddenly as it had arrived, the wind dropping, the waves calming, the rain fading to drizzle and then stopping entirely. The clouds parted, revealing a sky full of stars that Brayden used immediately to check their position.</p>
+<p id="p-181">&quot;How bad is it?&quot; Connor asked, his voice hoarse from screaming over the wind.</p>
+<p id="p-182">Brayden consulted his mental calculations, checked the stars again, and allowed himself a small smile. &quot;The storm blew us west. We lost half a day&#x27;s progress, but we&#x27;re not as far off course as I feared. We might actually make up some time if the wind holds favorable.&quot;</p>
+<p id="p-183">&quot;Papa, you&#x27;re bleeding,&quot; Asher said, pointing to Brayden&#x27;s hands.</p>
+<p id="p-184">Indeed he was—his palms were raw and bloody from gripping the tiller through the storm, the skin torn by friction and pressure. He hadn&#x27;t even noticed during the chaos, adrenaline blocking the pain, but now he could feel it, sharp and burning.</p>
+<p id="p-185">&quot;It&#x27;s nothing,&quot; he said, though Connor was already moving to wrap the wounds with strips of linen torn from a spare sail. &quot;The boat is sound, we&#x27;re alive, and we&#x27;re still heading toward Crete. That&#x27;s what matters.&quot;</p>
+<p id="p-186">They sailed through the rest of that night in exhausted silence, taking turns at the tiller, none of them able to sleep despite their fatigue. The storm had reminded them how fragile their situation was, how easily they could fail.</p>
+<p id="p-187">Dawn of the fifth day revealed a sight that made Brayden&#x27;s heart leap: land on the horizon.</p>
+<p id="p-188">&quot;Is that Crete?&quot; Asher asked excitedly.</p>
+<p id="p-189">Brayden studied the coastline, comparing it to his memories and the charts he&#x27;d consulted. &quot;Yes. That&#x27;s Crete. We made better time than I expected. We might reach Knossos by this evening.&quot;</p>
+<p id="p-190">The wind stayed favorable, pushing them toward the island, and as they drew closer Brayden could make out details—the mountains rising behind the coast, the harbors dotted with ships, the white buildings of Minoan cities.</p>
+<p id="p-191">They sailed into the harbor at Knossos just as the sun was setting on their fifth day at sea. The journey that should have taken eight or nine days had been completed in five—partly through favorable winds, partly through Brayden&#x27;s relentless sailing through night and day, and partly through the storm&#x27;s accidental assistance in blowing them west.</p>
+<p id="p-192">The harbor was busy despite the evening hour, filled with trading vessels from across the Mediterranean. Brayden guided his boat to a mooring with the last of his strength, his hands so raw he could barely grip the lines, his body exhausted beyond anything he&#x27;d experienced even on his longest copper voyages.</p>
+<p id="p-193">But they&#x27;d made it. They were in Crete.</p>
+<p id="p-194">Now they just had to find Ryley.</p>
 <h2>Part Six: The Physician&#x27;s Brother</h2>
-<p class="dropcap">Knossos was everything Brayden remembered and more. Even at dusk, the city buzzed with activity—merchants calling their wares, sailors loading and unloading cargo, people moving through streets lit by oil lamps and torches. The architecture was distinctly Minoan—multi-story buildings painted in bright colors, advanced plumbing systems, art everywhere you looked.</p>
-<p>Brayden left Connor to secure the boat and set off into the city with Asher on his shoulders, asking directions to the palace where he&#x27;d been told Ryley worked. The Minoans were friendly to strangers, and several people pointed him toward a large complex of buildings on the hill overlooking the harbor.</p>
-<p>The palace of Knossos was magnificent—a sprawling complex with columned halls, elaborate frescoes depicting dolphins and bulls and flowers, courtyards open to the sky. Guards stood at the entrance, but they were there more for ceremony than security. The Minoans didn&#x27;t fear invasion the way Egyptians did.</p>
-<p>&quot;I need to see Ryley,&quot; Brayden told the guards in his limited Minoan language, supplemented with gestures. &quot;My brother. Physician. From Egypt.&quot;</p>
-<p>One of the guards&#x27; faces lit with recognition. &quot;Ryley the Egyptian! Yes, he is known. Wait here.&quot;</p>
-<p>The guard disappeared into the palace and returned minutes later with a young man Brayden barely recognized. Three years had changed his youngest brother significantly—Ryley was taller now, filled out from the thin youth who&#x27;d left Egypt, and he wore Minoan-style clothing and had adopted some of their hairstyle. But his face was the same, and his eyes widened in shock when he saw Brayden.</p>
-<p>&quot;Brother?&quot; Ryley crossed the distance between them in seconds, embracing Brayden fiercely. &quot;What are you doing here? Is everything all right?&quot;</p>
-<p>&quot;No,&quot; Brayden said bluntly. &quot;Everything is not all right. Our family is sick—Brooklyn, the children, Mother, Briana. There&#x27;s a fever, and the physician says only Cretan medicine can cure it. I need that medicine, Ryley. I need it now.&quot;</p>
-<p>Ryley&#x27;s expression shifted from joy to professional concern instantly. &quot;Describe the symptoms. Everything you can remember.&quot;</p>
-<p>Brayden relayed everything Khaemwaset had told him—the sudden onset, the high fever, the rash, the breathing difficulties, the timeline. Ryley listened intently, occasionally asking clarifying questions.</p>
-<p>&quot;Red Fever,&quot; Ryley said finally. &quot;We call it the Burning Sickness here. It comes from the mainland sometimes, brought by traders. We have medicine, yes, but Brayden—it&#x27;s expensive. The herb grows in only one valley on the island, and the preparation is complex.&quot;</p>
-<p>&quot;I don&#x27;t care about the cost,&quot; Brayden said desperately. &quot;I&#x27;ll sell my boat, sell everything I own. I need that medicine.&quot;</p>
-<p>&quot;You won&#x27;t have to sell anything,&quot; Ryley said firmly. &quot;You&#x27;re my brother. But I need to prepare it properly—it takes time, perhaps a day. If prepared incorrectly, it&#x27;s useless or even harmful.&quot;</p>
-<p>&quot;A day?&quot; Brayden felt despair clutch at him. Every day mattered. Every hour mattered. &quot;Ryley, my baby daughter is dying. I don&#x27;t have a day.&quot;</p>
-<p>&quot;You have to have a day,&quot; Ryley said gently but firmly. &quot;I will work through the night, I will recruit the best herbalists I know, and we will prepare it as fast as humanly possible. But rushing the preparation risks making it ineffective. Trust me, brother. Trust my skill as you want me to trust yours when you sail.&quot;</p>
-<p>Brayden wanted to argue, wanted to demand the medicine immediately, but he looked at Ryley&#x27;s face and saw competence and confidence that reminded him of how Connor had trusted him to navigate through the storm. Everyone had their expertise. This was Ryley&#x27;s.</p>
-<p>&quot;One day,&quot; Brayden agreed. &quot;But not a moment more.&quot;</p>
-<p>&quot;Come,&quot; Ryley said. &quot;Bring your son, bring your crew, and I&#x27;ll find you accommodations. Then I&#x27;ll begin work immediately.&quot;</p>
-<p>They were given rooms in the palace itself—a privilege extended to Ryley&#x27;s family, apparently, as the young physician had made himself valuable to the Minoan court. Connor arrived shortly after, marveling at the luxury of their quarters, the running water, the painted walls.</p>
-<p>But Brayden couldn&#x27;t appreciate any of it. He paced the room like a caged animal, every instinct screaming at him to do something, to move, to act. Waiting felt impossible when he knew his family was suffering.</p>
-<p>Asher, exhausted from the voyage, fell asleep almost immediately on a proper bed that was infinitely more comfortable than the boat&#x27;s deck. Connor tried to make conversation, to distract Brayden, but eventually gave up and went to explore the palace, leaving Brayden alone with his thoughts.</p>
-<p>The night passed with agonizing slowness. Brayden tried to sleep and couldn&#x27;t. He tried to eat the food servants brought and couldn&#x27;t manage more than a few bites. He could only think of home, of Brooklyn&#x27;s fevered face, of Hattie&#x27;s weak cries, of his children suffering while he was here, helpless.</p>
-<p>Dawn finally came, and with it, Ryley.</p>
-<p>He looked exhausted, dark circles under his eyes, his clothes stained with various substances, but he carried a leather bag that he set down carefully on the table.</p>
-<p>&quot;It&#x27;s ready,&quot; he said. &quot;Enough medicine for all your sick family members, with careful dosing. I&#x27;ve written detailed instructions—how much to give based on age and weight, how often, what symptoms to watch for. The improvement should be rapid once it enters the body—fever dropping within hours, full recovery within days.&quot;</p>
-<p>Brayden grabbed his brother in a fierce embrace. &quot;Thank you. Thank you, Ryley.&quot;</p>
-<p>&quot;Thank me by getting it home fast,&quot; Ryley said. &quot;And then tell me the whole story when you return. I want to know everything about my nieces and nephews, about how Mother and Dad  are doing, about your life. But first—go. Save them.&quot;</p>
-<p>They left within the hour, the medicine secured carefully in a waterproof leather bag, provisions loaded for the return journey. Ryley came to the harbor to see them off, and Brayden noticed his brother pressing a heavy purse into Connor&#x27;s hands.</p>
-<p>&quot;For the journey,&quot; Ryley said when Connor tried to protest. &quot;You&#x27;ll need supplies, and I&#x27;m doing well here. Consider it payment for all the times I borrowed your tools and never returned them.&quot;</p>
-<p>The voyage home was faster than the outbound journey—the winds were favorable, Brayden knew the route now, and desperation lent them extra speed. They sailed day and night without stopping, taking turns at the tiller but none of them really sleeping, all of them aware of what was at stake.</p>
-<p>The storm on the outbound journey had been terrifying, but this was worse in its own way—the constant, gnawing fear that they were already too late, that the medicine would arrive to find graves instead of patients.</p>
-<p>On the third day of their return journey, they spotted the Egyptian coast. By evening of that same day, they were in the Nile. And by midnight, they were tying up at the dock near Bop&#x27;s farm, having completed a journey in eight days that should have taken three weeks.</p>
-<p>Brayden grabbed the medicine bag and ran.</p>
+<p class="dropcap" id="p-195">Knossos was everything Brayden remembered and more. Even at dusk, the city buzzed with activity—merchants calling their wares, sailors loading and unloading cargo, people moving through streets lit by oil lamps and torches. The architecture was distinctly Minoan—multi-story buildings painted in bright colors, advanced plumbing systems, art everywhere you looked.</p>
+<p id="p-196">Brayden left Connor to secure the boat and set off into the city with Asher on his shoulders, asking directions to the palace where he&#x27;d been told Ryley worked. The Minoans were friendly to strangers, and several people pointed him toward a large complex of buildings on the hill overlooking the harbor.</p>
+<p id="p-197">The palace of Knossos was magnificent—a sprawling complex with columned halls, elaborate frescoes depicting dolphins and bulls and flowers, courtyards open to the sky. Guards stood at the entrance, but they were there more for ceremony than security. The Minoans didn&#x27;t fear invasion the way Egyptians did.</p>
+<p id="p-198">&quot;I need to see Ryley,&quot; Brayden told the guards in his limited Minoan language, supplemented with gestures. &quot;My brother. Physician. From Egypt.&quot;</p>
+<p id="p-199">One of the guards&#x27; faces lit with recognition. &quot;Ryley the Egyptian! Yes, he is known. Wait here.&quot;</p>
+<p id="p-200">The guard disappeared into the palace and returned minutes later with a young man Brayden barely recognized. Three years had changed his youngest brother significantly—Ryley was taller now, filled out from the thin youth who&#x27;d left Egypt, and he wore Minoan-style clothing and had adopted some of their hairstyle. But his face was the same, and his eyes widened in shock when he saw Brayden.</p>
+<p id="p-201">&quot;Brother?&quot; Ryley crossed the distance between them in seconds, embracing Brayden fiercely. &quot;What are you doing here? Is everything all right?&quot;</p>
+<p id="p-202">&quot;No,&quot; Brayden said bluntly. &quot;Everything is not all right. Our family is sick—Brooklyn, the children, Mother, Briana. There&#x27;s a fever, and the physician says only Cretan medicine can cure it. I need that medicine, Ryley. I need it now.&quot;</p>
+<p id="p-203">Ryley&#x27;s expression shifted from joy to professional concern instantly. &quot;Describe the symptoms. Everything you can remember.&quot;</p>
+<p id="p-204">Brayden relayed everything Khaemwaset had told him—the sudden onset, the high fever, the rash, the breathing difficulties, the timeline. Ryley listened intently, occasionally asking clarifying questions.</p>
+<p id="p-205">&quot;Red Fever,&quot; Ryley said finally. &quot;We call it the Burning Sickness here. It comes from the mainland sometimes, brought by traders. We have medicine, yes, but Brayden—it&#x27;s expensive. The herb grows in only one valley on the island, and the preparation is complex.&quot;</p>
+<p id="p-206">&quot;I don&#x27;t care about the cost,&quot; Brayden said desperately. &quot;I&#x27;ll sell my boat, sell everything I own. I need that medicine.&quot;</p>
+<p id="p-207">&quot;You won&#x27;t have to sell anything,&quot; Ryley said firmly. &quot;You&#x27;re my brother. But I need to prepare it properly—it takes time, perhaps a day. If prepared incorrectly, it&#x27;s useless or even harmful.&quot;</p>
+<p id="p-208">&quot;A day?&quot; Brayden felt despair clutch at him. Every day mattered. Every hour mattered. &quot;Ryley, my baby daughter is dying. I don&#x27;t have a day.&quot;</p>
+<p id="p-209">&quot;You have to have a day,&quot; Ryley said gently but firmly. &quot;I will work through the night, I will recruit the best herbalists I know, and we will prepare it as fast as humanly possible. But rushing the preparation risks making it ineffective. Trust me, brother. Trust my skill as you want me to trust yours when you sail.&quot;</p>
+<p id="p-210">Brayden wanted to argue, wanted to demand the medicine immediately, but he looked at Ryley&#x27;s face and saw competence and confidence that reminded him of how Connor had trusted him to navigate through the storm. Everyone had their expertise. This was Ryley&#x27;s.</p>
+<p id="p-211">&quot;One day,&quot; Brayden agreed. &quot;But not a moment more.&quot;</p>
+<p id="p-212">&quot;Come,&quot; Ryley said. &quot;Bring your son, bring your crew, and I&#x27;ll find you accommodations. Then I&#x27;ll begin work immediately.&quot;</p>
+<p id="p-213">They were given rooms in the palace itself—a privilege extended to Ryley&#x27;s family, apparently, as the young physician had made himself valuable to the Minoan court. Connor arrived shortly after, marveling at the luxury of their quarters, the running water, the painted walls.</p>
+<p id="p-214">But Brayden couldn&#x27;t appreciate any of it. He paced the room like a caged animal, every instinct screaming at him to do something, to move, to act. Waiting felt impossible when he knew his family was suffering.</p>
+<p id="p-215">Asher, exhausted from the voyage, fell asleep almost immediately on a proper bed that was infinitely more comfortable than the boat&#x27;s deck. Connor tried to make conversation, to distract Brayden, but eventually gave up and went to explore the palace, leaving Brayden alone with his thoughts.</p>
+<p id="p-216">The night passed with agonizing slowness. Brayden tried to sleep and couldn&#x27;t. He tried to eat the food servants brought and couldn&#x27;t manage more than a few bites. He could only think of home, of Brooklyn&#x27;s fevered face, of Hattie&#x27;s weak cries, of his children suffering while he was here, helpless.</p>
+<p id="p-217">Dawn finally came, and with it, Ryley.</p>
+<p id="p-218">He looked exhausted, dark circles under his eyes, his clothes stained with various substances, but he carried a leather bag that he set down carefully on the table.</p>
+<p id="p-219">&quot;It&#x27;s ready,&quot; he said. &quot;Enough medicine for all your sick family members, with careful dosing. I&#x27;ve written detailed instructions—how much to give based on age and weight, how often, what symptoms to watch for. The improvement should be rapid once it enters the body—fever dropping within hours, full recovery within days.&quot;</p>
+<p id="p-220">Brayden grabbed his brother in a fierce embrace. &quot;Thank you. Thank you, Ryley.&quot;</p>
+<p id="p-221">&quot;Thank me by getting it home fast,&quot; Ryley said. &quot;And then tell me the whole story when you return. I want to know everything about my nieces and nephews, about how Mother and Dad  are doing, about your life. But first—go. Save them.&quot;</p>
+<p id="p-222">They left within the hour, the medicine secured carefully in a waterproof leather bag, provisions loaded for the return journey. Ryley came to the harbor to see them off, and Brayden noticed his brother pressing a heavy purse into Connor&#x27;s hands.</p>
+<p id="p-223">&quot;For the journey,&quot; Ryley said when Connor tried to protest. &quot;You&#x27;ll need supplies, and I&#x27;m doing well here. Consider it payment for all the times I borrowed your tools and never returned them.&quot;</p>
+<p id="p-224">The voyage home was faster than the outbound journey—the winds were favorable, Brayden knew the route now, and desperation lent them extra speed. They sailed day and night without stopping, taking turns at the tiller but none of them really sleeping, all of them aware of what was at stake.</p>
+<p id="p-225">The storm on the outbound journey had been terrifying, but this was worse in its own way—the constant, gnawing fear that they were already too late, that the medicine would arrive to find graves instead of patients.</p>
+<p id="p-226">On the third day of their return journey, they spotted the Egyptian coast. By evening of that same day, they were in the Nile. And by midnight, they were tying up at the dock near Bop&#x27;s farm, having completed a journey in eight days that should have taken three weeks.</p>
+<p id="p-227">Brayden grabbed the medicine bag and ran.</p>
 <h2>Part Seven: The Healing</h2>
-<p class="dropcap">The house was dark except for a single lamp burning in the window—Bop&#x27;s signal that someone still lived, still waited. Brayden burst through the door to find his Dad  sitting with Hattie in his arms, the old man&#x27;s face haggard with exhaustion and grief.</p>
-<p>&quot;Thank the gods,&quot; Bop breathed when he saw Brayden. &quot;I didn&#x27;t think... she&#x27;s barely alive, son. Just barely. And Brooklyn is worse, and Briana...&quot;</p>
-<p>&quot;I have medicine,&quot; Brayden said, already opening the bag, pulling out the vial Ryley had marked for infants. &quot;Tell me who&#x27;s sickest. We&#x27;ll start with them.&quot;</p>
-<p>Following Ryley&#x27;s careful instructions, they administered the medicine. Hattie first, drops of the precious liquid placed on her tongue, the baby too weak even to cry at the bitter taste. Then Brooklyn, then Briana, then Munga, then Teal&#x27;c.</p>
-<p>&quot;Paisley&#x27;s fever broke three days ago,&quot; Bop reported as they worked. &quot;She&#x27;s weak but recovering. She&#x27;s been helping me where she can, fetching water, watching over the others.&quot;</p>
-<p>Indeed, Paisley appeared from the sleeping room, thin and pale but on her feet. She ran to her Dad , and Brayden held her tight, feeling how fragile she&#x27;d become.</p>
-<p>&quot;I knew you&#x27;d come back,&quot; she whispered. &quot;I told everyone you&#x27;d bring medicine.&quot;</p>
-<p>The next hours were the longest of Brayden&#x27;s life. They&#x27;d given the medicine, but would it work? Would it work fast enough? Ryley had said improvement should be rapid, but what did rapid mean when every second felt like an eternity?</p>
-<p>Connor sat with Briana, holding his wife&#x27;s hand, whispering to her even though she couldn&#x27;t hear. Bop stayed with Munga, decades of marriage written in every gentle touch as he cooled her fevered skin. And Brayden held Brooklyn with Hattie between them, willing them both to live, to fight, to come back to him.</p>
-<p>Dawn approached, and with it came the first sign of hope.</p>
-<p>Hattie&#x27;s fever began to drop. Brayden felt it under his hand—the terrible heat that had radiated from her tiny body for days finally starting to abate. Her breathing grew stronger, less labored. And then, as the first light of dawn touched the windows, she opened her eyes—truly opened them, aware and present—and looked at her Dad .</p>
-<p>&quot;Hattie,&quot; Brayden whispered, tears streaming down his face. &quot;Hello, little one. Welcome back.&quot;</p>
-<p>Brooklyn stirred shortly after, her eyes fluttering open. &quot;Brayden?&quot;</p>
-<p>&quot;I&#x27;m here. I&#x27;m here, and you&#x27;re going to be fine. I brought medicine from Crete. You&#x27;re going to be fine.&quot;</p>
-<p>&quot;The children?&quot;</p>
-<p>&quot;All alive. All going to recover.&quot;</p>
-<p>She smiled weakly and closed her eyes again, but it was different now—peaceful sleep rather than fevered unconsciousness.</p>
-<p>Across the compound, Briana woke and asked for water. Munga&#x27;s fever broke. Teal&#x27;c sat up and announced he was hungry—the best possible sign.</p>
-<p>The medicine worked. Ryley&#x27;s skill had saved them all.</p>
-<p>The next days passed in a blur of recovery. The patients grew stronger hour by hour, their fevers gone, their appetite returning, their color improving. Khaemwaset came to check on them and pronounced it a miracle, asking detailed questions about the Cretan medicine that Brayden couldn&#x27;t fully answer.</p>
-<p>&quot;Your brother saved your family,&quot; the physician said. &quot;Medicine like this could save countless lives if we could produce it here.&quot;</p>
-<p>&quot;I&#x27;ll ask Ryley about it when I write to him,&quot; Brayden promised. &quot;Perhaps he could teach Egyptian physicians how to prepare it, or arrange for trade.&quot;</p>
-<p>Slowly, life returned to normal. Brooklyn resumed her basket weaving, though she tired easily and had to rest frequently. Teal&#x27;c and Paisley helped their grandDad  in the fields, supervised closely to ensure they didn&#x27;t overexert themselves. Hattie nursed eagerly, making up for days of barely eating, and began to put back on the weight she&#x27;d lost.</p>
-<p>A week after their return, when everyone was clearly on the path to full recovery, the family gathered for a proper meal—the first time they&#x27;d all been healthy and together since before the hunt.</p>
-<p>The gazelle meat they&#x27;d worked so hard for had spoiled in their absence, but Bop had other food, and they made a feast anyway. It wasn&#x27;t about the food; it was about being together, being alive, being whole.</p>
-<p>&quot;I want to hear everything,&quot; Brooklyn said, her hand in Brayden&#x27;s. &quot;About Crete, about the voyage, about Ryley. All of it.&quot;</p>
-<p>So Brayden told the story—the desperate voyage, the storm, the city of Knossos, seeing his brother after three years. Connor added details, and Asher contributed his own perspective, making everyone laugh with his four-year-old&#x27;s interpretation of events.</p>
-<p>&quot;You were very brave,&quot; Brooklyn told Asher, pulling him onto her lap even though she was still weak. &quot;Very brave to go with your papa on such a dangerous journey.&quot;</p>
-<p>&quot;I wanted to save everyone,&quot; Asher said simply. &quot;Like Teal&#x27;c saved me from the crocodile.&quot;</p>
-<p>&quot;You did save us,&quot; Teal&#x27;c said. &quot;You brought the medicine.&quot;</p>
-<p>&quot;Papa brought it. I just came along.&quot;</p>
-<p>&quot;You were there when I needed you,&quot; Brayden said. &quot;That&#x27;s what matters.&quot;</p>
-<p>As the evening wound down and children began to yawn, Bop pulled Brayden aside.</p>
-<p>&quot;I&#x27;m getting old,&quot; he said without preamble. &quot;This week, caring for everyone, I felt every one of my sixty-eight years. I don&#x27;t know how many more years I have, but I know they&#x27;re limited.&quot;</p>
-<p>&quot;Dad —&quot;</p>
-<p>&quot;Let me finish. I want to teach Connor and you everything I know about farming. The fields should stay in the family, and one of you should take them when I&#x27;m gone. Connor is talking about moving closer to the pyramid site, which is his right. But you, Brayden—you have children who love this land. Teal&#x27;c especially. I see how he looks at the fields, how he works the soil. He has the gift.&quot;</p>
-<p>&quot;He wants to sail,&quot; Brayden said softly.</p>
-<p>&quot;Maybe he wants both. Maybe he&#x27;ll be like you, having two homes—the river and the sea. But he should know farming too. They all should. It&#x27;s our legacy.&quot;</p>
-<p>Brayden nodded, understanding. &quot;I&#x27;ll learn, and I&#x27;ll teach them. I promise.&quot;</p>
-<p>That night, lying beside Brooklyn with Hattie asleep between them, Brayden reflected on the journey. Eight days that had felt like a lifetime. A voyage that had tested everything—his sailing skill, his courage, his endurance, his faith.</p>
-<p>But they&#x27;d survived. All of them. And in surviving, they&#x27;d proven something Brayden had always believed but now knew with absolute certainty: that family was worth any sacrifice, any risk, any journey.</p>
-<p>&quot;What are you thinking about?&quot; Brooklyn murmured sleepily.</p>
-<p>&quot;Home,&quot; Brayden said. &quot;I&#x27;m thinking about how I sailed across the Mediterranean and back, but the hardest part of the whole journey was leaving you. And how the best part was coming back.&quot;</p>
-<p>&quot;Ryley&#x27;s medicine saved us,&quot; Brooklyn said.</p>
-<p>&quot;Ryley&#x27;s medicine helped,&quot; Brayden agreed. &quot;But what saved us was love. Connor loved Briana enough to sail into unknown dangers. I loved all of you enough to cross the sea. Dad  loved us enough to care for you when he was exhausted past endurance. Asher loved his family enough to be brave when he was terrified. We saved each other.&quot;</p>
-<p>Brooklyn smiled and closed her eyes. &quot;Write to Ryley tomorrow. Tell him thank you, and tell him we want him to come home to visit. I want to see the brother who saved my life.&quot;</p>
-<p>&quot;I will,&quot; Brayden promised.</p>
-<p>Outside, the Nile flowed eternal, carrying water and silt and life itself. The stars wheeled overhead, the same stars that had guided Brayden to Crete and back. And in a modest house by the river, a family slept—scarred by illness but healed by medicine and love, bound together by trials that would become stories told to future generations.</p>
-<p>Somewhere in Crete, Ryley was probably mixing medicines and studying texts, building his reputation as a physician while missing the family he&#x27;d left behind. Brayden would write to him, would tell him about the miracle his medicine had worked, would invite him home.</p>
-<p>And somewhere in the darkness, Bop sat watching the stars, thinking about legacy and family and the farming knowledge he needed to pass on before his time ran out. He&#x27;d seen his children and grandchildren survive what should have killed them, and he knew more than ever that life was precious and fleeting.</p>
-<p>But for now, in this moment, everyone was alive. Everyone was healing. Everyone was together.</p>
-<p>And that, Brayden thought as sleep finally claimed him, was enough.</p>
+<p class="dropcap" id="p-228">The house was dark except for a single lamp burning in the window—Bop&#x27;s signal that someone still lived, still waited. Brayden burst through the door to find his Dad  sitting with Hattie in his arms, the old man&#x27;s face haggard with exhaustion and grief.</p>
+<p id="p-229">&quot;Thank the gods,&quot; Bop breathed when he saw Brayden. &quot;I didn&#x27;t think... she&#x27;s barely alive, son. Just barely. And Brooklyn is worse, and Briana...&quot;</p>
+<p id="p-230">&quot;I have medicine,&quot; Brayden said, already opening the bag, pulling out the vial Ryley had marked for infants. &quot;Tell me who&#x27;s sickest. We&#x27;ll start with them.&quot;</p>
+<p id="p-231">Following Ryley&#x27;s careful instructions, they administered the medicine. Hattie first, drops of the precious liquid placed on her tongue, the baby too weak even to cry at the bitter taste. Then Brooklyn, then Briana, then Munga, then Teal&#x27;c.</p>
+<p id="p-232">&quot;Paisley&#x27;s fever broke three days ago,&quot; Bop reported as they worked. &quot;She&#x27;s weak but recovering. She&#x27;s been helping me where she can, fetching water, watching over the others.&quot;</p>
+<p id="p-233">Indeed, Paisley appeared from the sleeping room, thin and pale but on her feet. She ran to her Dad , and Brayden held her tight, feeling how fragile she&#x27;d become.</p>
+<p id="p-234">&quot;I knew you&#x27;d come back,&quot; she whispered. &quot;I told everyone you&#x27;d bring medicine.&quot;</p>
+<p id="p-235">The next hours were the longest of Brayden&#x27;s life. They&#x27;d given the medicine, but would it work? Would it work fast enough? Ryley had said improvement should be rapid, but what did rapid mean when every second felt like an eternity?</p>
+<p id="p-236">Connor sat with Briana, holding his wife&#x27;s hand, whispering to her even though she couldn&#x27;t hear. Bop stayed with Munga, decades of marriage written in every gentle touch as he cooled her fevered skin. And Brayden held Brooklyn with Hattie between them, willing them both to live, to fight, to come back to him.</p>
+<p id="p-237">Dawn approached, and with it came the first sign of hope.</p>
+<p id="p-238">Hattie&#x27;s fever began to drop. Brayden felt it under his hand—the terrible heat that had radiated from her tiny body for days finally starting to abate. Her breathing grew stronger, less labored. And then, as the first light of dawn touched the windows, she opened her eyes—truly opened them, aware and present—and looked at her Dad .</p>
+<p id="p-239">&quot;Hattie,&quot; Brayden whispered, tears streaming down his face. &quot;Hello, little one. Welcome back.&quot;</p>
+<p id="p-240">Brooklyn stirred shortly after, her eyes fluttering open. &quot;Brayden?&quot;</p>
+<p id="p-241">&quot;I&#x27;m here. I&#x27;m here, and you&#x27;re going to be fine. I brought medicine from Crete. You&#x27;re going to be fine.&quot;</p>
+<p id="p-242">&quot;The children?&quot;</p>
+<p id="p-243">&quot;All alive. All going to recover.&quot;</p>
+<p id="p-244">She smiled weakly and closed her eyes again, but it was different now—peaceful sleep rather than fevered unconsciousness.</p>
+<p id="p-245">Across the compound, Briana woke and asked for water. Munga&#x27;s fever broke. Teal&#x27;c sat up and announced he was hungry—the best possible sign.</p>
+<p id="p-246">The medicine worked. Ryley&#x27;s skill had saved them all.</p>
+<p id="p-247">The next days passed in a blur of recovery. The patients grew stronger hour by hour, their fevers gone, their appetite returning, their color improving. Khaemwaset came to check on them and pronounced it a miracle, asking detailed questions about the Cretan medicine that Brayden couldn&#x27;t fully answer.</p>
+<p id="p-248">&quot;Your brother saved your family,&quot; the physician said. &quot;Medicine like this could save countless lives if we could produce it here.&quot;</p>
+<p id="p-249">&quot;I&#x27;ll ask Ryley about it when I write to him,&quot; Brayden promised. &quot;Perhaps he could teach Egyptian physicians how to prepare it, or arrange for trade.&quot;</p>
+<p id="p-250">Slowly, life returned to normal. Brooklyn resumed her basket weaving, though she tired easily and had to rest frequently. Teal&#x27;c and Paisley helped their grandDad  in the fields, supervised closely to ensure they didn&#x27;t overexert themselves. Hattie nursed eagerly, making up for days of barely eating, and began to put back on the weight she&#x27;d lost.</p>
+<p id="p-251">A week after their return, when everyone was clearly on the path to full recovery, the family gathered for a proper meal—the first time they&#x27;d all been healthy and together since before the hunt.</p>
+<p id="p-252">The gazelle meat they&#x27;d worked so hard for had spoiled in their absence, but Bop had other food, and they made a feast anyway. It wasn&#x27;t about the food; it was about being together, being alive, being whole.</p>
+<p id="p-253">&quot;I want to hear everything,&quot; Brooklyn said, her hand in Brayden&#x27;s. &quot;About Crete, about the voyage, about Ryley. All of it.&quot;</p>
+<p id="p-254">So Brayden told the story—the desperate voyage, the storm, the city of Knossos, seeing his brother after three years. Connor added details, and Asher contributed his own perspective, making everyone laugh with his four-year-old&#x27;s interpretation of events.</p>
+<p id="p-255">&quot;You were very brave,&quot; Brooklyn told Asher, pulling him onto her lap even though she was still weak. &quot;Very brave to go with your papa on such a dangerous journey.&quot;</p>
+<p id="p-256">&quot;I wanted to save everyone,&quot; Asher said simply. &quot;Like Teal&#x27;c saved me from the crocodile.&quot;</p>
+<p id="p-257">&quot;You did save us,&quot; Teal&#x27;c said. &quot;You brought the medicine.&quot;</p>
+<p id="p-258">&quot;Papa brought it. I just came along.&quot;</p>
+<p id="p-259">&quot;You were there when I needed you,&quot; Brayden said. &quot;That&#x27;s what matters.&quot;</p>
+<p id="p-260">As the evening wound down and children began to yawn, Bop pulled Brayden aside.</p>
+<p id="p-261">&quot;I&#x27;m getting old,&quot; he said without preamble. &quot;This week, caring for everyone, I felt every one of my sixty-eight years. I don&#x27;t know how many more years I have, but I know they&#x27;re limited.&quot;</p>
+<p id="p-262">&quot;Dad —&quot;</p>
+<p id="p-263">&quot;Let me finish. I want to teach Connor and you everything I know about farming. The fields should stay in the family, and one of you should take them when I&#x27;m gone. Connor is talking about moving closer to the pyramid site, which is his right. But you, Brayden—you have children who love this land. Teal&#x27;c especially. I see how he looks at the fields, how he works the soil. He has the gift.&quot;</p>
+<p id="p-264">&quot;He wants to sail,&quot; Brayden said softly.</p>
+<p id="p-265">&quot;Maybe he wants both. Maybe he&#x27;ll be like you, having two homes—the river and the sea. But he should know farming too. They all should. It&#x27;s our legacy.&quot;</p>
+<p id="p-266">Brayden nodded, understanding. &quot;I&#x27;ll learn, and I&#x27;ll teach them. I promise.&quot;</p>
+<p id="p-267">That night, lying beside Brooklyn with Hattie asleep between them, Brayden reflected on the journey. Eight days that had felt like a lifetime. A voyage that had tested everything—his sailing skill, his courage, his endurance, his faith.</p>
+<p id="p-268">But they&#x27;d survived. All of them. And in surviving, they&#x27;d proven something Brayden had always believed but now knew with absolute certainty: that family was worth any sacrifice, any risk, any journey.</p>
+<p id="p-269">&quot;What are you thinking about?&quot; Brooklyn murmured sleepily.</p>
+<p id="p-270">&quot;Home,&quot; Brayden said. &quot;I&#x27;m thinking about how I sailed across the Mediterranean and back, but the hardest part of the whole journey was leaving you. And how the best part was coming back.&quot;</p>
+<p id="p-271">&quot;Ryley&#x27;s medicine saved us,&quot; Brooklyn said.</p>
+<p id="p-272">&quot;Ryley&#x27;s medicine helped,&quot; Brayden agreed. &quot;But what saved us was love. Connor loved Briana enough to sail into unknown dangers. I loved all of you enough to cross the sea. Dad  loved us enough to care for you when he was exhausted past endurance. Asher loved his family enough to be brave when he was terrified. We saved each other.&quot;</p>
+<p id="p-273">Brooklyn smiled and closed her eyes. &quot;Write to Ryley tomorrow. Tell him thank you, and tell him we want him to come home to visit. I want to see the brother who saved my life.&quot;</p>
+<p id="p-274">&quot;I will,&quot; Brayden promised.</p>
+<p id="p-275">Outside, the Nile flowed eternal, carrying water and silt and life itself. The stars wheeled overhead, the same stars that had guided Brayden to Crete and back. And in a modest house by the river, a family slept—scarred by illness but healed by medicine and love, bound together by trials that would become stories told to future generations.</p>
+<p id="p-276">Somewhere in Crete, Ryley was probably mixing medicines and studying texts, building his reputation as a physician while missing the family he&#x27;d left behind. Brayden would write to him, would tell him about the miracle his medicine had worked, would invite him home.</p>
+<p id="p-277">And somewhere in the darkness, Bop sat watching the stars, thinking about legacy and family and the farming knowledge he needed to pass on before his time ran out. He&#x27;d seen his children and grandchildren survive what should have killed them, and he knew more than ever that life was precious and fleeting.</p>
+<p id="p-278">But for now, in this moment, everyone was alive. Everyone was healing. Everyone was together.</p>
+<p id="p-279">And that, Brayden thought as sleep finally claimed him, was enough.</p>
 <div class="end">&#10086; &#10086; &#10086;</div>
 </article>
 <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="card read" href="02-the-tomb-of-shadows-book-2.html">&larr; The Tomb of Shadows: Book 2</a><a class="card read" href="04-the-coop-the-crickets-and-the-clever-solution-book-4.html" style="margin-left:auto">The Coop, the Crickets, and the Clever Solution: Book 4 &rarr;</a></div>
 </main>
 <footer>&#9775; The Workman Family Chronicles &#9775;</footer>
 
+<script src="../bookmarks.js" defer></script>
 </body></html>

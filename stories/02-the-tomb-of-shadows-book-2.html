@@ -90,6 +90,16 @@ article.paper{
 .gl-left{left:-40px} .gl-right{right:-40px}
 @media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
 
+
+html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
+a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
+.bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
+.bm-btn:hover{filter:brightness(1.1)}
+.bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
+.bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
+.bm-toast.bm-hide{opacity:0}
+@media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
@@ -160,265 +170,266 @@ main{padding-bottom:75vh}</style>
 <h1>The Tomb of Shadows: Book 2</h1>
 <div class="byline">The Workman Family</div>
 <h2>Part One: The Harvest Season</h2>
-<p class="dropcap">The barley stood golden and ready, stretching across Bop and Munga&#x27;s fields like a sea of grain that swayed in the morning breeze off the Nile. Brayden swung his bronze sickle in smooth, practiced arcs, each stroke bringing down a sheaf that Brooklyn gathered and bound with swift, expert hands. After weeks at sea transporting copper from the mines beyond the Red Sea, the rhythmic work of harvest felt almost meditative to him, a connection to the land that balanced his life on the water.</p>
-<p>&quot;You&#x27;ve grown soft on your boats,&quot; Brooklyn teased, noting how her husband paused to wipe sweat from his brow. &quot;A morning&#x27;s harvest and already you&#x27;re tired?&quot;</p>
-<p>&quot;Soft?&quot; Brayden laughed, flexing his arms dramatically. &quot;These are sailor&#x27;s muscles, wife. Built for hauling rope and managing sails, not farmwork. Though I&#x27;ll admit, my dad&#x27;s fields seem to have grown since my last leave.&quot;</p>
-<p>&quot;The Nile was generous this year,&quot; came Bop&#x27;s voice from the adjacent row. At fifty-six, Brayden&#x27;s father still worked with the steady determination that had kept his family fed for decades. &quot;The flood brought rich silt, and the gods have blessed us with good weather. We&#x27;ll have enough barley to trade for luxuries this year.&quot;</p>
-<p>&quot;More than enough,&quot; added Munga, working alongside her husband with the ease of thirty-five years of marriage. She was a small woman, weathered by the sun but still strong, her hands as quick with a sickle as Brooklyn&#x27;s were with weaving palm fronds. &quot;Perhaps enough to buy that copper pot I&#x27;ve been eyeing at the market.&quot;</p>
-<p>Brooklyn smiled, adjusting the sling where seven-month-old Hattie dozed against her chest, somehow sleeping through the noise and activity. The baby had been fussy all night, teething, but now seemed content in the warmth of her mother&#x27;s body and the gentle rhythm of work.</p>
-<p>&quot;Speaking of copper,&quot; Bop said, glancing at his son, &quot;how long before your next voyage?&quot;</p>
-<p>&quot;Ten days, perhaps twelve,&quot; Brayden replied. &quot;The copper from the last shipment is being smelted now and formed into tools for the pyramid construction. Chisels, mainly, and hammers. The foreman says they go through them quickly—the limestone is hard, and the tools wear down fast.&quot;</p>
-<p>&quot;And the Red Sea treated you well on your last crossing?&quot;</p>
-<p>Brayden&#x27;s expression darkened slightly. &quot;Well enough, though we saw a storm that would have sunk a lesser vessel. The waves rose higher than our mast, and the wind howled like Set himself was angry. But the boat held, and my crew knows their work. We lost some cargo—three ingots went overboard when a rope snapped—but the rest made it through.&quot;</p>
-<p>&quot;Three ingots!&quot; Munga exclaimed. &quot;That&#x27;s a fortune lost to the sea.&quot;</p>
-<p>&quot;Better the copper than my life,&quot; Brayden said philosophically. &quot;The mining company accepts such losses as part of the trade. They know the Red Sea&#x27;s temperament.&quot;</p>
-<p>They worked in companionable silence for a while, the only sounds the swish of sickles through grain, the chatter of birds overhead, and the distant laughter of children. Teal&#x27;c, Paisley, and Asher were supposed to be gleaning—gathering the grain that fell during harvest—but from the sound of it, they&#x27;d turned the work into some kind of game.</p>
-<p>Brooklyn looked up to check on them and smiled at what she saw. Teal&#x27;c and Asher were racing each other to collect dropped grain, their reed baskets bouncing on their backs. Paisley, more methodical as always, worked steadily, her basket already half-full while her brothers&#x27; remained mostly empty.</p>
-<p>&quot;Those boys,&quot; Brooklyn said fondly. &quot;More energy than sense.&quot;</p>
-<p>&quot;They&#x27;re young yet,&quot; Munga said. &quot;Let them play while they work. Soon enough they&#x27;ll be grown, with responsibilities that make gleaning seem like a pleasant memory.&quot;</p>
-<p>&quot;Teal&#x27;c has already shown himself responsible beyond his years,&quot; Bop said with unmistakable pride. &quot;Let us remember that brave moment of Teal’c’s!&quot;</p>
-<p>Brayden looked up sharply. “One I&#x27;m proud of him for!&quot;</p>
-<p>Bop took a breath and told about the crocodile—how Asher had wandered into deeper water despite warnings, how the great beast had emerged from the murky depths, how six-year-old Teal&#x27;c had run into danger without hesitation, throwing stones and screaming to draw the predator&#x27;s attention away from his younger brother.</p>
-<p>&quot;He could have been killed,&quot; Brayden said quietly when Bop finished, his face pale despite the sun&#x27;s heat.</p>
-<p>&quot;But he wasn&#x27;t,&quot; Brooklyn replied. &quot;Your father was there, and between him and Teal&#x27;c, they drove the crocodile away. Both boys were shaken but unharmed.&quot;</p>
-<p>&quot;I spoke to the boy afterward,&quot; Bop added. &quot;Asked him why he didn&#x27;t run for help instead of facing the crocodile himself. Do you know what he said?&quot;</p>
-<p>Brayden shook his head.</p>
-<p>&quot;He said, &#x27;Papa told me to watch over Asher. There wasn&#x27;t time for help.&#x27;&quot; Bop&#x27;s eyes were bright with emotion. &quot;Six years old, and already he understands duty.&quot;</p>
-<p>Brayden set down his sickle and looked across the field to where his sons were now wrestling playfully, their gleaning forgotten. Teal&#x27;c had Asher in a gentle headlock, and both were laughing. The bond between them was visible even from a distance—the protective stance of the older brother, the absolute trust of the younger.</p>
-<p>&quot;I should speak with him, and repraise him for his bravery&quot; Brayden said.</p>
-<p>&quot;You will,&quot; Brooklyn assured him. &quot;But perhaps let them be children a little longer this morning. They&#x27;ve both been having nightmares—Asher about crocodiles, Teal&#x27;c about not being fast enough. Let them play. Let them remember that they&#x27;re safe.&quot;</p>
-<p>Brayden nodded slowly, picking up his sickle again. &quot;When I was at sea during the storm, when the waves were trying to tear my boat apart, all I could think about was getting home to all of you. The copper didn&#x27;t matter. The payment didn&#x27;t matter. Only getting back to my family.&quot;</p>
-<p>&quot;And you did,&quot; Brooklyn said softly, touching his arm. &quot;You always do.&quot;</p>
-<p>They returned to work, but Brooklyn noticed that Brayden&#x27;s eyes kept drifting to his children, watching them with a new intensity, perhaps remembering more fully how quickly everything could change, how fragile the boundary was between safety and disaster.</p>
+<p class="dropcap" id="p-0">The barley stood golden and ready, stretching across Bop and Munga&#x27;s fields like a sea of grain that swayed in the morning breeze off the Nile. Brayden swung his bronze sickle in smooth, practiced arcs, each stroke bringing down a sheaf that Brooklyn gathered and bound with swift, expert hands. After weeks at sea transporting copper from the mines beyond the Red Sea, the rhythmic work of harvest felt almost meditative to him, a connection to the land that balanced his life on the water.</p>
+<p id="p-1">&quot;You&#x27;ve grown soft on your boats,&quot; Brooklyn teased, noting how her husband paused to wipe sweat from his brow. &quot;A morning&#x27;s harvest and already you&#x27;re tired?&quot;</p>
+<p id="p-2">&quot;Soft?&quot; Brayden laughed, flexing his arms dramatically. &quot;These are sailor&#x27;s muscles, wife. Built for hauling rope and managing sails, not farmwork. Though I&#x27;ll admit, my dad&#x27;s fields seem to have grown since my last leave.&quot;</p>
+<p id="p-3">&quot;The Nile was generous this year,&quot; came Bop&#x27;s voice from the adjacent row. At fifty-six, Brayden&#x27;s father still worked with the steady determination that had kept his family fed for decades. &quot;The flood brought rich silt, and the gods have blessed us with good weather. We&#x27;ll have enough barley to trade for luxuries this year.&quot;</p>
+<p id="p-4">&quot;More than enough,&quot; added Munga, working alongside her husband with the ease of thirty-five years of marriage. She was a small woman, weathered by the sun but still strong, her hands as quick with a sickle as Brooklyn&#x27;s were with weaving palm fronds. &quot;Perhaps enough to buy that copper pot I&#x27;ve been eyeing at the market.&quot;</p>
+<p id="p-5">Brooklyn smiled, adjusting the sling where seven-month-old Hattie dozed against her chest, somehow sleeping through the noise and activity. The baby had been fussy all night, teething, but now seemed content in the warmth of her mother&#x27;s body and the gentle rhythm of work.</p>
+<p id="p-6">&quot;Speaking of copper,&quot; Bop said, glancing at his son, &quot;how long before your next voyage?&quot;</p>
+<p id="p-7">&quot;Ten days, perhaps twelve,&quot; Brayden replied. &quot;The copper from the last shipment is being smelted now and formed into tools for the pyramid construction. Chisels, mainly, and hammers. The foreman says they go through them quickly—the limestone is hard, and the tools wear down fast.&quot;</p>
+<p id="p-8">&quot;And the Red Sea treated you well on your last crossing?&quot;</p>
+<p id="p-9">Brayden&#x27;s expression darkened slightly. &quot;Well enough, though we saw a storm that would have sunk a lesser vessel. The waves rose higher than our mast, and the wind howled like Set himself was angry. But the boat held, and my crew knows their work. We lost some cargo—three ingots went overboard when a rope snapped—but the rest made it through.&quot;</p>
+<p id="p-10">&quot;Three ingots!&quot; Munga exclaimed. &quot;That&#x27;s a fortune lost to the sea.&quot;</p>
+<p id="p-11">&quot;Better the copper than my life,&quot; Brayden said philosophically. &quot;The mining company accepts such losses as part of the trade. They know the Red Sea&#x27;s temperament.&quot;</p>
+<p id="p-12">They worked in companionable silence for a while, the only sounds the swish of sickles through grain, the chatter of birds overhead, and the distant laughter of children. Teal&#x27;c, Paisley, and Asher were supposed to be gleaning—gathering the grain that fell during harvest—but from the sound of it, they&#x27;d turned the work into some kind of game.</p>
+<p id="p-13">Brooklyn looked up to check on them and smiled at what she saw. Teal&#x27;c and Asher were racing each other to collect dropped grain, their reed baskets bouncing on their backs. Paisley, more methodical as always, worked steadily, her basket already half-full while her brothers&#x27; remained mostly empty.</p>
+<p id="p-14">&quot;Those boys,&quot; Brooklyn said fondly. &quot;More energy than sense.&quot;</p>
+<p id="p-15">&quot;They&#x27;re young yet,&quot; Munga said. &quot;Let them play while they work. Soon enough they&#x27;ll be grown, with responsibilities that make gleaning seem like a pleasant memory.&quot;</p>
+<p id="p-16">&quot;Teal&#x27;c has already shown himself responsible beyond his years,&quot; Bop said with unmistakable pride. &quot;Let us remember that brave moment of Teal’c’s!&quot;</p>
+<p id="p-17">Brayden looked up sharply. “One I&#x27;m proud of him for!&quot;</p>
+<p id="p-18">Bop took a breath and told about the crocodile—how Asher had wandered into deeper water despite warnings, how the great beast had emerged from the murky depths, how six-year-old Teal&#x27;c had run into danger without hesitation, throwing stones and screaming to draw the predator&#x27;s attention away from his younger brother.</p>
+<p id="p-19">&quot;He could have been killed,&quot; Brayden said quietly when Bop finished, his face pale despite the sun&#x27;s heat.</p>
+<p id="p-20">&quot;But he wasn&#x27;t,&quot; Brooklyn replied. &quot;Your father was there, and between him and Teal&#x27;c, they drove the crocodile away. Both boys were shaken but unharmed.&quot;</p>
+<p id="p-21">&quot;I spoke to the boy afterward,&quot; Bop added. &quot;Asked him why he didn&#x27;t run for help instead of facing the crocodile himself. Do you know what he said?&quot;</p>
+<p id="p-22">Brayden shook his head.</p>
+<p id="p-23">&quot;He said, &#x27;Papa told me to watch over Asher. There wasn&#x27;t time for help.&#x27;&quot; Bop&#x27;s eyes were bright with emotion. &quot;Six years old, and already he understands duty.&quot;</p>
+<p id="p-24">Brayden set down his sickle and looked across the field to where his sons were now wrestling playfully, their gleaning forgotten. Teal&#x27;c had Asher in a gentle headlock, and both were laughing. The bond between them was visible even from a distance—the protective stance of the older brother, the absolute trust of the younger.</p>
+<p id="p-25">&quot;I should speak with him, and repraise him for his bravery&quot; Brayden said.</p>
+<p id="p-26">&quot;You will,&quot; Brooklyn assured him. &quot;But perhaps let them be children a little longer this morning. They&#x27;ve both been having nightmares—Asher about crocodiles, Teal&#x27;c about not being fast enough. Let them play. Let them remember that they&#x27;re safe.&quot;</p>
+<p id="p-27">Brayden nodded slowly, picking up his sickle again. &quot;When I was at sea during the storm, when the waves were trying to tear my boat apart, all I could think about was getting home to all of you. The copper didn&#x27;t matter. The payment didn&#x27;t matter. Only getting back to my family.&quot;</p>
+<p id="p-28">&quot;And you did,&quot; Brooklyn said softly, touching his arm. &quot;You always do.&quot;</p>
+<p id="p-29">They returned to work, but Brooklyn noticed that Brayden&#x27;s eyes kept drifting to his children, watching them with a new intensity, perhaps remembering more fully how quickly everything could change, how fragile the boundary was between safety and disaster.</p>
 <h2>Part Two: The Discovery</h2>
-<p class="dropcap">By midday, the sun was merciless, and even the hardened farmers needed rest. Munga had prepared a meal of bread, cheese, dates, and goat milk, which they ate in the shade of a large sycamore tree that grew at the field&#x27;s edge. Hattie woke and nursed, her small hands clutching at Brooklyn&#x27;s dress, her dark eyes watching the world with infant curiosity.</p>
-<p>&quot;Mama,&quot; Paisley said, settling beside her mother with her own piece of bread, &quot;may we explore after we eat? Teal&#x27;c says he saw something interesting at the far end of Grandfather&#x27;s property.&quot;</p>
-<p>Brooklyn glanced at Brayden, who looked to his father. &quot;What&#x27;s at the far end? I don&#x27;t remember anything there but rocks and scrub.&quot;</p>
-<p>&quot;There&#x27;s an old structure,&quot; Bop said slowly. &quot;I&#x27;d forgotten about it, honestly. It&#x27;s been there since before my grandfather&#x27;s time. Some say it&#x27;s the entrance to a tomb, though I&#x27;ve never investigated. The entrance is half-buried with sand and rocks.&quot;</p>
-<p>&quot;A tomb?&quot; Teal&#x27;c perked up immediately, drawn like all children to the mysterious and forbidden. &quot;A pharaoh&#x27;s tomb?&quot;</p>
-<p>&quot;More likely a minor official or a wealthy merchant,&quot; Munga said practically. &quot;True pharaohs are buried in the great necropolis, not in small tombs near barley fields. Though I suppose it could be from the old times, before the great pyramids, when burials were simpler.&quot;</p>
-<p>&quot;Can we go see it?&quot; Asher asked, his four-year-old face alight with excitement. &quot;Please?&quot;</p>
-<p>Brooklyn&#x27;s instinct was to say no. The crocodile incident was too fresh, her fear for her children too raw. But she also knew that children needed to explore, to discover, to test their boundaries. Keeping them wrapped in linen and locked in the house would only make them reckless when freedom finally came.</p>
-<p>&quot;If your father agrees, and if you follow rules,&quot; she said carefully. &quot;You stay together. You don&#x27;t go into any structure that looks unstable. You&#x27;re back before the sun moves two hands&#x27; width. And Teal&#x27;c, you&#x27;re responsible for your brother and sister.&quot;</p>
-<p>&quot;I can be responsible for myself,&quot; Paisley objected, with the indignation of a six-year-old girl who&#x27;d recently helped her mother complete twelve intricate baskets for a noble family.</p>
-<p>&quot;Then you&#x27;re all responsible for each other,&quot; Brooklyn amended. &quot;Is that acceptable?&quot;</p>
-<p>All three children nodded eagerly.</p>
-<p>Brayden looked uncertain, but Bop spoke up. &quot;The area is safe enough in daylight. No crocodiles that far from the river, and most snakes shelter from the heat this time of day. Let them explore. I did the same when I was their age, and it didn&#x27;t kill me.&quot;</p>
-<p>&quot;That&#x27;s not as reassuring as you think it is,&quot; Brayden muttered, but he nodded. &quot;Go, then. But heed your mother&#x27;s rules. All of them.&quot;</p>
-<p>The children scattered like startled quail, racing across the stubbled field toward the rocky area that marked the boundary of Bop&#x27;s land. Brooklyn watched them go, Hattie now asleep again against her chest, and tried to quiet the maternal anxiety that whispered of a thousand possible disasters.</p>
-<p>&quot;They&#x27;ll be fine,&quot; Munga said, reading her daughter-in-law&#x27;s expression. &quot;Children need adventures. How else do they learn courage?&quot;</p>
-<p>&quot;Teal&#x27;c has already learned courage,&quot; Brooklyn said quietly. &quot;Perhaps more than I wished him to know at six years old.&quot;</p>
-<p>The children ran until they were breathless, finally slowing as they reached the rocky outcropping their grandfather had described. It rose from the desert floor like a broken tooth, limestone worn smooth by countless years of wind and sand. And there, half-hidden behind a tumble of smaller rocks and desert scrub, was an opening.</p>
-<p>It wasn&#x27;t impressive—perhaps three feet high and equally wide, the edges carved with symbols so worn by time that they were barely visible. But to three children raised on stories of the old pharaohs and their treasure-filled tombs, it was magnificent.</p>
-<p>&quot;It&#x27;s real,&quot; Teal&#x27;c breathed, approaching slowly. &quot;An actual tomb.&quot;</p>
-<p>Paisley hung back, her practical nature warring with curiosity. &quot;Mama said we shouldn&#x27;t go in if it looks unstable.&quot;</p>
-<p>&quot;We&#x27;ll just look inside,&quot; Teal&#x27;c said. &quot;We won&#x27;t go far. Just far enough to see what&#x27;s there.&quot;</p>
-<p>&quot;I want to see treasure!&quot; Asher declared, already trying to squeeze through the opening.</p>
-<p>&quot;Wait,&quot; Teal&#x27;c grabbed his brother&#x27;s shoulder. &quot;We need light. We can&#x27;t see anything in the dark.&quot;</p>
-<p>They&#x27;d come unprepared for tomb exploration, having expected perhaps some old stones or broken pottery, not an actual entrance to an underground structure. Paisley, ever resourceful, had an idea.</p>
-<p>&quot;The field,&quot; she said. &quot;Grandfather left oil lamps there for working after dark during harvest season. I&#x27;ll run back and get one.&quot;</p>
-<p>&quot;Mama said we stay together,&quot; Teal&#x27;c reminded her.</p>
-<p>&quot;You can see me the whole way,&quot; Paisley pointed out. &quot;Look, I&#x27;ll wave when I get there.&quot;</p>
-<p>It made sense, and Teal&#x27;c reluctantly agreed. They watched as their sister raced back across the field, her thin legs carrying her swiftly over the rough ground. She was tall for six years old, and she was full of determination—a trait she&#x27;d inherited from Brooklyn along with her talent for weaving.</p>
-<p>True to her word, Paisley waved when she reached the work site, spoke briefly with the adults who were resting in the shade, then started back with a small clay oil lamp clutched carefully in both hands.</p>
-<p>&quot;Got it!&quot; she announced triumphantly upon her return. &quot;Grandfather said to be careful with the flame and not to burn down any tombs.&quot;</p>
-<p>&quot;How do you burn down a tomb?&quot; Asher asked, confused.</p>
-<p>&quot;You don&#x27;t, that&#x27;s the point,&quot; Paisley said with exaggerated patience. &quot;Now, are we going in or not?&quot;</p>
-<p>Teal&#x27;c struck a light from the flint and striker he carried—a tool his father had given him, trusting him with fire—and lit the lamp. The small flame pushed back the darkness, revealing a passage that descended at a gentle angle into the earth.</p>
-<p>&quot;Stay close,&quot; Teal&#x27;c said, channeling his father&#x27;s authoritative tone. &quot;Hold hands.&quot;</p>
-<p>They entered the tomb.</p>
+<p class="dropcap" id="p-30">By midday, the sun was merciless, and even the hardened farmers needed rest. Munga had prepared a meal of bread, cheese, dates, and goat milk, which they ate in the shade of a large sycamore tree that grew at the field&#x27;s edge. Hattie woke and nursed, her small hands clutching at Brooklyn&#x27;s dress, her dark eyes watching the world with infant curiosity.</p>
+<p id="p-31">&quot;Mama,&quot; Paisley said, settling beside her mother with her own piece of bread, &quot;may we explore after we eat? Teal&#x27;c says he saw something interesting at the far end of Grandfather&#x27;s property.&quot;</p>
+<p id="p-32">Brooklyn glanced at Brayden, who looked to his father. &quot;What&#x27;s at the far end? I don&#x27;t remember anything there but rocks and scrub.&quot;</p>
+<p id="p-33">&quot;There&#x27;s an old structure,&quot; Bop said slowly. &quot;I&#x27;d forgotten about it, honestly. It&#x27;s been there since before my grandfather&#x27;s time. Some say it&#x27;s the entrance to a tomb, though I&#x27;ve never investigated. The entrance is half-buried with sand and rocks.&quot;</p>
+<p id="p-34">&quot;A tomb?&quot; Teal&#x27;c perked up immediately, drawn like all children to the mysterious and forbidden. &quot;A pharaoh&#x27;s tomb?&quot;</p>
+<p id="p-35">&quot;More likely a minor official or a wealthy merchant,&quot; Munga said practically. &quot;True pharaohs are buried in the great necropolis, not in small tombs near barley fields. Though I suppose it could be from the old times, before the great pyramids, when burials were simpler.&quot;</p>
+<p id="p-36">&quot;Can we go see it?&quot; Asher asked, his four-year-old face alight with excitement. &quot;Please?&quot;</p>
+<p id="p-37">Brooklyn&#x27;s instinct was to say no. The crocodile incident was too fresh, her fear for her children too raw. But she also knew that children needed to explore, to discover, to test their boundaries. Keeping them wrapped in linen and locked in the house would only make them reckless when freedom finally came.</p>
+<p id="p-38">&quot;If your father agrees, and if you follow rules,&quot; she said carefully. &quot;You stay together. You don&#x27;t go into any structure that looks unstable. You&#x27;re back before the sun moves two hands&#x27; width. And Teal&#x27;c, you&#x27;re responsible for your brother and sister.&quot;</p>
+<p id="p-39">&quot;I can be responsible for myself,&quot; Paisley objected, with the indignation of a six-year-old girl who&#x27;d recently helped her mother complete twelve intricate baskets for a noble family.</p>
+<p id="p-40">&quot;Then you&#x27;re all responsible for each other,&quot; Brooklyn amended. &quot;Is that acceptable?&quot;</p>
+<p id="p-41">All three children nodded eagerly.</p>
+<p id="p-42">Brayden looked uncertain, but Bop spoke up. &quot;The area is safe enough in daylight. No crocodiles that far from the river, and most snakes shelter from the heat this time of day. Let them explore. I did the same when I was their age, and it didn&#x27;t kill me.&quot;</p>
+<p id="p-43">&quot;That&#x27;s not as reassuring as you think it is,&quot; Brayden muttered, but he nodded. &quot;Go, then. But heed your mother&#x27;s rules. All of them.&quot;</p>
+<p id="p-44">The children scattered like startled quail, racing across the stubbled field toward the rocky area that marked the boundary of Bop&#x27;s land. Brooklyn watched them go, Hattie now asleep again against her chest, and tried to quiet the maternal anxiety that whispered of a thousand possible disasters.</p>
+<p id="p-45">&quot;They&#x27;ll be fine,&quot; Munga said, reading her daughter-in-law&#x27;s expression. &quot;Children need adventures. How else do they learn courage?&quot;</p>
+<p id="p-46">&quot;Teal&#x27;c has already learned courage,&quot; Brooklyn said quietly. &quot;Perhaps more than I wished him to know at six years old.&quot;</p>
+<p id="p-47">The children ran until they were breathless, finally slowing as they reached the rocky outcropping their grandfather had described. It rose from the desert floor like a broken tooth, limestone worn smooth by countless years of wind and sand. And there, half-hidden behind a tumble of smaller rocks and desert scrub, was an opening.</p>
+<p id="p-48">It wasn&#x27;t impressive—perhaps three feet high and equally wide, the edges carved with symbols so worn by time that they were barely visible. But to three children raised on stories of the old pharaohs and their treasure-filled tombs, it was magnificent.</p>
+<p id="p-49">&quot;It&#x27;s real,&quot; Teal&#x27;c breathed, approaching slowly. &quot;An actual tomb.&quot;</p>
+<p id="p-50">Paisley hung back, her practical nature warring with curiosity. &quot;Mama said we shouldn&#x27;t go in if it looks unstable.&quot;</p>
+<p id="p-51">&quot;We&#x27;ll just look inside,&quot; Teal&#x27;c said. &quot;We won&#x27;t go far. Just far enough to see what&#x27;s there.&quot;</p>
+<p id="p-52">&quot;I want to see treasure!&quot; Asher declared, already trying to squeeze through the opening.</p>
+<p id="p-53">&quot;Wait,&quot; Teal&#x27;c grabbed his brother&#x27;s shoulder. &quot;We need light. We can&#x27;t see anything in the dark.&quot;</p>
+<p id="p-54">They&#x27;d come unprepared for tomb exploration, having expected perhaps some old stones or broken pottery, not an actual entrance to an underground structure. Paisley, ever resourceful, had an idea.</p>
+<p id="p-55">&quot;The field,&quot; she said. &quot;Grandfather left oil lamps there for working after dark during harvest season. I&#x27;ll run back and get one.&quot;</p>
+<p id="p-56">&quot;Mama said we stay together,&quot; Teal&#x27;c reminded her.</p>
+<p id="p-57">&quot;You can see me the whole way,&quot; Paisley pointed out. &quot;Look, I&#x27;ll wave when I get there.&quot;</p>
+<p id="p-58">It made sense, and Teal&#x27;c reluctantly agreed. They watched as their sister raced back across the field, her thin legs carrying her swiftly over the rough ground. She was tall for six years old, and she was full of determination—a trait she&#x27;d inherited from Brooklyn along with her talent for weaving.</p>
+<p id="p-59">True to her word, Paisley waved when she reached the work site, spoke briefly with the adults who were resting in the shade, then started back with a small clay oil lamp clutched carefully in both hands.</p>
+<p id="p-60">&quot;Got it!&quot; she announced triumphantly upon her return. &quot;Grandfather said to be careful with the flame and not to burn down any tombs.&quot;</p>
+<p id="p-61">&quot;How do you burn down a tomb?&quot; Asher asked, confused.</p>
+<p id="p-62">&quot;You don&#x27;t, that&#x27;s the point,&quot; Paisley said with exaggerated patience. &quot;Now, are we going in or not?&quot;</p>
+<p id="p-63">Teal&#x27;c struck a light from the flint and striker he carried—a tool his father had given him, trusting him with fire—and lit the lamp. The small flame pushed back the darkness, revealing a passage that descended at a gentle angle into the earth.</p>
+<p id="p-64">&quot;Stay close,&quot; Teal&#x27;c said, channeling his father&#x27;s authoritative tone. &quot;Hold hands.&quot;</p>
+<p id="p-65">They entered the tomb.</p>
 <h2>Part Three: Into Darkness</h2>
-<p class="dropcap">The passage was narrow enough that they had to walk single file—Teal&#x27;c in front with the lamp, Paisley in the middle, and Asher bringing up the rear, one hand clutching his sister&#x27;s dress. The walls were carved limestone, surprisingly smooth, decorated with faded paintings that the lamplight revealed in fragments: figures in profile, hieroglyphs telling stories they couldn&#x27;t read, images of boats and birds and the sun&#x27;s journey through the underworld.</p>
-<p>&quot;It&#x27;s beautiful,&quot; Paisley whispered, awed despite her practical nature.</p>
-<p>&quot;It&#x27;s dark,&quot; Asher said, his voice small. &quot;Maybe we should go back.&quot;</p>
-<p>&quot;Just a little further,&quot; Teal&#x27;c said, though he was beginning to feel uncertain himself. The passage seemed to descend forever, and the air was growing close and stale. &quot;We&#x27;ll see what&#x27;s at the bottom, then we&#x27;ll turn around.&quot;</p>
-<p>The passage opened suddenly into a chamber. Their small lamp couldn&#x27;t illuminate the whole space, but they could see enough to know it was significant—perhaps twenty feet across, with a ceiling high enough that the lamplight didn&#x27;t reach it. The walls were covered in paintings, better preserved here in the protected darkness: scenes of harvest and hunting, of offerings being made to gods, of a man—presumably the tomb&#x27;s occupant—surrounded by family and servants.</p>
-<p>&quot;Look!&quot; Asher pointed to the far corner where something gleamed in the lamplight.</p>
-<p>They approached cautiously and found a collection of objects: pottery jars, their seals long broken; a wooden chair, collapsed from age; what might have been a wooden boat model, now mostly dust; and yes, a few objects that gleamed—bronze tools, some copper jewelry, small treasures meant to accompany the dead into the afterlife.</p>
-<p>&quot;We shouldn&#x27;t touch anything,&quot; Paisley said firmly. &quot;These belong to the person buried here. It&#x27;s their property for the afterlife.&quot;</p>
-<p>&quot;Just one piece?&quot; Asher reached toward a small bronze ankh. &quot;To show Mama and Papa?&quot;</p>
-<p>&quot;No,&quot; Teal&#x27;c said, surprising himself with his own certainty. &quot;Paisley&#x27;s right. This isn&#x27;t ours. We&#x27;re visitors here. We look, but we don&#x27;t take.&quot;</p>
-<p>Asher&#x27;s face fell, but he nodded, withdrawing his hand.</p>
-<p>They were examining the paintings on the far wall—a particularly detailed scene of the Nile in flood, with fish and birds rendered in colors that had somehow survived the centuries—when the world shifted.</p>
-<p>It started as a rumble, a vibration they felt through the stone floor before they heard it. Then came the sound—a deep, groaning crack that echoed through the chamber like the voice of an angry god.</p>
-<p>&quot;Run!&quot; Teal&#x27;c shouted, grabbing Asher&#x27;s hand and turning toward the passage they&#x27;d entered through.</p>
-<p>But the passage was collapsing, the ancient limestone finally surrendering to time and gravity. Rocks tumbled down, small ones at first, then larger, filling the corridor they&#x27;d so easily descended. Dust billowed into the chamber, and they heard the terrible sound of stone striking stone, of their exit being sealed.</p>
-<p>Paisley, who&#x27;d been closest to the passage entrance, threw herself backward into the chamber just as a boulder the size of a man&#x27;s chest crashed down where she&#x27;d been standing moments before. She landed hard, the breath knocked from her lungs, her dress torn and her knee bleeding from where she&#x27;d scraped it on the rough floor.</p>
-<p>The noise continued for what felt like forever but was probably only moments—the rumble of settling stone, the patter of falling debris, and finally, terribly, silence.</p>
-<p>Teal&#x27;c still held the lamp, though his hand was shaking so badly that the light danced crazily across the walls. In its wavering illumination, he could see what had happened: the passage was completely blocked, filled with stone and debris from floor to ceiling.</p>
-<p>They were trapped.</p>
-<p>&quot;Paisley?&quot; he called, his voice cracking. &quot;Asher?&quot;</p>
-<p>&quot;I&#x27;m here,&quot; Paisley said, getting shakily to her feet. Her knee hurt, and she could feel blood trickling down her shin, but she was alive. &quot;I&#x27;m okay.&quot;</p>
-<p>&quot;I&#x27;m scared,&quot; Asher whimpered, and now he was crying, tears cutting tracks through the dust on his face.</p>
-<p>Teal&#x27;c wanted to cry too. He was six years old, trapped in a tomb, responsible for his sister and brother, and he had no idea what to do. But his father&#x27;s words came back to him—*You watch over them*—and he took a breath, trying to steady himself.</p>
-<p>&quot;It&#x27;s going to be okay,&quot; he said, with more confidence than he felt. &quot;Paisley, are you hurt badly?&quot;</p>
-<p>She examined her knee in the lamplight. &quot;It&#x27;s just scraped. It hurts, but I can walk.&quot;</p>
-<p>&quot;Good. Asher, are you hurt?&quot;</p>
-<p>The four-year-old shook his head, still crying but trying to be brave like his older brother.</p>
-<p>&quot;Then we&#x27;re all okay,&quot; Teal&#x27;c said, forcing his mind to work through the panic. &quot;Mama and Papa know where we are. They&#x27;ll come looking when we don&#x27;t return.&quot;</p>
-<p>&quot;But they don&#x27;t know we&#x27;re inside,&quot; Paisley pointed out, her practical nature reasserting itself even in crisis. &quot;They&#x27;ll see the collapsed entrance and think... they&#x27;ll think we were crushed.&quot;</p>
-<p>The reality of their situation settled over them like a heavy blanket. They were trapped in a tomb, with limited air and a single small lamp that wouldn&#x27;t burn forever. Their family would come looking, but might not know to dig them out, might think they&#x27;d been killed in the collapse.</p>
-<p>Unless someone told them otherwise.</p>
-<p>&quot;You have to go,&quot; Teal&#x27;c said to Paisley, the solution crystallizing in his mind even as he spoke it. &quot;You have to get out and tell them we&#x27;re alive.&quot;</p>
-<p>&quot;How can I get out? The passage is blocked.&quot;</p>
-<p>&quot;There might be another way,&quot; Teal&#x27;c said, remembering stories his father had told about the great tombs, how they sometimes had multiple passages, how tomb robbers in ancient times had found hidden entrances. &quot;We haven&#x27;t explored the whole chamber. There might be another corridor, another way out.&quot;</p>
-<p>It was a desperate hope, but it was all they had.</p>
+<p class="dropcap" id="p-66">The passage was narrow enough that they had to walk single file—Teal&#x27;c in front with the lamp, Paisley in the middle, and Asher bringing up the rear, one hand clutching his sister&#x27;s dress. The walls were carved limestone, surprisingly smooth, decorated with faded paintings that the lamplight revealed in fragments: figures in profile, hieroglyphs telling stories they couldn&#x27;t read, images of boats and birds and the sun&#x27;s journey through the underworld.</p>
+<p id="p-67">&quot;It&#x27;s beautiful,&quot; Paisley whispered, awed despite her practical nature.</p>
+<p id="p-68">&quot;It&#x27;s dark,&quot; Asher said, his voice small. &quot;Maybe we should go back.&quot;</p>
+<p id="p-69">&quot;Just a little further,&quot; Teal&#x27;c said, though he was beginning to feel uncertain himself. The passage seemed to descend forever, and the air was growing close and stale. &quot;We&#x27;ll see what&#x27;s at the bottom, then we&#x27;ll turn around.&quot;</p>
+<p id="p-70">The passage opened suddenly into a chamber. Their small lamp couldn&#x27;t illuminate the whole space, but they could see enough to know it was significant—perhaps twenty feet across, with a ceiling high enough that the lamplight didn&#x27;t reach it. The walls were covered in paintings, better preserved here in the protected darkness: scenes of harvest and hunting, of offerings being made to gods, of a man—presumably the tomb&#x27;s occupant—surrounded by family and servants.</p>
+<p id="p-71">&quot;Look!&quot; Asher pointed to the far corner where something gleamed in the lamplight.</p>
+<p id="p-72">They approached cautiously and found a collection of objects: pottery jars, their seals long broken; a wooden chair, collapsed from age; what might have been a wooden boat model, now mostly dust; and yes, a few objects that gleamed—bronze tools, some copper jewelry, small treasures meant to accompany the dead into the afterlife.</p>
+<p id="p-73">&quot;We shouldn&#x27;t touch anything,&quot; Paisley said firmly. &quot;These belong to the person buried here. It&#x27;s their property for the afterlife.&quot;</p>
+<p id="p-74">&quot;Just one piece?&quot; Asher reached toward a small bronze ankh. &quot;To show Mama and Papa?&quot;</p>
+<p id="p-75">&quot;No,&quot; Teal&#x27;c said, surprising himself with his own certainty. &quot;Paisley&#x27;s right. This isn&#x27;t ours. We&#x27;re visitors here. We look, but we don&#x27;t take.&quot;</p>
+<p id="p-76">Asher&#x27;s face fell, but he nodded, withdrawing his hand.</p>
+<p id="p-77">They were examining the paintings on the far wall—a particularly detailed scene of the Nile in flood, with fish and birds rendered in colors that had somehow survived the centuries—when the world shifted.</p>
+<p id="p-78">It started as a rumble, a vibration they felt through the stone floor before they heard it. Then came the sound—a deep, groaning crack that echoed through the chamber like the voice of an angry god.</p>
+<p id="p-79">&quot;Run!&quot; Teal&#x27;c shouted, grabbing Asher&#x27;s hand and turning toward the passage they&#x27;d entered through.</p>
+<p id="p-80">But the passage was collapsing, the ancient limestone finally surrendering to time and gravity. Rocks tumbled down, small ones at first, then larger, filling the corridor they&#x27;d so easily descended. Dust billowed into the chamber, and they heard the terrible sound of stone striking stone, of their exit being sealed.</p>
+<p id="p-81">Paisley, who&#x27;d been closest to the passage entrance, threw herself backward into the chamber just as a boulder the size of a man&#x27;s chest crashed down where she&#x27;d been standing moments before. She landed hard, the breath knocked from her lungs, her dress torn and her knee bleeding from where she&#x27;d scraped it on the rough floor.</p>
+<p id="p-82">The noise continued for what felt like forever but was probably only moments—the rumble of settling stone, the patter of falling debris, and finally, terribly, silence.</p>
+<p id="p-83">Teal&#x27;c still held the lamp, though his hand was shaking so badly that the light danced crazily across the walls. In its wavering illumination, he could see what had happened: the passage was completely blocked, filled with stone and debris from floor to ceiling.</p>
+<p id="p-84">They were trapped.</p>
+<p id="p-85">&quot;Paisley?&quot; he called, his voice cracking. &quot;Asher?&quot;</p>
+<p id="p-86">&quot;I&#x27;m here,&quot; Paisley said, getting shakily to her feet. Her knee hurt, and she could feel blood trickling down her shin, but she was alive. &quot;I&#x27;m okay.&quot;</p>
+<p id="p-87">&quot;I&#x27;m scared,&quot; Asher whimpered, and now he was crying, tears cutting tracks through the dust on his face.</p>
+<p id="p-88">Teal&#x27;c wanted to cry too. He was six years old, trapped in a tomb, responsible for his sister and brother, and he had no idea what to do. But his father&#x27;s words came back to him—*You watch over them*—and he took a breath, trying to steady himself.</p>
+<p id="p-89">&quot;It&#x27;s going to be okay,&quot; he said, with more confidence than he felt. &quot;Paisley, are you hurt badly?&quot;</p>
+<p id="p-90">She examined her knee in the lamplight. &quot;It&#x27;s just scraped. It hurts, but I can walk.&quot;</p>
+<p id="p-91">&quot;Good. Asher, are you hurt?&quot;</p>
+<p id="p-92">The four-year-old shook his head, still crying but trying to be brave like his older brother.</p>
+<p id="p-93">&quot;Then we&#x27;re all okay,&quot; Teal&#x27;c said, forcing his mind to work through the panic. &quot;Mama and Papa know where we are. They&#x27;ll come looking when we don&#x27;t return.&quot;</p>
+<p id="p-94">&quot;But they don&#x27;t know we&#x27;re inside,&quot; Paisley pointed out, her practical nature reasserting itself even in crisis. &quot;They&#x27;ll see the collapsed entrance and think... they&#x27;ll think we were crushed.&quot;</p>
+<p id="p-95">The reality of their situation settled over them like a heavy blanket. They were trapped in a tomb, with limited air and a single small lamp that wouldn&#x27;t burn forever. Their family would come looking, but might not know to dig them out, might think they&#x27;d been killed in the collapse.</p>
+<p id="p-96">Unless someone told them otherwise.</p>
+<p id="p-97">&quot;You have to go,&quot; Teal&#x27;c said to Paisley, the solution crystallizing in his mind even as he spoke it. &quot;You have to get out and tell them we&#x27;re alive.&quot;</p>
+<p id="p-98">&quot;How can I get out? The passage is blocked.&quot;</p>
+<p id="p-99">&quot;There might be another way,&quot; Teal&#x27;c said, remembering stories his father had told about the great tombs, how they sometimes had multiple passages, how tomb robbers in ancient times had found hidden entrances. &quot;We haven&#x27;t explored the whole chamber. There might be another corridor, another way out.&quot;</p>
+<p id="p-100">It was a desperate hope, but it was all they had.</p>
 <h2>Part Four: The Choice</h2>
-<p class="dropcap">They searched the chamber methodically, Teal&#x27;c holding the lamp high while Paisley ran her hands along the walls, looking for gaps, openings, anything that might lead to another passage. Asher stayed close to his brother, his crying reduced to occasional sniffles, trying to be brave.</p>
-<p>&quot;Here!&quot; Paisley called from the far side of the chamber. &quot;There&#x27;s another opening!&quot;</p>
-<p>Indeed, there was—much smaller than the entrance they&#x27;d used, barely wide enough for a child to squeeze through, and so low they&#x27;d have to crawl. But it was there, a dark mouth in the wall that might lead to freedom or might lead nowhere.</p>
-<p>Teal&#x27;c brought the lamp over and peered into the opening. It was a passage, roughly carved, leading upward at a steep angle. Not part of the original tomb construction, he thought, but something added later—perhaps by robbers, or perhaps an escape route for the workers who&#x27;d sealed the tomb.</p>
-<p>&quot;I&#x27;ll go,&quot; Paisley said immediately. I can fit through.&quot;</p>
-<p>&quot;It could be dangerous,&quot; Teal&#x27;c protested. &quot;It could collapse like the other passage. There could be anything in there.&quot;</p>
-<p>&quot;And if I don&#x27;t go, we all die in here,&quot; Paisley said bluntly. &quot;You know that, Teal&#x27;c. We need help, and I&#x27;m the only one who can get it.&quot;</p>
-<p>She was right, and they both knew it. But the thought of his sister crawling alone through unknown passages, of taking responsibility for this choice, made Teal&#x27;c feel sick.</p>
-<p>&quot;Take the lamp,&quot; he said finally. &quot;You&#x27;ll need light.&quot;</p>
-<p>&quot;What will you do in the dark?&quot;</p>
-<p>&quot;We&#x27;ll manage. You need it more.&quot; He pressed the lamp into her hands. &quot;Follow the passage. It goes up, so it must lead somewhere. Maybe to another entrance, or maybe it connects with a different tomb. Just keep going up, and you&#x27;ll find a way out.&quot;</p>
-<p>Paisley nodded, trying to look braver than she felt. She was six years old, and the thought of crawling alone through dark passages terrified her. But she thought of her mother, who&#x27;d woven twelve complex baskets for the noble family, working through exhaustion and hand cramps because the work needed doing. She thought of her father, who sailed the treacherous Red Sea because his family needed the income. And she thought of Teal&#x27;c, who&#x27;d faced a crocodile to save Asher.</p>
-<p>Her family was brave. She could be brave too.</p>
-<p>&quot;I&#x27;ll be fast,&quot; she promised. &quot;I&#x27;ll bring Papa and Bop and everyone. Just wait here, and don&#x27;t touch anything in case it makes things worse.&quot;</p>
-<p>&quot;We&#x27;ll wait,&quot; Teal&#x27;c assured her. &quot;We&#x27;ll be right here when you come back.&quot;</p>
-<p>Paisley squeezed through the narrow opening, the lamp held carefully in front of her. They watched her light disappear into the passage, growing dimmer and dimmer until finally they were plunged into complete darkness.</p>
-<p>Asher immediately grabbed Teal&#x27;c&#x27;s hand, his small fingers tight with fear. &quot;She&#x27;ll come back, right? She&#x27;ll bring help?&quot;</p>
-<p>&quot;She will,&quot; Teal&#x27;c said, praying to every god he knew that it was true. &quot;Paisley is smart and brave. She&#x27;ll find the way.&quot;</p>
-<p>They settled on the floor to wait, backs against the wall, hands clasped. The darkness was absolute, the kind of darkness that made you forget what light looked like. Time became meaningless—they couldn&#x27;t see the sun, couldn&#x27;t judge how long they&#x27;d been trapped. It might have been minutes or hours.</p>
-<p>&quot;Teal&#x27;c?&quot; Asher whispered after a while. &quot;Thank you.&quot;</p>
-<p>&quot;For what?&quot;</p>
-<p>&quot;For saving me from the crocodile. I never said thank you properly.&quot;</p>
-<p>&quot;You&#x27;re my brother,&quot; Teal&#x27;c said simply. &quot;I&#x27;ll always protect you.&quot;</p>
-<p>&quot;Even here? In the dark?&quot;</p>
-<p>&quot;Especially here.&quot;</p>
-<p>They sat in silence for a while longer, and then Asher said, &quot;Tell me a story? I&#x27;m scared.&quot;</p>
-<p>So Teal&#x27;c told him stories—the tales their father told about sailing the Red Sea, about storms and adventure and always making it home. He told him about their mother&#x27;s basket weaving, how each pattern told a story if you knew how to read it. He told him about the great pyramids being built, how the tools their father brought made it possible for men to shape stone and raise monuments that would last forever.</p>
-<p>He was in the middle of a story about Grandfather Bop&#x27;s youth when Asher suddenly said, &quot;Don&#x27;t move.&quot;</p>
-<p>&quot;What?&quot;</p>
-<p>&quot;On your arm. Don&#x27;t move.&quot;</p>
-<p>Teal&#x27;c froze, his heart suddenly hammering. He couldn&#x27;t see anything in the darkness, but he felt it now—something moving on his forearm, light and ticklish, with too many legs.</p>
-<p>&quot;Is it a spider?&quot; he whispered, fighting the urge to shake his arm wildly.</p>
-<p>&quot;Worse,&quot; Asher breathed. &quot;I can see it a little in the dark. My eyes adjusted. Teal&#x27;c, it&#x27;s a scorpion.&quot;</p>
+<p class="dropcap" id="p-101">They searched the chamber methodically, Teal&#x27;c holding the lamp high while Paisley ran her hands along the walls, looking for gaps, openings, anything that might lead to another passage. Asher stayed close to his brother, his crying reduced to occasional sniffles, trying to be brave.</p>
+<p id="p-102">&quot;Here!&quot; Paisley called from the far side of the chamber. &quot;There&#x27;s another opening!&quot;</p>
+<p id="p-103">Indeed, there was—much smaller than the entrance they&#x27;d used, barely wide enough for a child to squeeze through, and so low they&#x27;d have to crawl. But it was there, a dark mouth in the wall that might lead to freedom or might lead nowhere.</p>
+<p id="p-104">Teal&#x27;c brought the lamp over and peered into the opening. It was a passage, roughly carved, leading upward at a steep angle. Not part of the original tomb construction, he thought, but something added later—perhaps by robbers, or perhaps an escape route for the workers who&#x27;d sealed the tomb.</p>
+<p id="p-105">&quot;I&#x27;ll go,&quot; Paisley said immediately. I can fit through.&quot;</p>
+<p id="p-106">&quot;It could be dangerous,&quot; Teal&#x27;c protested. &quot;It could collapse like the other passage. There could be anything in there.&quot;</p>
+<p id="p-107">&quot;And if I don&#x27;t go, we all die in here,&quot; Paisley said bluntly. &quot;You know that, Teal&#x27;c. We need help, and I&#x27;m the only one who can get it.&quot;</p>
+<p id="p-108">She was right, and they both knew it. But the thought of his sister crawling alone through unknown passages, of taking responsibility for this choice, made Teal&#x27;c feel sick.</p>
+<p id="p-109">&quot;Take the lamp,&quot; he said finally. &quot;You&#x27;ll need light.&quot;</p>
+<p id="p-110">&quot;What will you do in the dark?&quot;</p>
+<p id="p-111">&quot;We&#x27;ll manage. You need it more.&quot; He pressed the lamp into her hands. &quot;Follow the passage. It goes up, so it must lead somewhere. Maybe to another entrance, or maybe it connects with a different tomb. Just keep going up, and you&#x27;ll find a way out.&quot;</p>
+<p id="p-112">Paisley nodded, trying to look braver than she felt. She was six years old, and the thought of crawling alone through dark passages terrified her. But she thought of her mother, who&#x27;d woven twelve complex baskets for the noble family, working through exhaustion and hand cramps because the work needed doing. She thought of her father, who sailed the treacherous Red Sea because his family needed the income. And she thought of Teal&#x27;c, who&#x27;d faced a crocodile to save Asher.</p>
+<p id="p-113">Her family was brave. She could be brave too.</p>
+<p id="p-114">&quot;I&#x27;ll be fast,&quot; she promised. &quot;I&#x27;ll bring Papa and Bop and everyone. Just wait here, and don&#x27;t touch anything in case it makes things worse.&quot;</p>
+<p id="p-115">&quot;We&#x27;ll wait,&quot; Teal&#x27;c assured her. &quot;We&#x27;ll be right here when you come back.&quot;</p>
+<p id="p-116">Paisley squeezed through the narrow opening, the lamp held carefully in front of her. They watched her light disappear into the passage, growing dimmer and dimmer until finally they were plunged into complete darkness.</p>
+<p id="p-117">Asher immediately grabbed Teal&#x27;c&#x27;s hand, his small fingers tight with fear. &quot;She&#x27;ll come back, right? She&#x27;ll bring help?&quot;</p>
+<p id="p-118">&quot;She will,&quot; Teal&#x27;c said, praying to every god he knew that it was true. &quot;Paisley is smart and brave. She&#x27;ll find the way.&quot;</p>
+<p id="p-119">They settled on the floor to wait, backs against the wall, hands clasped. The darkness was absolute, the kind of darkness that made you forget what light looked like. Time became meaningless—they couldn&#x27;t see the sun, couldn&#x27;t judge how long they&#x27;d been trapped. It might have been minutes or hours.</p>
+<p id="p-120">&quot;Teal&#x27;c?&quot; Asher whispered after a while. &quot;Thank you.&quot;</p>
+<p id="p-121">&quot;For what?&quot;</p>
+<p id="p-122">&quot;For saving me from the crocodile. I never said thank you properly.&quot;</p>
+<p id="p-123">&quot;You&#x27;re my brother,&quot; Teal&#x27;c said simply. &quot;I&#x27;ll always protect you.&quot;</p>
+<p id="p-124">&quot;Even here? In the dark?&quot;</p>
+<p id="p-125">&quot;Especially here.&quot;</p>
+<p id="p-126">They sat in silence for a while longer, and then Asher said, &quot;Tell me a story? I&#x27;m scared.&quot;</p>
+<p id="p-127">So Teal&#x27;c told him stories—the tales their father told about sailing the Red Sea, about storms and adventure and always making it home. He told him about their mother&#x27;s basket weaving, how each pattern told a story if you knew how to read it. He told him about the great pyramids being built, how the tools their father brought made it possible for men to shape stone and raise monuments that would last forever.</p>
+<p id="p-128">He was in the middle of a story about Grandfather Bop&#x27;s youth when Asher suddenly said, &quot;Don&#x27;t move.&quot;</p>
+<p id="p-129">&quot;What?&quot;</p>
+<p id="p-130">&quot;On your arm. Don&#x27;t move.&quot;</p>
+<p id="p-131">Teal&#x27;c froze, his heart suddenly hammering. He couldn&#x27;t see anything in the darkness, but he felt it now—something moving on his forearm, light and ticklish, with too many legs.</p>
+<p id="p-132">&quot;Is it a spider?&quot; he whispered, fighting the urge to shake his arm wildly.</p>
+<p id="p-133">&quot;Worse,&quot; Asher breathed. &quot;I can see it a little in the dark. My eyes adjusted. Teal&#x27;c, it&#x27;s a scorpion.&quot;</p>
 <h2>Part Five: The Second Saving</h2>
-<p class="dropcap">Teal&#x27;c&#x27;s breath caught in his throat. Scorpions were common in Egypt, especially in rocky areas and old structures. Most were painful but not deadly—but some were. In the complete darkness, he had no way of knowing which kind this was, couldn&#x27;t see its size or color, could only feel its light footsteps as it crawled toward his shoulder.</p>
-<p>&quot;What do I do?&quot; he whispered, fighting panic.</p>
-<p>Asher, four years old and terrified, could have run away. Could have called for help that wouldn&#x27;t come. Could have thought only of himself. Instead, he thought of the crocodile, of how his brother had stepped between him and death without hesitation.</p>
-<p>&quot;Stay very still,&quot; Asher said, his voice remarkably steady. &quot;I&#x27;m going to get it off you.&quot;</p>
-<p>&quot;Asher, no—&quot;</p>
-<p>But his little brother was already moving. In the darkness, Asher&#x27;s hands found Teal&#x27;c&#x27;s arm, gentle and careful. He could just barely make out the scorpion&#x27;s shape—his young eyes adapting to darkness better than his older brother&#x27;s—and he did what he&#x27;d seen Munga do when scorpions appeared in the barley fields.</p>
-<p>Quick and sure, Asher&#x27;s small hand came down and pinned the scorpion just behind its head, pressing it against Teal&#x27;c&#x27;s arm firmly enough to immobilize it but not so hard that it would sting in a death reflex. His other hand carefully lifted the creature&#x27;s tail, holding it away from the venomous stinger.</p>
-<p>&quot;Got it,&quot; Asher said triumphantly. &quot;You can move now.&quot;</p>
-<p>Teal&#x27;c jerked his arm away, and Asher—still holding the scorpion in that perfect grip—walked several steps away before setting it down and retreating quickly. In the darkness, they heard the scorpion scuttle away across the stone floor, seeking a different corner to hide in.</p>
-<p>For a moment, neither boy spoke, both processing what had just happened. Then Teal&#x27;c laughed—a slightly hysterical sound that was half relief and half amazement.</p>
-<p>&quot;You saved me,&quot; he said. &quot;Asher, you just saved my life.&quot;</p>
-<p>&quot;Now we&#x27;re even,&quot; Asher said, and Teal&#x27;c could hear the smile in his voice. &quot;You saved me from the crocodile, I saved you from the scorpion.&quot;</p>
-<p>&quot;Where did you learn to catch scorpions like that?&quot;</p>
-<p>&quot;Munga showed me last week,&quot; Asher said. &quot;She said you have to be quick and confident, and they can&#x27;t hurt you. I was scared, but I was confident too.&quot;</p>
-<p>&quot;You were very brave,&quot; Teal&#x27;c said, pulling his brother into a fierce hug. &quot;The bravest.&quot;</p>
-<p>They settled back against the wall, but something had shifted. The darkness seemed less oppressive now, their fear less overwhelming. They&#x27;d faced danger and survived, had protected each other, had proven that even children could be courageous when it mattered.</p>
-<p>&quot;How long has Paisley been gone?&quot; Asher asked.</p>
-<p>&quot;I don&#x27;t know. It&#x27;s hard to tell in the dark.&quot;</p>
-<p>&quot;Do you think she&#x27;s okay?&quot;</p>
-<p>&quot;I think Paisley is stronger than she looks,&quot; Teal&#x27;c said. &quot;Remember when Mama was weaving those twelve baskets for the noble? Paisley sat with her for hours every day, learning the patterns, never complaining even when her fingers bled. She doesn&#x27;t give up.&quot;</p>
-<p>&quot;I wish Papa was here,&quot; Asher said softly. &quot;He&#x27;d know what to do.&quot;</p>
-<p>&quot;Papa would tell us to stay calm, stay together, and trust that help is coming,&quot; Teal&#x27;c said. &quot;So that&#x27;s what we&#x27;ll do.&quot;</p>
-<p>Above them, unknown to the boys, Paisley was crawling through the narrow passage with determination born of desperation. The passage was rough, unfinished, and she&#x27;d scraped her elbows and knees bloody navigating its twists and turns. The lamp was precious, her lifeline in the darkness, and she protected its flame carefully even as the oil burned lower and lower.</p>
-<p>The passage climbed steeply, sometimes forcing her to wedge herself against the walls and push upward with her legs, the lamp held in her teeth. She was crying—tears of fear and pain and exhaustion—but she didn&#x27;t stop. Her brothers were depending on her. Her family was depending on her.</p>
-<p>Just when she thought she couldn&#x27;t climb another foot, when her arms were shaking and her breath came in ragged gasps, the passage opened into another chamber. This one was smaller, and natural light filtered in from somewhere above—a crack in the rock, or perhaps a ventilation shaft. The sudden brightness after so much darkness was momentarily blinding.</p>
-<p>Paisley set down the lamp and looked up. There—a narrow opening to the outside world, perhaps eight feet above her. Too high to reach, but the walls were rough, with handholds and footholds.</p>
-<p>She&#x27;d never climbed anything so high before, had never needed to. But she&#x27;d watched boys in the market scramble up walls and buildings, had seen how they found purchase on seemingly smooth surfaces. She could do this. She had to do this.</p>
-<p>The first few feet were the hardest, finding the rhythm of movement, trusting her small hands and feet to hold her weight. The scrapes on her knees opened wider, bleeding freely now, but she kept climbing. Halfway up, she nearly fell, a rock crumbling under her hand, but she caught herself and kept going.</p>
-<p>And then her hand broke through into sunlight, into fresh air, into the world above. With a final surge of effort, Paisley pulled herself through the opening and collapsed on the hot sand of the desert surface, gasping and sobbing and alive.</p>
-<p>She lay there for perhaps a minute, gathering her strength, and then she looked around to orient herself. She could see Bop&#x27;s fields from here, could see the small figures of the adults still working in the distance. She was perhaps a quarter mile from them, on a rocky outcropping that must be connected underground to the tomb where they&#x27;d entered.</p>
-<p>Paisley didn&#x27;t waste time. She ran, ignoring the pain in her knees, ignoring the exhaustion in her legs, ignoring everything except the need to bring help. She ran across the desert, down the rocky slope, into the barley field, her voice rising in a scream that carried across the distance:</p>
-<p>&quot;PAPA! MAMA! HELP!&quot;</p>
+<p class="dropcap" id="p-134">Teal&#x27;c&#x27;s breath caught in his throat. Scorpions were common in Egypt, especially in rocky areas and old structures. Most were painful but not deadly—but some were. In the complete darkness, he had no way of knowing which kind this was, couldn&#x27;t see its size or color, could only feel its light footsteps as it crawled toward his shoulder.</p>
+<p id="p-135">&quot;What do I do?&quot; he whispered, fighting panic.</p>
+<p id="p-136">Asher, four years old and terrified, could have run away. Could have called for help that wouldn&#x27;t come. Could have thought only of himself. Instead, he thought of the crocodile, of how his brother had stepped between him and death without hesitation.</p>
+<p id="p-137">&quot;Stay very still,&quot; Asher said, his voice remarkably steady. &quot;I&#x27;m going to get it off you.&quot;</p>
+<p id="p-138">&quot;Asher, no—&quot;</p>
+<p id="p-139">But his little brother was already moving. In the darkness, Asher&#x27;s hands found Teal&#x27;c&#x27;s arm, gentle and careful. He could just barely make out the scorpion&#x27;s shape—his young eyes adapting to darkness better than his older brother&#x27;s—and he did what he&#x27;d seen Munga do when scorpions appeared in the barley fields.</p>
+<p id="p-140">Quick and sure, Asher&#x27;s small hand came down and pinned the scorpion just behind its head, pressing it against Teal&#x27;c&#x27;s arm firmly enough to immobilize it but not so hard that it would sting in a death reflex. His other hand carefully lifted the creature&#x27;s tail, holding it away from the venomous stinger.</p>
+<p id="p-141">&quot;Got it,&quot; Asher said triumphantly. &quot;You can move now.&quot;</p>
+<p id="p-142">Teal&#x27;c jerked his arm away, and Asher—still holding the scorpion in that perfect grip—walked several steps away before setting it down and retreating quickly. In the darkness, they heard the scorpion scuttle away across the stone floor, seeking a different corner to hide in.</p>
+<p id="p-143">For a moment, neither boy spoke, both processing what had just happened. Then Teal&#x27;c laughed—a slightly hysterical sound that was half relief and half amazement.</p>
+<p id="p-144">&quot;You saved me,&quot; he said. &quot;Asher, you just saved my life.&quot;</p>
+<p id="p-145">&quot;Now we&#x27;re even,&quot; Asher said, and Teal&#x27;c could hear the smile in his voice. &quot;You saved me from the crocodile, I saved you from the scorpion.&quot;</p>
+<p id="p-146">&quot;Where did you learn to catch scorpions like that?&quot;</p>
+<p id="p-147">&quot;Munga showed me last week,&quot; Asher said. &quot;She said you have to be quick and confident, and they can&#x27;t hurt you. I was scared, but I was confident too.&quot;</p>
+<p id="p-148">&quot;You were very brave,&quot; Teal&#x27;c said, pulling his brother into a fierce hug. &quot;The bravest.&quot;</p>
+<p id="p-149">They settled back against the wall, but something had shifted. The darkness seemed less oppressive now, their fear less overwhelming. They&#x27;d faced danger and survived, had protected each other, had proven that even children could be courageous when it mattered.</p>
+<p id="p-150">&quot;How long has Paisley been gone?&quot; Asher asked.</p>
+<p id="p-151">&quot;I don&#x27;t know. It&#x27;s hard to tell in the dark.&quot;</p>
+<p id="p-152">&quot;Do you think she&#x27;s okay?&quot;</p>
+<p id="p-153">&quot;I think Paisley is stronger than she looks,&quot; Teal&#x27;c said. &quot;Remember when Mama was weaving those twelve baskets for the noble? Paisley sat with her for hours every day, learning the patterns, never complaining even when her fingers bled. She doesn&#x27;t give up.&quot;</p>
+<p id="p-154">&quot;I wish Papa was here,&quot; Asher said softly. &quot;He&#x27;d know what to do.&quot;</p>
+<p id="p-155">&quot;Papa would tell us to stay calm, stay together, and trust that help is coming,&quot; Teal&#x27;c said. &quot;So that&#x27;s what we&#x27;ll do.&quot;</p>
+<p id="p-156">Above them, unknown to the boys, Paisley was crawling through the narrow passage with determination born of desperation. The passage was rough, unfinished, and she&#x27;d scraped her elbows and knees bloody navigating its twists and turns. The lamp was precious, her lifeline in the darkness, and she protected its flame carefully even as the oil burned lower and lower.</p>
+<p id="p-157">The passage climbed steeply, sometimes forcing her to wedge herself against the walls and push upward with her legs, the lamp held in her teeth. She was crying—tears of fear and pain and exhaustion—but she didn&#x27;t stop. Her brothers were depending on her. Her family was depending on her.</p>
+<p id="p-158">Just when she thought she couldn&#x27;t climb another foot, when her arms were shaking and her breath came in ragged gasps, the passage opened into another chamber. This one was smaller, and natural light filtered in from somewhere above—a crack in the rock, or perhaps a ventilation shaft. The sudden brightness after so much darkness was momentarily blinding.</p>
+<p id="p-159">Paisley set down the lamp and looked up. There—a narrow opening to the outside world, perhaps eight feet above her. Too high to reach, but the walls were rough, with handholds and footholds.</p>
+<p id="p-160">She&#x27;d never climbed anything so high before, had never needed to. But she&#x27;d watched boys in the market scramble up walls and buildings, had seen how they found purchase on seemingly smooth surfaces. She could do this. She had to do this.</p>
+<p id="p-161">The first few feet were the hardest, finding the rhythm of movement, trusting her small hands and feet to hold her weight. The scrapes on her knees opened wider, bleeding freely now, but she kept climbing. Halfway up, she nearly fell, a rock crumbling under her hand, but she caught herself and kept going.</p>
+<p id="p-162">And then her hand broke through into sunlight, into fresh air, into the world above. With a final surge of effort, Paisley pulled herself through the opening and collapsed on the hot sand of the desert surface, gasping and sobbing and alive.</p>
+<p id="p-163">She lay there for perhaps a minute, gathering her strength, and then she looked around to orient herself. She could see Bop&#x27;s fields from here, could see the small figures of the adults still working in the distance. She was perhaps a quarter mile from them, on a rocky outcropping that must be connected underground to the tomb where they&#x27;d entered.</p>
+<p id="p-164">Paisley didn&#x27;t waste time. She ran, ignoring the pain in her knees, ignoring the exhaustion in her legs, ignoring everything except the need to bring help. She ran across the desert, down the rocky slope, into the barley field, her voice rising in a scream that carried across the distance:</p>
+<p id="p-165">&quot;PAPA! MAMA! HELP!&quot;</p>
 <h2>Part Six: The Rescue</h2>
-<p class="dropcap">Brooklyn heard her daughter&#x27;s voice first, that mother&#x27;s instinct that can pick out her child&#x27;s cry in a crowd of thousands. She was on her feet instantly, Hattie clutched to her chest, her eyes scanning the field for the source.</p>
-<p>&quot;There!&quot; Brayden shouted, already running toward the small figure stumbling through the stubble. &quot;It&#x27;s Paisley!&quot;</p>
-<p>They met her halfway, Brayden scooping up his daughter, Brooklyn right beside him, both talking at once: &quot;What happened? Where are your brothers? Are you hurt?&quot;</p>
-<p>Paisley was crying too hard to speak coherently at first, the words tumbling out in fragments: &quot;Tomb... collapsed... Teal&#x27;c... Asher... trapped... alive... another passage... I came for help...&quot;</p>
-<p>Brayden looked at his father, who&#x27;d run up behind them along with Munga. &quot;The old tomb?&quot;</p>
-<p>&quot;Must be,&quot; Bop said grimly. &quot;I knew we should have sealed that entrance years ago.&quot;</p>
-<p>&quot;They&#x27;re alive?&quot; Brooklyn demanded, gripping Paisley&#x27;s shoulders. &quot;You&#x27;re sure they&#x27;re alive?&quot;</p>
-<p>&quot;I left them in the chamber,&quot; Paisley said, finally catching her breath enough to speak clearly. &quot;The entrance passage collapsed, but they weren&#x27;t hurt. They&#x27;re waiting in the dark. I found another passage, and I came for help. We have to dig them out!&quot;</p>
-<p>&quot;Show me where you came out,&quot; Brayden commanded, already moving. &quot;Bop, bring tools—picks, shovels, anything we can use. Munga, run to the neighbor&#x27;s farm and get more men. We&#x27;ll need help to move that much stone.&quot;</p>
-<p>They ran back across the field, Paisley leading despite her exhaustion, pointing to the small opening she&#x27;d emerged from. Brayden examined it quickly, then shook his head.</p>
-<p>&quot;Too narrow and unstable. We&#x27;ll have to dig them out from the original entrance. We can stabilize as we go, shore up the passages with timber. But we need to move fast.&quot;</p>
-<p>&quot;Why fast?&quot; Brooklyn asked, though she dreaded the answer.</p>
-<p>&quot;Air,&quot; Brayden said bluntly. &quot;That chamber is underground, sealed. They have whatever air was trapped in there when the entrance collapsed. Depending on the size of the space and how well-sealed it is, they might have hours or they might have less.&quot;</p>
-<p>Brooklyn felt ice in her veins, but she forced herself to stay calm. Panic wouldn&#x27;t help her sons. &quot;Then let&#x27;s not waste time talking.&quot;</p>
-<p>By the time they reached the collapsed tomb entrance, Munga had returned with six men from the neighboring farms, all carrying tools. Brayden assessed the collapse with a sailor&#x27;s eye for structural stability—he&#x27;d seen cargo shifts, had learned to judge weight and balance and how to move heavy objects safely.</p>
-<p>&quot;We dig here,&quot; he pointed to a spot just left of the main collapse. &quot;The stone is smaller, and it looks like there&#x27;s an existing gap we can widen. Bop, you and I will dig. The rest of you, as we pull stone out, carry it away from the entrance. We need a clear workspace.&quot;</p>
-<p>&quot;I can help dig,&quot; Brooklyn said.</p>
-<p>&quot;You can,&quot; Brayden agreed, &quot;but first, I need you to go to that opening where Paisley emerged. Get as close as you can and call down to the boys. Let them know we&#x27;re coming. Let them know they need to stay calm and breathe slowly to conserve air.&quot;</p>
-<p>Brooklyn nodded, understanding the importance of this task. She thrust Hattie into Munga&#x27;s arms and ran to the rocky outcropping. The opening was small, and she had to lie flat on her stomach to call down into it.</p>
-<p>&quot;Teal&#x27;c! Asher! Can you hear me?&quot;</p>
-<p>In the darkness below, the boys heard their mother&#x27;s voice like a miracle. It was distant and echoing, but unmistakably hers.</p>
-<p>&quot;MAMA!&quot; they screamed together. &quot;We&#x27;re here! We&#x27;re alive!&quot;</p>
-<p>&quot;Listen to me carefully,&quot; Brooklyn called, her voice steady despite her fear. &quot;Your father and grandfather are digging you out from the main entrance. Paisley brought help. You&#x27;re going to be fine. But you need to stay calm and breathe slowly. The air in there is limited. Can you do that for me?&quot;</p>
-<p>&quot;Yes, Mama,&quot; Teal&#x27;c called back. &quot;We&#x27;ll be brave.&quot;</p>
-<p>&quot;I know you will. You&#x27;ve already been so brave. Just a little longer, my darlings. Just hold on a little longer.&quot;</p>
-<p>Brooklyn stayed there, calling down encouragement every few minutes, while at the main entrance, Brayden and Bop worked with desperate efficiency. They&#x27;d established a rhythm—dig, clear, shore up the passage with timber, dig deeper. The work was brutally hard, the rocks heavy, and the desert sun showed no mercy. But they didn&#x27;t stop, didn&#x27;t slow, driven by the knowledge that two children&#x27;s lives depended on their speed.</p>
-<p>Paisley refused to rest despite her mother&#x27;s orders, instead organizing the water supply, making sure the workers stayed hydrated, helping carry away smaller stones. Her dress was ruined, her knees still bleeding, but she worked with fierce determination.</p>
-<p>Two hours into the dig, Brayden&#x27;s hand broke through into empty space.</p>
-<p>&quot;I&#x27;ve got a gap!&quot; he shouted. &quot;I can feel air flow!&quot;</p>
-<p>They widened the opening carefully, mindful of the risk of causing another collapse. Brayden called through it: &quot;Teal&#x27;c! Asher! Can you hear me?&quot;</p>
-<p>&quot;Papa!&quot; came the reply, beautiful and clear. &quot;We&#x27;re here! We&#x27;re ready!&quot;</p>
-<p>&quot;Stay exactly where you are. We&#x27;re going to make this opening bigger, and then we&#x27;re coming in to get you.&quot;</p>
-<p>Twenty minutes later, the gap was large enough for a man to squeeze through. Brayden went first, carrying a lamp, crawling into the chamber where his sons had been trapped in darkness. The lamplight revealed them huddled against the far wall, blinking against the sudden brightness, dirty and scared but alive.</p>
-<p>&quot;Papa,&quot; Teal&#x27;c said, and then he was crying, the brave facade finally crumbling now that rescue had come.</p>
-<p>Brayden gathered both boys into his arms, holding them tight, checking them over for injuries. Besides some scrapes and the terror of their ordeal, they seemed unharmed.</p>
-<p>&quot;A scorpion almost got Teal&#x27;c,&quot; Asher announced proudly, &quot;but I caught it, just like Munga showed me.&quot;</p>
-<p>&quot;Did you now?&quot; Brayden said, looking at his youngest with new respect. &quot;Well done, son.&quot;</p>
-<p>&quot;Paisley was the real hero,&quot; Teal&#x27;c said, generous even in his relief. &quot;She crawled through the scary passage all alone to get help. We&#x27;d still be here if she hadn&#x27;t been so brave.&quot;</p>
-<p>&quot;You were all brave,&quot; Brayden said. &quot;Now let&#x27;s get you out of here and into your mother&#x27;s arms. She&#x27;s been very worried.&quot;</p>
-<p>They emerged from the tomb into the late afternoon sunlight to find Brooklyn waiting, tears streaming down her face. She grabbed both boys, checking them over the way only a mother can, her hands running over every inch to confirm they were truly whole and safe.</p>
-<p>&quot;Never again,&quot; she said fiercely. &quot;You are never exploring tombs again. Do you understand?&quot;</p>
-<p>&quot;Yes, Mama,&quot; they chorused.</p>
-<p>Bop stood nearby, watching the reunion with glistening eyes. &quot;They did well,&quot; he said to Brayden. &quot;All three of them. They were resourceful and brave.&quot;</p>
-<p>&quot;They were,&quot; Brayden agreed. &quot;Though I think I&#x27;ve aged ten years in the last few hours.&quot;</p>
-<p>Munga approached with Hattie, who was fussing with hunger. Brooklyn took her daughter and settled onto a rock to nurse, needing the normal, mundane comfort of feeding her baby after the terror of nearly losing her sons.</p>
-<p>As Hattie nursed, Brooklyn looked at her other children—Paisley sitting with her father, her ruined dress testament to her courage; Teal&#x27;c and Asher close together, talking animatedly about their adventure now that the danger had passed; and she felt a fierce, overwhelming love mixed with an equally fierce fear.</p>
-<p>&quot;They&#x27;re growing up,&quot; she said to Brayden, who&#x27;d come to sit beside her. &quot;Too fast. Teal&#x27;c saving Asher from the crocodile, Asher returning the favor with the scorpion, Paisley crawling through those passages alone... when did they stop being babies?&quot;</p>
-<p>&quot;They&#x27;re still our children,&quot; Brayden said. &quot;But yes, they&#x27;re growing. Learning courage and responsibility and how to protect each other. Isn&#x27;t that what we wanted? To raise them to be strong and capable?&quot;</p>
-<p>&quot;I wanted them to be safe,&quot; Brooklyn said. &quot;Safe and small and in my arms forever.&quot;</p>
-<p>&quot;The world doesn&#x27;t work that way,&quot; Brayden said gently. &quot;We give them roots and wings, remember? We teach them everything we can, and then we trust them to fly.&quot;</p>
-<p>&quot;What if they fall?&quot;</p>
-<p>&quot;Then we&#x27;ll be there to catch them. Just like we were today.&quot;</p>
+<p class="dropcap" id="p-166">Brooklyn heard her daughter&#x27;s voice first, that mother&#x27;s instinct that can pick out her child&#x27;s cry in a crowd of thousands. She was on her feet instantly, Hattie clutched to her chest, her eyes scanning the field for the source.</p>
+<p id="p-167">&quot;There!&quot; Brayden shouted, already running toward the small figure stumbling through the stubble. &quot;It&#x27;s Paisley!&quot;</p>
+<p id="p-168">They met her halfway, Brayden scooping up his daughter, Brooklyn right beside him, both talking at once: &quot;What happened? Where are your brothers? Are you hurt?&quot;</p>
+<p id="p-169">Paisley was crying too hard to speak coherently at first, the words tumbling out in fragments: &quot;Tomb... collapsed... Teal&#x27;c... Asher... trapped... alive... another passage... I came for help...&quot;</p>
+<p id="p-170">Brayden looked at his father, who&#x27;d run up behind them along with Munga. &quot;The old tomb?&quot;</p>
+<p id="p-171">&quot;Must be,&quot; Bop said grimly. &quot;I knew we should have sealed that entrance years ago.&quot;</p>
+<p id="p-172">&quot;They&#x27;re alive?&quot; Brooklyn demanded, gripping Paisley&#x27;s shoulders. &quot;You&#x27;re sure they&#x27;re alive?&quot;</p>
+<p id="p-173">&quot;I left them in the chamber,&quot; Paisley said, finally catching her breath enough to speak clearly. &quot;The entrance passage collapsed, but they weren&#x27;t hurt. They&#x27;re waiting in the dark. I found another passage, and I came for help. We have to dig them out!&quot;</p>
+<p id="p-174">&quot;Show me where you came out,&quot; Brayden commanded, already moving. &quot;Bop, bring tools—picks, shovels, anything we can use. Munga, run to the neighbor&#x27;s farm and get more men. We&#x27;ll need help to move that much stone.&quot;</p>
+<p id="p-175">They ran back across the field, Paisley leading despite her exhaustion, pointing to the small opening she&#x27;d emerged from. Brayden examined it quickly, then shook his head.</p>
+<p id="p-176">&quot;Too narrow and unstable. We&#x27;ll have to dig them out from the original entrance. We can stabilize as we go, shore up the passages with timber. But we need to move fast.&quot;</p>
+<p id="p-177">&quot;Why fast?&quot; Brooklyn asked, though she dreaded the answer.</p>
+<p id="p-178">&quot;Air,&quot; Brayden said bluntly. &quot;That chamber is underground, sealed. They have whatever air was trapped in there when the entrance collapsed. Depending on the size of the space and how well-sealed it is, they might have hours or they might have less.&quot;</p>
+<p id="p-179">Brooklyn felt ice in her veins, but she forced herself to stay calm. Panic wouldn&#x27;t help her sons. &quot;Then let&#x27;s not waste time talking.&quot;</p>
+<p id="p-180">By the time they reached the collapsed tomb entrance, Munga had returned with six men from the neighboring farms, all carrying tools. Brayden assessed the collapse with a sailor&#x27;s eye for structural stability—he&#x27;d seen cargo shifts, had learned to judge weight and balance and how to move heavy objects safely.</p>
+<p id="p-181">&quot;We dig here,&quot; he pointed to a spot just left of the main collapse. &quot;The stone is smaller, and it looks like there&#x27;s an existing gap we can widen. Bop, you and I will dig. The rest of you, as we pull stone out, carry it away from the entrance. We need a clear workspace.&quot;</p>
+<p id="p-182">&quot;I can help dig,&quot; Brooklyn said.</p>
+<p id="p-183">&quot;You can,&quot; Brayden agreed, &quot;but first, I need you to go to that opening where Paisley emerged. Get as close as you can and call down to the boys. Let them know we&#x27;re coming. Let them know they need to stay calm and breathe slowly to conserve air.&quot;</p>
+<p id="p-184">Brooklyn nodded, understanding the importance of this task. She thrust Hattie into Munga&#x27;s arms and ran to the rocky outcropping. The opening was small, and she had to lie flat on her stomach to call down into it.</p>
+<p id="p-185">&quot;Teal&#x27;c! Asher! Can you hear me?&quot;</p>
+<p id="p-186">In the darkness below, the boys heard their mother&#x27;s voice like a miracle. It was distant and echoing, but unmistakably hers.</p>
+<p id="p-187">&quot;MAMA!&quot; they screamed together. &quot;We&#x27;re here! We&#x27;re alive!&quot;</p>
+<p id="p-188">&quot;Listen to me carefully,&quot; Brooklyn called, her voice steady despite her fear. &quot;Your father and grandfather are digging you out from the main entrance. Paisley brought help. You&#x27;re going to be fine. But you need to stay calm and breathe slowly. The air in there is limited. Can you do that for me?&quot;</p>
+<p id="p-189">&quot;Yes, Mama,&quot; Teal&#x27;c called back. &quot;We&#x27;ll be brave.&quot;</p>
+<p id="p-190">&quot;I know you will. You&#x27;ve already been so brave. Just a little longer, my darlings. Just hold on a little longer.&quot;</p>
+<p id="p-191">Brooklyn stayed there, calling down encouragement every few minutes, while at the main entrance, Brayden and Bop worked with desperate efficiency. They&#x27;d established a rhythm—dig, clear, shore up the passage with timber, dig deeper. The work was brutally hard, the rocks heavy, and the desert sun showed no mercy. But they didn&#x27;t stop, didn&#x27;t slow, driven by the knowledge that two children&#x27;s lives depended on their speed.</p>
+<p id="p-192">Paisley refused to rest despite her mother&#x27;s orders, instead organizing the water supply, making sure the workers stayed hydrated, helping carry away smaller stones. Her dress was ruined, her knees still bleeding, but she worked with fierce determination.</p>
+<p id="p-193">Two hours into the dig, Brayden&#x27;s hand broke through into empty space.</p>
+<p id="p-194">&quot;I&#x27;ve got a gap!&quot; he shouted. &quot;I can feel air flow!&quot;</p>
+<p id="p-195">They widened the opening carefully, mindful of the risk of causing another collapse. Brayden called through it: &quot;Teal&#x27;c! Asher! Can you hear me?&quot;</p>
+<p id="p-196">&quot;Papa!&quot; came the reply, beautiful and clear. &quot;We&#x27;re here! We&#x27;re ready!&quot;</p>
+<p id="p-197">&quot;Stay exactly where you are. We&#x27;re going to make this opening bigger, and then we&#x27;re coming in to get you.&quot;</p>
+<p id="p-198">Twenty minutes later, the gap was large enough for a man to squeeze through. Brayden went first, carrying a lamp, crawling into the chamber where his sons had been trapped in darkness. The lamplight revealed them huddled against the far wall, blinking against the sudden brightness, dirty and scared but alive.</p>
+<p id="p-199">&quot;Papa,&quot; Teal&#x27;c said, and then he was crying, the brave facade finally crumbling now that rescue had come.</p>
+<p id="p-200">Brayden gathered both boys into his arms, holding them tight, checking them over for injuries. Besides some scrapes and the terror of their ordeal, they seemed unharmed.</p>
+<p id="p-201">&quot;A scorpion almost got Teal&#x27;c,&quot; Asher announced proudly, &quot;but I caught it, just like Munga showed me.&quot;</p>
+<p id="p-202">&quot;Did you now?&quot; Brayden said, looking at his youngest with new respect. &quot;Well done, son.&quot;</p>
+<p id="p-203">&quot;Paisley was the real hero,&quot; Teal&#x27;c said, generous even in his relief. &quot;She crawled through the scary passage all alone to get help. We&#x27;d still be here if she hadn&#x27;t been so brave.&quot;</p>
+<p id="p-204">&quot;You were all brave,&quot; Brayden said. &quot;Now let&#x27;s get you out of here and into your mother&#x27;s arms. She&#x27;s been very worried.&quot;</p>
+<p id="p-205">They emerged from the tomb into the late afternoon sunlight to find Brooklyn waiting, tears streaming down her face. She grabbed both boys, checking them over the way only a mother can, her hands running over every inch to confirm they were truly whole and safe.</p>
+<p id="p-206">&quot;Never again,&quot; she said fiercely. &quot;You are never exploring tombs again. Do you understand?&quot;</p>
+<p id="p-207">&quot;Yes, Mama,&quot; they chorused.</p>
+<p id="p-208">Bop stood nearby, watching the reunion with glistening eyes. &quot;They did well,&quot; he said to Brayden. &quot;All three of them. They were resourceful and brave.&quot;</p>
+<p id="p-209">&quot;They were,&quot; Brayden agreed. &quot;Though I think I&#x27;ve aged ten years in the last few hours.&quot;</p>
+<p id="p-210">Munga approached with Hattie, who was fussing with hunger. Brooklyn took her daughter and settled onto a rock to nurse, needing the normal, mundane comfort of feeding her baby after the terror of nearly losing her sons.</p>
+<p id="p-211">As Hattie nursed, Brooklyn looked at her other children—Paisley sitting with her father, her ruined dress testament to her courage; Teal&#x27;c and Asher close together, talking animatedly about their adventure now that the danger had passed; and she felt a fierce, overwhelming love mixed with an equally fierce fear.</p>
+<p id="p-212">&quot;They&#x27;re growing up,&quot; she said to Brayden, who&#x27;d come to sit beside her. &quot;Too fast. Teal&#x27;c saving Asher from the crocodile, Asher returning the favor with the scorpion, Paisley crawling through those passages alone... when did they stop being babies?&quot;</p>
+<p id="p-213">&quot;They&#x27;re still our children,&quot; Brayden said. &quot;But yes, they&#x27;re growing. Learning courage and responsibility and how to protect each other. Isn&#x27;t that what we wanted? To raise them to be strong and capable?&quot;</p>
+<p id="p-214">&quot;I wanted them to be safe,&quot; Brooklyn said. &quot;Safe and small and in my arms forever.&quot;</p>
+<p id="p-215">&quot;The world doesn&#x27;t work that way,&quot; Brayden said gently. &quot;We give them roots and wings, remember? We teach them everything we can, and then we trust them to fly.&quot;</p>
+<p id="p-216">&quot;What if they fall?&quot;</p>
+<p id="p-217">&quot;Then we&#x27;ll be there to catch them. Just like we were today.&quot;</p>
 <h2>Part Seven: Evening Lessons</h2>
-<p class="dropcap">That evening, the entire family gathered at Bop and Munga&#x27;s house for a proper meal—a celebration of survival that no one wanted to call a celebration for fear of seeming flippant about the danger. Munga had prepared a feast: roasted duck, bread, rootbeer, figs, and honey cakes that the children adored.</p>
-<p>Before they ate, Brayden called the three children before him.</p>
-<p>&quot;What you did today was brave,&quot; he said seriously. &quot;But it was also dangerous and foolish. You disobeyed the rules. Your mother said not to enter unstable structures, and you did anyway.&quot;</p>
-<p>The children&#x27;s faces fell, the joy of their adventure suddenly tarnished.</p>
-<p>&quot;However,&quot; Brayden continued, &quot;what you did after the collapse showed wisdom beyond your years. Teal&#x27;c, you kept your brother calm and safe. You made the hard decision to send Paisley for help, even though it meant facing the darkness alone. That takes courage and leadership.</p>
-<p>&quot;Asher, when your brother needed you, you saved him from the scorpion. You didn&#x27;t freeze in fear. You acted, just as he had acted to save you from the crocodile. You&#x27;ve learned what it means to be a brother, to be part of a family that protects each other.</p>
-<p>&quot;And Paisley—&quot; his voice caught slightly &quot;—you crawled alone through passages that would terrify a grown man. You climbed out when you had no strength left. You ran for help when your body was screaming at you to rest. You saved your brothers&#x27; lives.&quot;</p>
-<p>He paused, looking at each of them. &quot;I am proud of all three of you. But I am also going to set new rules. No more exploring old structures without an adult present. No more adventures that take you out of sight of the family. You&#x27;ve proven you&#x27;re brave—now prove you&#x27;re wise enough to temper bravery with caution.&quot;</p>
-<p>&quot;Yes, Papa,&quot; they said together.</p>
-<p>&quot;Now,&quot; Brayden&#x27;s stern expression softened, &quot;I believe Munga made honey cakes specifically for three brave children who&#x27;ve had a very difficult day.&quot;</p>
-<p>The tension broke, and the children cheered, the ordeal already beginning to become a story they&#x27;d tell for years to come.</p>
-<p>As they ate, Brooklyn studied her family. Brayden, strong and steady, the anchor they all depended on, soon to sail again across the Red Sea but always returning home. Bop and Munga, older but still vital, passing on their wisdom and strength to the next generation. Her three adventurous children, each showing glimpses of the adults they&#x27;d become—Teal&#x27;c the protector, Paisley the determined problem-solver, Asher the brave-hearted. And little Hattie, nursing contentedly, blissfully unaware of the drama, representing the future and all its unknown adventures.</p>
-<p>&quot;What are you thinking?&quot; Brayden asked, noticing his wife&#x27;s distant expression.</p>
-<p>&quot;I&#x27;m thinking about the baskets I weave,&quot; Brooklyn said. &quot;How each strand is separate but becomes strong when woven together. How the pattern only works when every piece is in its proper place. That&#x27;s us, isn&#x27;t it? We&#x27;re stronger together than apart.&quot;</p>
-<p>&quot;The greatest truth,&quot; Brayden agreed. &quot;Though sometimes each strand needs to prove its own strength before returning to the whole. That&#x27;s what happened today. Each of our children showed their individual courage, and because of that, they all survived.&quot;</p>
-<p>&quot;What will you tell them?&quot; Brooklyn asked. &quot;When they&#x27;re older and ask about today?&quot;</p>
-<p>&quot;I&#x27;ll tell them the truth,&quot; Brayden said. &quot;That they faced darkness and fear and didn&#x27;t break. That they protected each other. That they learned lessons about courage and family that will serve them all their lives.&quot; He smiled. &quot;And I&#x27;ll probably also tell them they scared their parents half to death and took ten years off our lives.&quot;</p>
-<p>Brooklyn laughed, surprising herself. &quot;At least ten years.&quot;</p>
-<p>As the sun set over the Nile, painting the sky in brilliant oranges and purples, the family finished their meal. Teal&#x27;c showed his father the bronze falcon he&#x27;d been given after the crocodile incident, and they talked about sailing and responsibility. Paisley sat with her mother, and Brooklyn gently cleaned and bandaged her daughter&#x27;s scraped knees while praising her courage. Asher bounced between adults, retelling his scorpion-catching story with increasing embellishment each time.</p>
-<p>Finally, exhausted, the children began to nod off despite their best efforts to stay awake. Brayden carried Teal&#x27;c, Brooklyn carried Hattie, and Paisley and Asher walked between Bop and Munga as they all made their way back to the modest house by the river.</p>
-<p>As they put the children to bed—Teal&#x27;c and Asher together in their room, Paisley in hers, Hattie in her basket—Brooklyn paused at each doorway, watching them sleep. In sleep, they looked small again, vulnerable, like the babies they&#x27;d been not so long ago.</p>
-<p>&quot;I want to keep them this age forever,&quot; she whispered to Brayden as they finally settled onto their own sleeping mat.</p>
-<p>&quot;I know,&quot; he said, pulling her close. &quot;But they&#x27;re becoming who they&#x27;re meant to be. We can guide them, protect them when possible, but we can&#x27;t stop them from growing. All we can do is love them and trust that we&#x27;re teaching them the right lessons.&quot;</p>
-<p>&quot;Do you think we are? Teaching them the right lessons?&quot;</p>
-<p>Brayden thought about Teal&#x27;c facing the crocodile and then the darkness of the tomb. About Asher catching the scorpion to save his brother. About Paisley crawling alone through ancient passages to bring help. About how all three had protected each other, trusted each other, refused to give up.</p>
-<p>&quot;Yes,&quot; he said with certainty. &quot;I think we&#x27;re doing exactly what we should be doing. They&#x27;re learning to be brave, to be kind, to take care of each other. What better lessons could we teach?&quot;</p>
-<p>Brooklyn nodded against his chest, feeling the truth of his words. Tomorrow would bring new challenges—more baskets to weave, another sailing voyage to prepare for, fields to tend, children to feed and clothe and guide. But tonight, they were all safe, all together, all alive.</p>
-<p>Outside, the Nile flowed eternal, carrying silt and water and the promise of renewal. The stars emerged one by one, the same stars that had guided pharaohs and farmers for thousands of years. And in a modest house by the river, a family slept—scarred by the day&#x27;s terror but made stronger by it, bound together by love and courage and the simple, profound act of protecting each other.</p>
-<p>The tomb would be sealed properly in the coming days, its entrance blocked with heavy stones and marked with warnings. But the lessons learned within its dark chambers would remain unsealed, passed down through the family as surely as Brooklyn passed down her weaving techniques and Brayden passed down his knowledge of sailing.</p>
-<p>Years later, when the children had children of their own, they would tell the story of the collapsed tomb—how three children faced darkness and danger, how each one showed courage in their own way, how they protected each other and refused to give up hope. The details might change slightly with each telling, but the truth at the heart of the story would remain constant: that love and courage and family were the strongest forces in the world, stronger than stone, more enduring than bronze, more precious than any treasure a tomb could hold.</p>
-<p>And in that truth, Brooklyn and Brayden found peace, watching their children sleep, knowing that whatever adventures tomorrow brought, their family would face them together.</p>
+<p class="dropcap" id="p-218">That evening, the entire family gathered at Bop and Munga&#x27;s house for a proper meal—a celebration of survival that no one wanted to call a celebration for fear of seeming flippant about the danger. Munga had prepared a feast: roasted duck, bread, rootbeer, figs, and honey cakes that the children adored.</p>
+<p id="p-219">Before they ate, Brayden called the three children before him.</p>
+<p id="p-220">&quot;What you did today was brave,&quot; he said seriously. &quot;But it was also dangerous and foolish. You disobeyed the rules. Your mother said not to enter unstable structures, and you did anyway.&quot;</p>
+<p id="p-221">The children&#x27;s faces fell, the joy of their adventure suddenly tarnished.</p>
+<p id="p-222">&quot;However,&quot; Brayden continued, &quot;what you did after the collapse showed wisdom beyond your years. Teal&#x27;c, you kept your brother calm and safe. You made the hard decision to send Paisley for help, even though it meant facing the darkness alone. That takes courage and leadership.</p>
+<p id="p-223">&quot;Asher, when your brother needed you, you saved him from the scorpion. You didn&#x27;t freeze in fear. You acted, just as he had acted to save you from the crocodile. You&#x27;ve learned what it means to be a brother, to be part of a family that protects each other.</p>
+<p id="p-224">&quot;And Paisley—&quot; his voice caught slightly &quot;—you crawled alone through passages that would terrify a grown man. You climbed out when you had no strength left. You ran for help when your body was screaming at you to rest. You saved your brothers&#x27; lives.&quot;</p>
+<p id="p-225">He paused, looking at each of them. &quot;I am proud of all three of you. But I am also going to set new rules. No more exploring old structures without an adult present. No more adventures that take you out of sight of the family. You&#x27;ve proven you&#x27;re brave—now prove you&#x27;re wise enough to temper bravery with caution.&quot;</p>
+<p id="p-226">&quot;Yes, Papa,&quot; they said together.</p>
+<p id="p-227">&quot;Now,&quot; Brayden&#x27;s stern expression softened, &quot;I believe Munga made honey cakes specifically for three brave children who&#x27;ve had a very difficult day.&quot;</p>
+<p id="p-228">The tension broke, and the children cheered, the ordeal already beginning to become a story they&#x27;d tell for years to come.</p>
+<p id="p-229">As they ate, Brooklyn studied her family. Brayden, strong and steady, the anchor they all depended on, soon to sail again across the Red Sea but always returning home. Bop and Munga, older but still vital, passing on their wisdom and strength to the next generation. Her three adventurous children, each showing glimpses of the adults they&#x27;d become—Teal&#x27;c the protector, Paisley the determined problem-solver, Asher the brave-hearted. And little Hattie, nursing contentedly, blissfully unaware of the drama, representing the future and all its unknown adventures.</p>
+<p id="p-230">&quot;What are you thinking?&quot; Brayden asked, noticing his wife&#x27;s distant expression.</p>
+<p id="p-231">&quot;I&#x27;m thinking about the baskets I weave,&quot; Brooklyn said. &quot;How each strand is separate but becomes strong when woven together. How the pattern only works when every piece is in its proper place. That&#x27;s us, isn&#x27;t it? We&#x27;re stronger together than apart.&quot;</p>
+<p id="p-232">&quot;The greatest truth,&quot; Brayden agreed. &quot;Though sometimes each strand needs to prove its own strength before returning to the whole. That&#x27;s what happened today. Each of our children showed their individual courage, and because of that, they all survived.&quot;</p>
+<p id="p-233">&quot;What will you tell them?&quot; Brooklyn asked. &quot;When they&#x27;re older and ask about today?&quot;</p>
+<p id="p-234">&quot;I&#x27;ll tell them the truth,&quot; Brayden said. &quot;That they faced darkness and fear and didn&#x27;t break. That they protected each other. That they learned lessons about courage and family that will serve them all their lives.&quot; He smiled. &quot;And I&#x27;ll probably also tell them they scared their parents half to death and took ten years off our lives.&quot;</p>
+<p id="p-235">Brooklyn laughed, surprising herself. &quot;At least ten years.&quot;</p>
+<p id="p-236">As the sun set over the Nile, painting the sky in brilliant oranges and purples, the family finished their meal. Teal&#x27;c showed his father the bronze falcon he&#x27;d been given after the crocodile incident, and they talked about sailing and responsibility. Paisley sat with her mother, and Brooklyn gently cleaned and bandaged her daughter&#x27;s scraped knees while praising her courage. Asher bounced between adults, retelling his scorpion-catching story with increasing embellishment each time.</p>
+<p id="p-237">Finally, exhausted, the children began to nod off despite their best efforts to stay awake. Brayden carried Teal&#x27;c, Brooklyn carried Hattie, and Paisley and Asher walked between Bop and Munga as they all made their way back to the modest house by the river.</p>
+<p id="p-238">As they put the children to bed—Teal&#x27;c and Asher together in their room, Paisley in hers, Hattie in her basket—Brooklyn paused at each doorway, watching them sleep. In sleep, they looked small again, vulnerable, like the babies they&#x27;d been not so long ago.</p>
+<p id="p-239">&quot;I want to keep them this age forever,&quot; she whispered to Brayden as they finally settled onto their own sleeping mat.</p>
+<p id="p-240">&quot;I know,&quot; he said, pulling her close. &quot;But they&#x27;re becoming who they&#x27;re meant to be. We can guide them, protect them when possible, but we can&#x27;t stop them from growing. All we can do is love them and trust that we&#x27;re teaching them the right lessons.&quot;</p>
+<p id="p-241">&quot;Do you think we are? Teaching them the right lessons?&quot;</p>
+<p id="p-242">Brayden thought about Teal&#x27;c facing the crocodile and then the darkness of the tomb. About Asher catching the scorpion to save his brother. About Paisley crawling alone through ancient passages to bring help. About how all three had protected each other, trusted each other, refused to give up.</p>
+<p id="p-243">&quot;Yes,&quot; he said with certainty. &quot;I think we&#x27;re doing exactly what we should be doing. They&#x27;re learning to be brave, to be kind, to take care of each other. What better lessons could we teach?&quot;</p>
+<p id="p-244">Brooklyn nodded against his chest, feeling the truth of his words. Tomorrow would bring new challenges—more baskets to weave, another sailing voyage to prepare for, fields to tend, children to feed and clothe and guide. But tonight, they were all safe, all together, all alive.</p>
+<p id="p-245">Outside, the Nile flowed eternal, carrying silt and water and the promise of renewal. The stars emerged one by one, the same stars that had guided pharaohs and farmers for thousands of years. And in a modest house by the river, a family slept—scarred by the day&#x27;s terror but made stronger by it, bound together by love and courage and the simple, profound act of protecting each other.</p>
+<p id="p-246">The tomb would be sealed properly in the coming days, its entrance blocked with heavy stones and marked with warnings. But the lessons learned within its dark chambers would remain unsealed, passed down through the family as surely as Brooklyn passed down her weaving techniques and Brayden passed down his knowledge of sailing.</p>
+<p id="p-247">Years later, when the children had children of their own, they would tell the story of the collapsed tomb—how three children faced darkness and danger, how each one showed courage in their own way, how they protected each other and refused to give up hope. The details might change slightly with each telling, but the truth at the heart of the story would remain constant: that love and courage and family were the strongest forces in the world, stronger than stone, more enduring than bronze, more precious than any treasure a tomb could hold.</p>
+<p id="p-248">And in that truth, Brooklyn and Brayden found peace, watching their children sleep, knowing that whatever adventures tomorrow brought, their family would face them together.</p>
 <div class="end">&#10086; &#10086; &#10086;</div>
 </article>
 <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="card read" href="01-the-rivers-children-book-1.html">&larr; The River&#x27;s Children: Book 1</a><a class="card read" href="03-the-medicine-of-distant-shores-book-3.html" style="margin-left:auto">The Medicine of Distant Shores: Book 3 &rarr;</a></div>
 </main>
 <footer>&#9775; The Workman Family Chronicles &#9775;</footer>
 
+<script src="../bookmarks.js" defer></script>
 </body></html>
