@@ -119,12 +119,33 @@ def make_frieze():
     return FRIEZE.replace("__MOTIFS__", "\n    ".join(parts))
 
 
-def page(title, body, active="", scene=None):
+
+CRICKET_CSS = """
+.cricket-wrap{position:fixed; left:0; top:0; width:70px; height:70px; z-index:-1; pointer-events:none;
+  animation: crick-x 26s ease-in-out infinite alternate, crick-y 17s ease-in-out infinite alternate}
+.cricket-wrap svg{width:70px; height:70px; animation: crick-hop .5s ease-in-out infinite alternate}
+@keyframes crick-x{from{transform:translateX(4vw)} 50%{transform:translateX(88vw)} to{transform:translateX(12vw)}}
+@keyframes crick-y{from{top:14vh} 33%{top:72vh} 66%{top:30vh} to{top:82vh}}
+@keyframes crick-hop{from{transform:translateY(0) rotate(-4deg)} to{transform:translateY(-6px) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){ .cricket-wrap,.cricket-wrap svg{animation:none} }
+"""
+CRICKET_HTML = """<div class="cricket-wrap" aria-hidden="true"><svg viewBox="0 0 80 80">
+  <g stroke="#3b2412" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M38 22 Q28 4 14 6"/><path d="M42 22 Q52 4 66 6"/>
+    <path d="M34 40 L18 54 M34 46 L20 66"/><path d="M46 40 L62 54 M46 46 L60 66"/>
+  </g>
+  <ellipse cx="40" cy="44" rx="13" ry="18" fill="#6b4a2b" stroke="#3b2412" stroke-width="2"/>
+  <ellipse cx="40" cy="34" rx="7" ry="6" fill="#8a5a2b" stroke="#3b2412" stroke-width="1.5"/>
+  <circle cx="37" cy="33" r="1.8" fill="#1f4e8c"/><circle cx="43" cy="33" r="1.8" fill="#1f4e8c"/>
+  <path d="M30 40 Q40 36 50 40 L44 62 L36 62 Z" fill="#8a5a2b" opacity=".6"/>
+</svg></div>"""
+
+def page(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | {SITE_TITLE}</title>
-<style>{CSS}</style>
+<style>{CSS}{extra_css}</style>
 </head><body>
 <div class="scene {'home' if scene is None else ''}" style="background-image:url('{scene or 'images/home-nile.jpg'}')"></div>
 <div class="haze"></div>
@@ -148,6 +169,7 @@ def page(title, body, active="", scene=None):
 {body}
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
+{extra_html}
 </body></html>
 """
 
@@ -256,7 +278,8 @@ def build():
         body = story_html(s["title"], s["byline"], s["blocks"], prev_l, next_l)
         scene_file = BOOK_SCENES[i] if i < len(BOOK_SCENES) else None
         scene_url = f"../images/{scene_file}" if scene_file else None
-        (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url), encoding="utf-8")
+        extra = dict(extra_css=CRICKET_CSS, extra_html=CRICKET_HTML) if i == 3 else {}
+        (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url, **extra), encoding="utf-8")
 
     # Home page
     cards = []

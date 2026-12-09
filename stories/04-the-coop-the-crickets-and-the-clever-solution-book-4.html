@@ -72,6 +72,14 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 @media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
+
+.cricket-wrap{position:fixed; left:0; top:0; width:70px; height:70px; z-index:-1; pointer-events:none;
+  animation: crick-x 26s ease-in-out infinite alternate, crick-y 17s ease-in-out infinite alternate}
+.cricket-wrap svg{width:70px; height:70px; animation: crick-hop .5s ease-in-out infinite alternate}
+@keyframes crick-x{from{transform:translateX(4vw)} 50%{transform:translateX(88vw)} to{transform:translateX(12vw)}}
+@keyframes crick-y{from{top:14vh} 33%{top:72vh} 66%{top:30vh} to{top:82vh}}
+@keyframes crick-hop{from{transform:translateY(0) rotate(-4deg)} to{transform:translateY(-6px) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){ .cricket-wrap,.cricket-wrap svg{animation:none} }
 </style>
 </head><body>
 <div class="scene " style="background-image:url('../images/book4-coop.jpg')"></div>
@@ -439,4 +447,14 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="card read" href="03-the-medicine-of-distant-shores-book-3.html">&larr; The Medicine of Distant Shores: Book 3</a><a class="card read" href="05-the-map-beneath-the-sycamore-book-5.html" style="margin-left:auto">The Map Beneath the Sycamore: Book 5 &rarr;</a></div>
 </main>
 <footer>&#9775; The Workman Family Chronicles &#9775;</footer>
+<div class="cricket-wrap" aria-hidden="true"><svg viewBox="0 0 80 80">
+  <g stroke="#3b2412" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M38 22 Q28 4 14 6"/><path d="M42 22 Q52 4 66 6"/>
+    <path d="M34 40 L18 54 M34 46 L20 66"/><path d="M46 40 L62 54 M46 46 L60 66"/>
+  </g>
+  <ellipse cx="40" cy="44" rx="13" ry="18" fill="#6b4a2b" stroke="#3b2412" stroke-width="2"/>
+  <ellipse cx="40" cy="34" rx="7" ry="6" fill="#8a5a2b" stroke="#3b2412" stroke-width="1.5"/>
+  <circle cx="37" cy="33" r="1.8" fill="#1f4e8c"/><circle cx="43" cy="33" r="1.8" fill="#1f4e8c"/>
+  <path d="M30 40 Q40 36 50 40 L44 62 L36 62 Z" fill="#8a5a2b" opacity=".6"/>
+</svg></div>
 </body></html>
