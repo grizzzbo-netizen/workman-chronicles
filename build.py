@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 UPLOADS = ROOT / "uploads"
 OUT_STORIES = ROOT / "stories"
 SITE_TITLE = "The Workman Family Chronicles"
+# Scene image for each book, in reading order
+BOOK_SCENES = ["book1-nile-journey.jpg", "book2-tomb.jpg", "book3-medicine.jpg", "book4-coop.jpg", "book5-sycamore.jpg", "book6-bend.jpg"]
 SITE_TAGLINE = "Adventures along the Nile in ancient Egypt"
 
 CSS = """
@@ -69,6 +71,27 @@ article p.noindent{text-indent:0}
 .back{display:inline-block; margin:0 0 18px; color:var(--deep); font-weight:bold; text-decoration:none}
 .end{text-align:center; color:var(--gold); font-size:1.6rem; margin-top:30px}
 footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; border-top:4px solid var(--gold)}
+
+.scene{position:fixed; inset:0; z-index:-3; background-size:cover; background-position:center; background-repeat:no-repeat}
+.scene::after{content:""; position:absolute; inset:0; background:linear-gradient(rgba(246,234,208,.10),rgba(90,46,22,.35))}
+.scene.home::after{background:linear-gradient(rgba(255,240,200,.05),rgba(59,36,18,.15))}
+.shimmer{position:fixed; left:0; right:0; bottom:0; height:38%; z-index:-2; pointer-events:none;
+  background:repeating-linear-gradient(100deg, rgba(255,250,225,0) 0 40px, rgba(255,250,225,.22) 60px, rgba(255,250,225,0) 90px);
+  background-size:300px 100%; mix-blend-mode:soft-light; animation:shimmer 14s linear infinite}
+@keyframes shimmer{from{background-position:0 0} to{background-position:600px 0}}
+.haze{position:fixed; top:-10%; left:-40%; width:180%; height:45%; z-index:-2; pointer-events:none; opacity:.35;
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,245,215,.8), rgba(255,245,215,0) 60%); animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)} to{transform:translateX(8%)}}
+.reeds{position:fixed; left:0; bottom:0; width:min(240px,40vw); height:60vh; z-index:-1; pointer-events:none}
+.reeds path{transform-origin:bottom center; animation:sway 5s ease-in-out infinite alternate}
+.reeds path:nth-child(2){animation-duration:6.5s; animation-delay:-2s}
+.reeds path:nth-child(3){animation-duration:4.2s; animation-delay:-1s}
+@keyframes sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
+.panel{background:rgba(246,234,208,.94); border:3px double var(--gold); border-radius:14px; padding:22px 26px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.intro{background:rgba(246,234,208,.92); border:3px double var(--gold); border-radius:14px; padding:18px 22px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.story-top{background:rgba(246,234,208,.0)}
+@media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
+
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
 """
 
@@ -96,13 +119,25 @@ def make_frieze():
     return FRIEZE.replace("__MOTIFS__", "\n    ".join(parts))
 
 
-def page(title, body, active=""):
+def page(title, body, active="", scene=None):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | {SITE_TITLE}</title>
 <style>{CSS}</style>
 </head><body>
+<div class="scene {'home' if scene is None else ''}" style="background-image:url('{scene or 'images/home-nile.jpg'}')"></div>
+<div class="haze"></div>
+<div class="shimmer"></div>
+<svg class="reeds" viewBox="0 0 240 360" aria-hidden="true">
+  <g fill="none" stroke="#3f6b2e" stroke-width="3" stroke-linecap="round">
+    <path d="M40 360 Q30 200 55 60"/>
+    <path d="M90 360 Q80 190 110 30"/>
+    <path d="M150 360 Q160 200 135 90"/>
+  </g>
+  <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
+</svg>
+
 <header>
   <h1>{SITE_TITLE}</h1>
   <p>{SITE_TAGLINE}</p>
@@ -219,7 +254,9 @@ def build():
         prev_l = (f"{stories[i-1]['slug']}.html", stories[i-1]["title"]) if i > 0 else None
         next_l = (f"{stories[i+1]['slug']}.html", stories[i+1]["title"]) if i < len(stories) - 1 else None
         body = story_html(s["title"], s["byline"], s["blocks"], prev_l, next_l)
-        (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story"), encoding="utf-8")
+        scene_file = BOOK_SCENES[i] if i < len(BOOK_SCENES) else None
+        scene_url = f"../images/{scene_file}" if scene_file else None
+        (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url), encoding="utf-8")
 
     # Home page
     cards = []
