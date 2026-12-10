@@ -41,7 +41,11 @@
     options: "images/home-nile.jpg",
     gods: "images/egypt-nile-info.jpg",
     coloring: "images/names-scribe.jpg",
-    animals: "images/egypt-nile-info.jpg"
+    animals: "images/egypt-nile-info.jpg",
+    pyramid: "images/game-field.jpg",
+    timeline: "images/egypt-nile-info.jpg",
+    match: "images/names-scribe.jpg",
+    nile: "images/egypt-nile-info.jpg"
   };
   var scene = document.querySelector(".scene");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
@@ -58,7 +62,7 @@
       p.hidden = p.id !== "tab-" + name;
     });
     if (scene) scene.style.backgroundImage = "url('" + SCENES[name] + "')";
-    document.body.classList.toggle("reeds-off", ["names", "egypt", "gods", "coloring", "animals", "game", "learn"].indexOf(name) !== -1);
+    document.body.classList.toggle("reeds-off", ["names", "egypt", "gods", "coloring", "animals", "game", "learn", "pyramid", "timeline", "match", "nile"].indexOf(name) !== -1);
     if (updateHash) {
       try { history.replaceState(null, "", "#" + name); } catch (e) {}
     }
@@ -298,4 +302,238 @@
   });
 
   start();
+})();
+
+// ----- Pyramid Builder: drop sliding blocks onto a growing pyramid -----
+(function () {
+  var panel = document.getElementById("tab-pyramid");
+  if (!panel) return;
+  var stage = document.getElementById("pyr-stage");
+  var msg = document.getElementById("pyr-msg");
+  var fact = document.getElementById("pyr-fact");
+  var scoreEl = document.getElementById("pyr-score");
+  var drop = document.getElementById("pyr-drop");
+  var again = document.getElementById("pyr-again");
+  var W = 320, H = 24, BASE = 240, TARGET = 12;
+  var FACTS = {
+    3: "The Great Pyramid was the tallest human-made structure in the world for more than 3,800 years.",
+    6: "Workers at Giza were fed bread and beer, and they had their own village near the pyramid.",
+    9: "Heavy blocks were often dragged on sledges over wet sand, which made them slide more easily.",
+    12: "The Great Pyramid is built from about 2.3 million blocks of stone."
+  };
+  var blocks, moving, moveEl, phase, running, over, last = null;
+
+  function placed() { return blocks.length - 1; }
+  function speed() { return 1.8 + 0.12 * placed(); }
+  function offset() { return Math.max(0, blocks.length - 11) * H; }
+
+  function addBlock(left, w, bottom, isMove, i) {
+    var d = document.createElement("div");
+    d.className = "pyr-block" + (isMove ? " pyr-move" : "");
+    d.style.left = left + "px";
+    d.style.width = w + "px";
+    d.style.bottom = bottom + "px";
+    if (!isMove) d.style.filter = "brightness(" + (1 - (i % 4) * 0.03) + ")";
+    stage.appendChild(d);
+    return d;
+  }
+
+  function render() {
+    stage.innerHTML = "";
+    var off = offset();
+    blocks.forEach(function (b, i) { addBlock(b.left, b.w, i * H - off, false, i); });
+    moveEl = null;
+    if (running && !over) moveEl = addBlock(moving.left, moving.w, blocks.length * H - off, true, blocks.length);
+    scoreEl.textContent = "Levels: " + placed() + " of " + TARGET;
+  }
+
+  function finish(text, factText) {
+    over = true;
+    running = false;
+    msg.textContent = text;
+    fact.textContent = factText || "";
+    drop.disabled = true;
+    again.hidden = false;
+    render();
+  }
+
+  function start() {
+    blocks = [{ left: (W - BASE) / 2, w: BASE }];
+    moving = { left: 0, w: BASE };
+    phase = -Math.PI / 2;
+    over = false;
+    running = true;
+    drop.disabled = false;
+    again.hidden = true;
+    msg.textContent = "Tap Drop block to place each block.";
+    fact.textContent = "";
+    render();
+  }
+
+  function tryDrop() {
+    if (!running || over) return;
+    var prev = blocks[blocks.length - 1];
+    var l = Math.max(prev.left, moving.left);
+    var r = Math.min(prev.left + prev.w, moving.left + moving.w);
+    var ow = r - l;
+    if (ow <= 6) {
+      finish("The block slipped off! You built " + placed() + " levels.", "Try again and line the block up with the one below it.");
+      return;
+    }
+    var perfect = Math.abs(moving.left - prev.left) < 3;
+    blocks.push({ left: l, w: ow });
+    moving = { left: l, w: ow };
+    var k = placed();
+    if (k >= TARGET) {
+      finish("Your pyramid is complete with " + k + " levels!", FACTS[12]);
+      return;
+    }
+    msg.textContent = perfect ? "Perfect! Keep going." : "Nice. The top is getting narrower.";
+    fact.textContent = FACTS[k] || "";
+    render();
+  }
+
+  function frame(t) {
+    if (last === null) last = t;
+    var dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (running && !over && moveEl && !panel.hidden) {
+      phase += speed() * dt;
+      moving.left = (W - moving.w) / 2 * (1 + Math.sin(phase));
+      moveEl.style.left = moving.left + "px";
+    }
+    requestAnimationFrame(frame);
+  }
+
+  drop.addEventListener("click", tryDrop);
+  stage.addEventListener("click", tryDrop);
+  stage.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tryDrop(); }
+  });
+  again.addEventListener("click", start);
+  start();
+  requestAnimationFrame(frame);
+})();
+
+// ----- Memory Match: find the pairs of Egyptian symbols -----
+(function () {
+  var grid = document.getElementById("mm-grid");
+  if (!grid) return;
+  var msg = document.getElementById("mm-msg");
+  var movesEl = document.getElementById("mm-moves");
+  var again = document.getElementById("mm-again");
+  var C = "#7a3d12";
+  var ITEMS = [
+    { id: "ankh", name: "Ankh", svg: '<ellipse cx="30" cy="19" rx="9" ry="12" fill="none" stroke="' + C + '" stroke-width="5"/><path d="M30 31 V56 M18 40 H42" stroke="' + C + '" stroke-width="5" fill="none"/>' },
+    { id: "pyramid", name: "Pyramid", svg: '<polygon points="30,8 54,50 6,50" fill="' + C + '"/><rect x="4" y="50" width="52" height="4" fill="' + C + '"/>' },
+    { id: "scarab", name: "Scarab", svg: '<ellipse cx="30" cy="36" rx="15" ry="19" fill="' + C + '"/><circle cx="30" cy="16" r="6" fill="' + C + '"/><path d="M15 30 L4 24 M15 40 L4 42 M45 30 L56 24 M45 40 L56 42" stroke="' + C + '" stroke-width="3"/>' },
+    { id: "lotus", name: "Lotus", svg: '<path d="M30 52 C20 40 16 28 30 10 C44 28 40 40 30 52 Z" fill="' + C + '"/><path d="M30 52 C12 46 8 30 20 24 C24 36 28 44 30 52 Z" fill="' + C + '"/><path d="M30 52 C48 46 52 30 40 24 C36 36 32 44 30 52 Z" fill="' + C + '"/>' },
+    { id: "eye", name: "Eye of Horus", svg: '<path d="M6 30 Q30 4 54 30 Q30 56 6 30 Z" fill="none" stroke="' + C + '" stroke-width="4"/><circle cx="30" cy="30" r="9" fill="' + C + '"/>' },
+    { id: "feather", name: "Ma\u2019at Feather", svg: '<path d="M30 6 C46 20 46 42 30 56 C14 42 14 20 30 6 Z" fill="' + C + '"/><path d="M30 8 V56" stroke="#fff8e6" stroke-width="2"/>' },
+    { id: "sun", name: "Sun Disk", svg: '<circle cx="30" cy="30" r="13" fill="' + C + '"/><path d="M30 4 V12 M30 48 V56 M4 30 H12 M48 30 H56 M11 11 L17 17 M49 49 L43 43 M49 11 L43 17 M11 49 L17 43" stroke="' + C + '" stroke-width="4"/>' },
+    { id: "papyrus", name: "Papyrus", svg: '<path d="M20 56 V14 M30 56 V8 M40 56 V14" stroke="' + C + '" stroke-width="4"/><ellipse cx="20" cy="12" rx="5" ry="8" fill="' + C + '"/><ellipse cx="30" cy="6" rx="5" ry="8" fill="' + C + '"/><ellipse cx="40" cy="12" rx="5" ry="8" fill="' + C + '"/>' }
+  ];
+  var first = null, lock = false, moves = 0, found = 0;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function flip(b, c) {
+    if (lock || b.classList.contains("flipped") || b.classList.contains("matched")) return;
+    b.classList.add("flipped");
+    if (!first) { first = { b: b, c: c }; return; }
+    moves++;
+    movesEl.textContent = "Moves: " + moves;
+    if (first.c.id === c.id) {
+      first.b.classList.add("matched");
+      b.classList.add("matched");
+      found++;
+      first = null;
+      if (found === ITEMS.length) {
+        msg.textContent = "You found all " + ITEMS.length + " pairs in " + moves + " moves!";
+        again.textContent = "Play again";
+      } else {
+        msg.textContent = "Match! That is the " + c.name + ".";
+      }
+    } else {
+      lock = true;
+      var a = first.b;
+      first = null;
+      msg.textContent = "Not a match. Try again.";
+      setTimeout(function () {
+        a.classList.remove("flipped");
+        b.classList.remove("flipped");
+        lock = false;
+      }, 900);
+    }
+  }
+
+  function build() {
+    grid.innerHTML = "";
+    first = null; lock = false; moves = 0; found = 0;
+    msg.textContent = "Find the matching pairs.";
+    movesEl.textContent = "Moves: 0";
+    again.textContent = "New game";
+    shuffle(ITEMS.concat(ITEMS)).forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mm-card";
+      b.setAttribute("aria-label", "Hidden card");
+      b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-front"></span>' +
+        '<span class="mm-face mm-back"><svg viewBox="0 0 60 60" aria-hidden="true">' + c.svg + '</svg>' +
+        '<span class="mm-name">' + c.name + '</span></span></span>';
+      b.addEventListener("click", function () { flip(b, c); });
+      grid.appendChild(b);
+    });
+  }
+
+  again.addEventListener("click", build);
+  build();
+})();
+
+// ----- Nile Map Explorer: tap a city to learn about it -----
+(function () {
+  var box = document.getElementById("nile-map");
+  var info = document.getElementById("nile-info");
+  if (!box || !info) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var CITIES = JSON.parse(box.getAttribute("data-cities") || "[]");
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = el("svg", { viewBox: "0 0 360 600", role: "img", "aria-label": "Simple map of the Nile from Abu Simbel north to Alexandria" }, box);
+  el("rect", { x: 0, y: 0, width: 360, height: 600, fill: "#ecd49a" }, svg);
+  el("rect", { x: 0, y: 580, width: 360, height: 20, fill: "#4f8fb8" }, svg);
+  el("text", { x: 250, y: 595, "font-size": 11, fill: "#fff8e6" }, svg).textContent = "Mediterranean Sea";
+  el("path", { d: box.getAttribute("data-path"), fill: "none", stroke: "#2f78a8", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+  el("path", { d: "M212 520 Q232 540 246 574", fill: "none", stroke: "#2f78a8", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+  var selected = null;
+  function show(c, g) {
+    if (selected) selected.classList.remove("on");
+    selected = g;
+    g.classList.add("on");
+    info.textContent = "";
+    var h = document.createElement("h3"); h.textContent = c.name;
+    var p = document.createElement("p"); p.textContent = c.text;
+    info.appendChild(h); info.appendChild(p);
+  }
+  CITIES.forEach(function (c) {
+    var g = el("g", { class: "nile-city", tabindex: "0", role: "button", "aria-label": c.name }, svg);
+    el("circle", { cx: c.x, cy: c.y, r: 7 }, g);
+    var t = el("text", { x: c.lx, y: c.ly }, g);
+    t.textContent = c.name;
+    g.addEventListener("click", function () { show(c, g); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(c, g); }
+    });
+  });
+  info.innerHTML = "<h3>The Nile</h3><p>Tap a city on the map to learn about it.</p>";
 })();

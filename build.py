@@ -14,6 +14,7 @@ Paragraphs are kept as written. Lines starting with '#' become chapter headings.
 import html
 import re
 from tabs_extra import gods_tab_html, coloring_tab_html, animals_tab_html, EXTRA_CSS as TABS_CSS, ANIMAL_CSS
+from tabs_more import more_tabs_buttons, more_tabs_html, MORE_CSS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -210,7 +211,7 @@ CRICKET_HTML = """<div class="cricket-wrap" aria-hidden="true"><svg viewBox="0 0
   <path d="M30 40 Q40 36 50 40 L44 62 L36 62 Z" fill="#8a5a2b" opacity=".6"/>
 </svg></div>"""
 
-HOME_TABS = """<div class="tabs" role="tablist">
+HOME_TABS_TEMPLATE = """<div class="tabs" role="tablist">
   <button class="tab-btn" type="button" role="tab" data-tab="stories">Stories</button>
   <button class="tab-btn" type="button" role="tab" data-tab="names">Hieroglyph Names</button>
   <button class="tab-btn" type="button" role="tab" data-tab="egypt">Egypt &amp; the Nile</button>
@@ -219,8 +220,10 @@ HOME_TABS = """<div class="tabs" role="tablist">
   <button class="tab-btn" type="button" role="tab" data-tab="learn">Learn &amp; Play</button>
   <button class="tab-btn" type="button" role="tab" data-tab="coloring">Coloring Page</button>
   <button class="tab-btn" type="button" role="tab" data-tab="animals">Guess the Animal</button>
+  {MORE_TAB_BUTTONS}
   <button class="tab-btn" type="button" role="tab" data-tab="options">Options</button>
 </div>"""
+HOME_TABS = HOME_TABS_TEMPLATE.replace("{MORE_TAB_BUTTONS}", more_tabs_buttons())
 
 HOME_NAMES = """<section class="tab-panel" id="tab-names" hidden>
   <div class="intro">
@@ -441,7 +444,7 @@ BANNER_HTML = """<div class="home-banner" aria-hidden="true">
   </video>
 </div>"""
 
-HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + """
+HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
 .tab-btn:hover{filter:brightness(1.05)}
@@ -692,7 +695,7 @@ def build():
         '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '
         f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
-        + HOME_NAMES + HOME_EGYPT + gods_tab_html() + HOME_GAME + coloring_tab_html() + animals_tab_html() + HOME_LEARN + HOME_OPTIONS
+        + HOME_NAMES + HOME_EGYPT + gods_tab_html() + HOME_GAME + coloring_tab_html() + animals_tab_html() + more_tabs_html() + HOME_LEARN + HOME_OPTIONS
     )
     (ROOT / "index.html").write_text(page("Home", home_body), encoding="utf-8")
     print(f"Built {len(stories)} stories -> index.html and stories/")
