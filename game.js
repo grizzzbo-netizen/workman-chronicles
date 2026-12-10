@@ -1,20 +1,39 @@
-/* Harvest Race: gather every barley sheaf before the alligator reaches you. */
+/* Harvest Race: gather every barley sheaf before the alligators reach you. */
 (function () {
   var canvas = document.getElementById("game-canvas");
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var W = canvas.width, H = canvas.height;
   var BANK = 104;                 // river bank line
-  var LEVELS = 3;
+  var LEVELS = 8;
+  var BOOST_COUNT = 5;            // bundles needed...
+  var BOOST_WINDOW = 3000;        // ...within this many milliseconds
+  var BOOST_LENGTH = 4000;        // how long the speed boost lasts
+  var BASE_SPEED = 3.4, BOOST_SPEED = 6.0;
+  var BOARD_KEY = "workman-chronicles-harvest-board";
+  var NAME_KEY = "workman-chronicles-harvest-name";
+  var MAX_BOARD = 10;
+
   var overlay = document.getElementById("game-overlay");
   var goTitle = document.getElementById("go-title");
   var goText = document.getElementById("go-text");
   var goBtn = document.getElementById("go-btn");
+  var goSave = document.getElementById("go-save");
+  var goBoardBtn = document.getElementById("go-board-btn");
+  var goNameBox = document.getElementById("go-name-box");
+  var goName = document.getElementById("go-name");
+  var goBoard = document.getElementById("go-board");
+  var boardList = document.getElementById("board-list");
+  var boardEmpty = document.getElementById("board-empty");
+  var goMsg = document.getElementById("go-msg");
   var hud = document.getElementById("game-hud");
+  var wrap = document.getElementById("game-wrap");
+  var fullBtn = document.getElementById("game-full");
+  var boardOpenBtn = document.getElementById("game-board-open");
 
   var state = "menu";            // menu | playing | levelup | over | won
   var level = 1, sheaves = [], gators = [], player, keys = {}, pointer = null;
-  var frame = 0, levelTimer = 0, startedAt = 0, elapsed = 0, waves = 0;
+  var frame = 0, gameMs = 0, recent = [], boostLeft = 0, finalMs = 0;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -36,30 +55,156 @@
       gators.push({ x: gx, y: gy, speed: 0.5 + level * 0.12 + g * 0.04, phase: rand(0, 6) });
     }
     pointer = null;
+    recent = [];
+    boostLeft = 0;
   }
 
   function startGame() {
     level = 1;
-    elapsed = 0;
+    gameMs = 0;
     setupLevel();
     state = "playing";
-    startedAt = performance.now();
     overlay.hidden = true;
     loopTimes();
   }
 
-  function showOverlay(title, text, btn) {
-    goTitle.textContent = title;
-    goText.textContent = text;
-    goBtn.textContent = btn;
+  // ---- overlay card ----
+  function showCard(o) {
+    goTitle.textContent = o.title || "";
+    goText.textContent = o.text || "";
+    goBtn.hidden = !o.btn;
+    if (o.btn) goBtn.textContent = o.btn;
+    goSave.hidden = !o.save;
+    goNameBox.hidden = !o.form;
+    goBoard.hidden = !o.board;
+    goBoardBtn.hidden = !o.boardBtn;
+    goMsg.textContent = o.msg || "";
     overlay.hidden = false;
+  }
+
+  // ---- best times board ----
+  function formatTime(ms) {
+    var secs = ms / 1000;
+    var m = Math.floor(secs / 60);
+    var s = (secs - m * 60).toFixed(1);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function loadBoard() {
+    try {
+      var list = JSON.parse(localStorage.getItem(BOARD_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function saveBoard(list) {
+    try { localStorage.setItem(BOARD_KEY, JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
+  }
+
+  // Names must be friendly for a family site: simple characters only, and
+  // no crude or vile words, including common spelling tricks like "sh1t".
+  var BLOCKED_SUBSTRINGS = ["fuck", "shit", "bitch", "cunt", "pussy", "nigg", "faggot", "whore", "slut", "rape",
+    "porn", "penis", "vagina", "bastard", "retard", "nazi", "hitler", "dildo", "boob", "wank", "twat", "bollock",
+    "jizz", "sperm", "nutsack", "dyke"];
+  var BLOCKED_WORDS = ["ass", "asses", "tit", "tits", "cum", "sex", "fag", "fags", "dick", "dicks", "cock",
+    "cocks", "anal", "hoe", "hoes", "homo", "poop"];
+
+  function isCrude(name) {
+    var s = name.toLowerCase()
+      .replace(/[@4]/g, "a").replace(/3/g, "e").replace(/[1!|]/g, "i")
+      .replace(/0/g, "o").replace(/[5$]/g, "s").replace(/7/g, "t");
+    var tokens = s.split(/[^a-z]+/).filter(Boolean);
+    var squashed = tokens.join("");
+    var collapsed = squashed.replace(/(.)\1+/g, "$1");
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i], tc = t.replace(/(.)\1+/g, "$1");
+      if (BLOCKED_WORDS.indexOf(t) >= 0 || BLOCKED_WORDS.indexOf(tc) >= 0) return true;
+    }
+    for (var j = 0; j < BLOCKED_SUBSTRINGS.length; j++) {
+      var w = BLOCKED_SUBSTRINGS[j];
+      if (squashed.indexOf(w) >= 0 || collapsed.indexOf(w) >= 0) return true;
+    }
+    return false;
+  }
+
+  // Returns { ok, name, msg }
+  function checkName(raw) {
+    var name = String(raw || "").replace(/\s+/g, " ").trim();
+    if (name.length < 2) return { ok: false, msg: "Please type a name with at least 2 letters." };
+    if (name.length > 16) return { ok: false, msg: "Please keep names to 16 characters or fewer." };
+    if (!/^[A-Za-z0-9 '\-]+$/.test(name)) {
+      return { ok: false, msg: "Use only letters, numbers, spaces, apostrophes, or hyphens." };
+    }
+    if (isCrude(name)) return { ok: false, msg: "Please choose a friendly name for the family's best times list." };
+    return { ok: true, name: name };
+  }
+
+  function renderBoard(highlightId) {
+    var list = loadBoard();
+    boardList.innerHTML = "";
+    boardEmpty.hidden = list.length > 0;
+    list.forEach(function (entry, idx) {
+      var li = document.createElement("li");
+      if (entry.id === highlightId) li.className = "new";
+      var rk = document.createElement("span");
+      rk.className = "rk";
+      rk.textContent = (idx + 1) + ".";
+      var input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 16;
+      input.value = entry.name;
+      input.setAttribute("aria-label", "Name for time " + (idx + 1));
+      input.dataset.id = entry.id;
+      input.addEventListener("change", function () {
+        var result = checkName(input.value);
+        var all = loadBoard();
+        var target = all.filter(function (x) { return x.id === entry.id; })[0];
+        if (!result.ok || !target) {
+          goMsg.textContent = result.ok ? "" : result.msg;
+          input.value = target ? target.name : "";
+          return;
+        }
+        target.name = result.name;
+        saveBoard(all);
+        input.value = result.name;
+        goMsg.textContent = "Name saved.";
+      });
+      var tm = document.createElement("span");
+      tm.className = "tm";
+      tm.textContent = formatTime(entry.ms);
+      li.appendChild(rk);
+      li.appendChild(input);
+      li.appendChild(tm);
+      boardList.appendChild(li);
+    });
+  }
+
+  function showBoard(highlightId, btnLabel) {
+    showCard({
+      title: "Best times",
+      text: "The fastest times to save the whole harvest. You can change any name on this list.",
+      btn: btnLabel,
+      board: true
+    });
+    renderBoard(highlightId);
+  }
+
+  function addEntry(name, ms) {
+    var list = loadBoard();
+    var entry = { id: Date.now() + "-" + Math.floor(Math.random() * 100000), name: name, ms: ms };
+    list.push(entry);
+    list.sort(function (a, b) { return a.ms - b.ms; });
+    list = list.slice(0, MAX_BOARD);
+    saveBoard(list);
+    var kept = list.some(function (x) { return x.id === entry.id; });
+    return kept ? entry.id : null;
   }
 
   // ---- input ----
   function setKey(e, down) {
     var panel = document.getElementById("tab-game");
     if (!panel || panel.hidden) { keys = {}; return; }
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
     var k = e.key.toLowerCase();
     var map = { arrowleft: "l", a: "l", arrowright: "r", d: "r", arrowup: "u", w: "u", arrowdown: "d", s: "d" };
     if (map[k]) {
@@ -108,8 +253,60 @@
     }
   });
 
+  goBoardBtn.addEventListener("click", function () { showBoard(null, "Start harvest"); });
+  boardOpenBtn.addEventListener("click", function () { showBoard(null, "Start harvest"); });
+
+  goSave.addEventListener("click", function () {
+    var result = checkName(goName.value);
+    if (!result.ok) { goMsg.textContent = result.msg; return; }
+    try { localStorage.setItem(NAME_KEY, result.name); } catch (e) { /* ignore */ }
+    var id = addEntry(result.name, finalMs);
+    showBoard(id, "Play again");
+    goMsg.textContent = id ? "Your time is on the list!" : "Great run! Your time was not in the top " + MAX_BOARD + ", but try again to beat it.";
+  });
+
+  // ---- full screen ----
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function fullSupported() { return !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen); }
+  if (!fullSupported()) {
+    fullBtn.hidden = true;
+  } else {
+    fullBtn.addEventListener("click", function () {
+      if (isFull()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      } else {
+        var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+        var p = req.call(wrap);
+        if (p && p.catch) p.catch(function () { /* not allowed here */ });
+      }
+    });
+  }
+  function updateFullBtn() {
+    fullBtn.textContent = isFull() ? "Exit full screen" : "Full screen";
+  }
+  document.addEventListener("fullscreenchange", updateFullBtn);
+  document.addEventListener("webkitfullscreenchange", updateFullBtn);
+
   // ---- update ----
+  function quickCount() {
+    return recent.filter(function (t) { return gameMs - t <= BOOST_WINDOW; }).length;
+  }
+
+  function onGather() {
+    recent.push(gameMs);
+    recent = recent.filter(function (t) { return gameMs - t <= BOOST_WINDOW; });
+    if (recent.length >= BOOST_COUNT) {
+      boostLeft = BOOST_LENGTH;
+      recent = [];
+    }
+  }
+
   function update(dt) {
+    gameMs += dt * 16.67;
+    if (boostLeft > 0) boostLeft = Math.max(0, boostLeft - dt * 16.67);
+    var speed = boostLeft > 0 ? BOOST_SPEED : BASE_SPEED;
+
     // Player movement from keys or pointer
     var dx = 0, dy = 0;
     if (keys.l) dx -= 1;
@@ -123,7 +320,6 @@
     }
     var len = Math.sqrt(dx * dx + dy * dy);
     if (len > 0) {
-      var speed = 3.4;
       player.x += (dx / len) * speed * dt;
       player.y += (dy / len) * speed * dt;
       if (Math.abs(dx) > 0.2) player.face = dx > 0 ? 1 : -1;
@@ -133,7 +329,10 @@
 
     // Collect barley
     sheaves.forEach(function (s) {
-      if (!s.got && Math.hypot(s.x - player.x, s.y - player.y) < 24) s.got = true;
+      if (!s.got && Math.hypot(s.x - player.x, s.y - player.y) < 24) {
+        s.got = true;
+        onGather();
+      }
     });
 
     // Alligators hunt the farmer
@@ -145,22 +344,39 @@
       g.y += ((gy / gd) * g.speed + (gx / gd) * wob * 0.3) * dt;
       g.x = Math.max(10, Math.min(W - 10, g.x));
       g.y = Math.max(8, Math.min(H - 8, g.y));
-      if (Math.hypot(player.x - g.x, player.y - g.y) < 26) {
+      if (Math.hypot(player.x - g.x, player.y - g.y) < 26 && state === "playing") {
         state = "over";
-        showOverlay("The alligator got you!", "You gathered some barley, but the alligator reached the farmer first. Try again, and watch it coming up from the river.", "Try again");
+        showCard({
+          title: "The alligator got you!",
+          text: "You gathered some barley, but the alligator reached the farmer first. Try again, and watch it coming up from the river.",
+          btn: "Try again",
+          boardBtn: true
+        });
       }
     });
 
     if (state === "playing" && sheaves.every(function (s) { return s.got; })) {
       if (level >= LEVELS) {
         state = "won";
-        elapsed = (performance.now() - startedAt) / 1000;
-        showOverlay("The harvest is saved!", "All the barley is safely gathered in " + elapsed.toFixed(1) + " seconds. The family will eat well this season.", "Play again");
+        finalMs = Math.round(gameMs);
+        showCard({
+          title: "The harvest is saved!",
+          text: "All the barley is safely gathered in " + formatTime(finalMs) + ". Type your name to add this time to the best times list.",
+          form: true,
+          save: true,
+          msg: ""
+        });
+        try { goName.value = localStorage.getItem(NAME_KEY) || ""; } catch (e) { goName.value = ""; }
+        goName.placeholder = "Your name";
       } else {
         level++;
         state = "levelup";
         setupLevel();
-        showOverlay("Level " + level, "The barley is ripe in a new field, and more alligators have come up from the river. Keep your eyes on them!", "Continue");
+        showCard({
+          title: "Level " + level + " of " + LEVELS,
+          text: "The barley is ripe in a new field, and more alligators have come up from the river. Keep your eyes on them!",
+          btn: "Continue"
+        });
       }
     }
   }
@@ -233,6 +449,13 @@
 
   function drawFarmer() {
     var x = player.x, y = player.y, f = player.face;
+    if (boostLeft > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.35 + 0.15 * Math.sin(frame / 4);
+      ctx.fillStyle = "#f2d13c";
+      ctx.beginPath(); ctx.ellipse(x, y + 2, 22, 28, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(f, 1);
@@ -292,19 +515,24 @@
     // HUD
     var left = sheaves.filter(function (s) { return !s.got; }).length;
     var total = sheaves.length;
+    var label = "Level " + level + " of " + LEVELS + "   Barley left: " + left + "/" + total;
+    var extra = boostLeft > 0
+      ? "   SPEED BOOST " + (boostLeft / 1000).toFixed(1) + "s"
+      : "   Quick gathers: " + quickCount() + "/" + BOOST_COUNT;
     ctx.fillStyle = "rgba(59,36,18,0.75)";
-    ctx.fillRect(10, 10, 230, 28);
-    ctx.fillStyle = "#f6ead0";
+    ctx.fillRect(10, 10, 430, 28);
+    ctx.fillStyle = boostLeft > 0 ? "#ffe27a" : "#f6ead0";
     ctx.font = "bold 15px Georgia, serif";
-    ctx.fillText("Level " + level + " of " + LEVELS + "   Barley left: " + left + "/" + total, 18, 29);
+    ctx.fillText(label + extra, 18, 29);
   }
 
   function updateHud() {
     if (!hud) return;
     if (state === "playing" || state === "levelup") {
       var left = sheaves.filter(function (x) { return !x.got; }).length;
+      var boost = boostLeft > 0 ? "  \u2022  Speed boost: " + (boostLeft / 1000).toFixed(1) + "s" : "  \u2022  Quick gathers: " + quickCount() + " of " + BOOST_COUNT;
       hud.textContent = "Level " + level + " of " + LEVELS + "  \u2022  Barley left: " + left + " of " + sheaves.length +
-        "  \u2022  Alligators: " + gators.length;
+        "  \u2022  Alligators: " + gators.length + boost;
     } else {
       hud.textContent = "";
     }
@@ -330,12 +558,17 @@
       requestAnimationFrame(tick);
     } else {
       looping = false;
-      if (state === "over" || state === "won" || state === "levelup") draw(now);
+      draw(now);
     }
   }
 
   // Start with the first screen
   setupLevel();
   draw(0);
-  showOverlay("Harvest Race", "The barley is ready to cut, but an alligator is creeping up from the river. Gather every bundle before it catches you. Use the arrow keys, WASD, or press and drag on the field.", "Start harvest");
+  showCard({
+    title: "Harvest Race",
+    text: "The barley is ready to cut, but alligators are creeping up from the river. Gather every bundle before they catch you. Gather 5 bundles within 3 seconds for a 4-second speed boost! Use the arrow keys, WASD, the arrows below, or press and drag on the field.",
+    btn: "Start harvest",
+    boardBtn: true
+  });
 })();

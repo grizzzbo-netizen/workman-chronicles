@@ -294,28 +294,68 @@ HOME_OPTIONS = """<section class="tab-panel" id="tab-options" hidden>
 HOME_GAME = """<section class="tab-panel" id="tab-game" hidden>
   <div class="intro">
     <h2 class="tab-h">Harvest Race</h2>
-    <p>Gather every bundle of barley before the alligator reaches you. Use the arrow keys or WASD, or press and drag on the field.</p>
-    <div class="game-wrap">
+    <p>Gather every bundle of barley before the alligator reaches you. Use the arrow keys or WASD, press and drag on the field, or use the arrows below. Gather 5 bundles within 3 seconds to get a 4-second speed boost!</p>
+    <div class="game-tools">
+      <button id="game-full" type="button">Full screen</button>
+      <button id="game-board-open" type="button">Best times</button>
+    </div>
+    <div id="game-wrap" class="game-wrap">
       <canvas id="game-canvas" width="640" height="400" aria-label="Harvest Race game field"></canvas>
+      <div class="dpad" aria-label="Move the farmer">
+        <button type="button" data-dir="u" aria-label="Move up">&#9650;</button>
+        <div class="dpad-row">
+          <button type="button" data-dir="l" aria-label="Move left">&#9664;</button>
+          <button type="button" data-dir="d" aria-label="Move down">&#9660;</button>
+          <button type="button" data-dir="r" aria-label="Move right">&#9654;</button>
+        </div>
+      </div>
       <div id="game-overlay" class="game-overlay">
         <div class="game-card">
           <h3 id="go-title"></h3>
           <p id="go-text"></p>
-          <button id="go-btn" type="button">Start harvest</button>
+          <div id="go-name-box" hidden>
+            <label for="go-name">Your name on the best times list</label>
+            <input id="go-name" type="text" maxlength="16" autocomplete="off">
+          </div>
+          <div id="go-board" hidden>
+            <ol id="board-list" class="board-list"></ol>
+            <p id="board-empty" class="go-msg" hidden>No times yet. Be the first to finish!</p>
+          </div>
+          <p id="go-msg" class="go-msg" role="status"></p>
+          <div class="go-actions">
+            <button id="go-btn" type="button">Start harvest</button>
+            <button id="go-save" type="button" hidden>Save my time</button>
+            <button id="go-board-btn" type="button" class="ghost" hidden>Best times</button>
+          </div>
         </div>
       </div>
     </div>
     <p id="game-hud" class="game-hud"></p>
-    <div class="dpad" aria-label="Move the farmer">
-      <button type="button" data-dir="u" aria-label="Move up">&#9650;</button>
-      <div class="dpad-row">
-        <button type="button" data-dir="l" aria-label="Move left">&#9664;</button>
-        <button type="button" data-dir="d" aria-label="Move down">&#9660;</button>
-        <button type="button" data-dir="r" aria-label="Move right">&#9654;</button>
-      </div>
-    </div>
   </div>
 </section>"""
+
+GAME_EXTRA_CSS = """
+.game-tools{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0 0}
+.game-tools button, .go-actions button{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:8px 18px; cursor:pointer}
+.game-tools button[hidden], .go-actions button[hidden]{display:none}
+.game-card button.ghost{background:transparent; color:var(--deep); border:2px solid var(--terracotta)}
+.go-actions{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+.game-card label{display:block; font-weight:bold; color:var(--deep); margin-bottom:4px}
+.game-card input{width:100%; box-sizing:border-box; padding:8px 10px; font:inherit; border:2px solid var(--gold); border-radius:8px; background:#fffaf0; color:var(--ink)}
+.game-card #go-name-box{margin-bottom:6px}
+.go-msg{color:#8a2a12; font-size:.9rem; min-height:1.2em; margin:6px 0 0 !important}
+.board-list{list-style:none; padding:0; margin:0 0 6px; text-align:left; max-height:220px; overflow-y:auto}
+.board-list li{display:flex; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed var(--gold)}
+.board-list li.new{background:rgba(201,154,46,.28); border-radius:6px}
+.board-list .rk{width:26px; font-weight:bold; color:var(--lapis)}
+.board-list input{flex:1; min-width:0; padding:4px 8px}
+.board-list .tm{font-variant-numeric:tabular-nums; color:var(--deep); font-weight:bold; white-space:nowrap}
+.game-wrap .dpad{margin:0; padding:10px 0 12px; background:#2d5a2d}
+.game-wrap:fullscreen, .game-wrap:-webkit-full-screen{max-width:none; width:100vw; height:100vh; margin:0; border:none; border-radius:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#2d5a2d; box-shadow:none}
+.game-wrap:fullscreen #game-canvas, .game-wrap:-webkit-full-screen #game-canvas{width:min(100vw, calc((100vh - 130px) * 1.6)); height:auto; border-radius:10px}
+.game-wrap:fullscreen .dpad, .game-wrap:-webkit-full-screen .dpad{padding:6px 0 4px}
+.game-wrap:fullscreen .dpad button, .game-wrap:-webkit-full-screen .dpad button{width:56px; height:46px}
+"""
 
 HOME_LEARN = """<section class="tab-panel" id="tab-learn" hidden>
   <div class="intro">
@@ -383,7 +423,7 @@ BOOK_CSS = """
 @media (prefers-reduced-motion: reduce){ .book .cover{transition:none} }
 """
 
-HOME_CSS = NARR_CSS + BOOK_CSS + """
+HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
 .tab-btn:hover{filter:brightness(1.05)}
