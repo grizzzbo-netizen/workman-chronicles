@@ -36,6 +36,7 @@
     stories: "images/home-nile.jpg",
     names: "images/names-scribe.jpg",
     egypt: "images/egypt-nile-info.jpg",
+    game: "images/home-nile.jpg",
     options: "images/home-nile.jpg"
   };
   var scene = document.querySelector(".scene");

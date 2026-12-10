@@ -209,6 +209,7 @@ HOME_TABS = """<div class="tabs" role="tablist">
   <button class="tab-btn" type="button" role="tab" data-tab="stories">Stories</button>
   <button class="tab-btn" type="button" role="tab" data-tab="names">Hieroglyph Names</button>
   <button class="tab-btn" type="button" role="tab" data-tab="egypt">Egypt &amp; the Nile</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="game">Harvest Game</button>
   <button class="tab-btn" type="button" role="tab" data-tab="options">Options</button>
 </div>"""
 
@@ -278,6 +279,24 @@ HOME_OPTIONS = """<section class="tab-panel" id="tab-options" hidden>
   </div>
 </section>"""
 
+HOME_GAME = """<section class="tab-panel" id="tab-game" hidden>
+  <div class="intro">
+    <h2 class="tab-h">Harvest Race</h2>
+    <p>Gather every bundle of barley before the alligator reaches you. Use the arrow keys or WASD, or press and drag on the field.</p>
+    <div class="game-wrap">
+      <canvas id="game-canvas" width="640" height="400" aria-label="Harvest Race game field"></canvas>
+      <div id="game-overlay" class="game-overlay">
+        <div class="game-card">
+          <h3 id="go-title"></h3>
+          <p id="go-text"></p>
+          <button id="go-btn" type="button">Start harvest</button>
+        </div>
+      </div>
+    </div>
+    <p id="game-hud" class="game-hud"></p>
+  </div>
+</section>"""
+
 HOME_CSS = """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
@@ -301,6 +320,15 @@ HOME_CSS = """
 .alpha-sign{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; font-size:40px; line-height:1.15; color:var(--lapis)}
 .alpha-sound{font-weight:bold; color:var(--deep); letter-spacing:.1em}
 .alpha-name{font-size:.8rem; color:#6b4a2b; font-style:italic}
+.game-wrap{position:relative; max-width:640px; margin:12px auto 0; border:3px double var(--gold); border-radius:14px; overflow:hidden; box-shadow:0 8px 20px rgba(59,36,18,.3); background:#2d5a2d}
+#game-canvas{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair; border-radius:10px}
+.game-overlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(40,25,12,.55)}
+.game-overlay[hidden]{display:none}
+.game-card{background:var(--sand-light); border:3px double var(--gold); border-radius:14px; padding:20px 22px; max-width:440px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.game-card h3{margin:0 0 8px; color:var(--deep); font-size:1.4rem}
+.game-card p{margin:0 0 14px; color:var(--ink); line-height:1.5}
+.game-card button{font-family:Georgia,serif; font-weight:bold; font-size:1.05rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 22px}
+.game-hud{text-align:center; color:var(--deep); font-style:italic; margin:12px 0 0; min-height:1.4em}
 .rd-inline{position:static !important; transform:none !important; max-width:none; margin:14px auto 0; justify-content:center; width:fit-content}
 .rd-inline button{min-width:40px}
 """
@@ -335,7 +363,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script>'}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script>'}
 </body></html>
 """
 
@@ -476,7 +504,7 @@ def build():
         '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '
         f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
-        + HOME_NAMES + HOME_EGYPT + HOME_OPTIONS
+        + HOME_NAMES + HOME_EGYPT + HOME_GAME + HOME_OPTIONS
     )
     (ROOT / "index.html").write_text(page("Home", home_body), encoding="utf-8")
     print(f"Built {len(stories)} stories -> index.html and stories/")
