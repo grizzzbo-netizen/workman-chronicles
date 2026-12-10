@@ -497,7 +497,7 @@
   build();
 })();
 
-// ----- Nile Map Explorer: tap a city to learn about it -----
+// ----- Nile Map Explorer: tap a city to learn about it (north is up) -----
 (function () {
   var box = document.getElementById("nile-map");
   var info = document.getElementById("nile-info");
@@ -521,6 +521,8 @@
     }
     return d;
   }
+  // Geography is drawn south-at-top and then rotated 180 degrees about the centre,
+  // so the final map has north at the top, the Mediterranean on top, and the Nile flowing north.
   var RIVER = [[62, 24], [70, 58], [80, 100], [92, 128], [100, 160], [108, 190], [116, 214], [126, 240],
                [134, 266], [144, 296], [152, 326], [160, 360], [170, 392], [180, 420], [192, 458],
                [200, 486], [208, 512], [214, 540]];
@@ -531,36 +533,38 @@
     [[208, 516], [226, 530], [246, 572]],
     [[206, 512], [186, 532], [180, 574]]
   ];
-  var svg = el("svg", { viewBox: "0 0 360 600", role: "img", "aria-label": "Map of the Nile from Lake Nasser at Abu Simbel north to the Mediterranean at Alexandria" }, box);
+  function place(x, y) { return [360 - x, 600 - y]; }
+
+  var svg = el("svg", { viewBox: "0 0 360 600", role: "img", "aria-label": "Map of the Nile from the Mediterranean at Alexandria south to Lake Nasser at Abu Simbel, with north at the top" }, box);
   var defs = el("defs", {}, svg);
   var grad = el("linearGradient", { id: "nile-sand", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   el("stop", { offset: "0", "stop-color": "#f1d9a2" }, grad);
   el("stop", { offset: "1", "stop-color": "#d9ad6a" }, grad);
-  // desert
   el("rect", { x: 0, y: 0, width: 360, height: 600, fill: "url(#nile-sand)" }, svg);
-  // Lake Nasser at the south end
-  el("path", { d: "M10 0 L120 0 L110 30 Q98 60 74 56 Q44 56 28 40 Q14 24 10 0 Z", fill: "#6fa6c8", opacity: "0.9" }, svg);
-  el("text", { x: 4, y: 9, "font-size": 9, "font-style": "italic", fill: "#1f4f6e" }, svg).textContent = "Lake Nasser";
-  // Desert labels
-  el("text", { x: 150, y: 170, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "EASTERN DESERT";
-  el("text", { x: 18, y: 340, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "WESTERN DESERT";
-  // Floodplain: green band along the river
-  el("path", { d: smooth(RIVER), fill: "none", stroke: "#a9b862", "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.85" }, svg);
-  // Delta green
-  el("path", { d: "M214 540 L246 572 L180 574 Z", fill: "#a9b862", opacity: "0.85" }, svg);
+
+  var geo = el("g", { transform: "rotate(180 180 300)" }, svg);
+  // Lake Nasser (south end, drawn at the top before rotation)
+  el("path", { d: "M10 0 L120 0 L110 30 Q98 60 74 56 Q44 56 28 40 Q14 24 10 0 Z", fill: "#6fa6c8", opacity: "0.9" }, geo);
+  // Floodplain
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#a9b862", "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.85" }, geo);
+  el("path", { d: "M214 540 L246 572 L180 574 Z", fill: "#a9b862", opacity: "0.85" }, geo);
   // River
-  el("path", { d: smooth(RIVER), fill: "none", stroke: "#3d7fae", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
-  el("path", { d: smooth(RIVER), fill: "none", stroke: "#8cc3e3", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.7" }, svg);
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#3d7fae", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, geo);
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#8cc3e3", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.7" }, geo);
   DELTA.forEach(function (pts) {
-    el("path", { d: smooth(pts), fill: "none", stroke: "#3d7fae", "stroke-width": 3, "stroke-linecap": "round" }, svg);
+    el("path", { d: smooth(pts), fill: "none", stroke: "#3d7fae", "stroke-width": 3, "stroke-linecap": "round" }, geo);
   });
-  // Mediterranean coast with a wavy edge
-  el("path", { d: "M0 580 Q30 572 60 580 T120 580 T180 580 T240 580 T300 580 T360 578 L360 600 L0 600 Z", fill: "#3f7fae" }, svg);
-  el("path", { d: "M0 580 Q30 572 60 580 T120 580 T180 580 T240 580 T300 580 T360 578", fill: "none", stroke: "#e8f4fa", "stroke-width": 1.5, opacity: "0.8" }, svg);
-  el("text", { x: 262, y: 596, "font-size": 10, "font-style": "italic", fill: "#eaf6ff" }, svg).textContent = "Mediterranean Sea";
-  // Compass
-  el("path", { d: "M332 40 L336 56 L332 52 L328 56 Z", fill: "#7a3d12" }, svg);
-  el("text", { x: 332, y: 36, "font-size": 11, "text-anchor": "middle", fill: "#3b2412", "font-weight": "bold" }, svg).textContent = "N";
+
+  // Labels and the sea, drawn upright in final coordinates
+  el("path", { d: "M0 0 L360 0 L360 18 Q330 26 300 18 T240 18 T180 18 T120 18 T60 18 T0 18 Z", fill: "#3f7fae" }, svg);
+  el("path", { d: "M0 18 Q30 26 60 18 T120 18 T180 18 T240 18 T300 18 T360 18", fill: "none", stroke: "#e8f4fa", "stroke-width": 1.5, opacity: "0.8" }, svg);
+  el("text", { x: 120, y: 14, "font-size": 10, "font-style": "italic", fill: "#eaf6ff" }, svg).textContent = "Mediterranean Sea";
+  el("text", { x: 340, y: 300, "font-size": 11, "letter-spacing": 2, "text-anchor": "end", fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "EASTERN DESERT";
+  el("text", { x: 20, y: 300, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "WESTERN DESERT";
+  el("text", { x: 350, y: 596, "font-size": 9, "font-style": "italic", "text-anchor": "end", fill: "#eaf6ff" }, svg).textContent = "Lake Nasser";
+  // Compass (bottom left)
+  el("path", { d: "M26 530 L30 546 L26 542 L22 546 Z", fill: "#7a3d12" }, svg);
+  el("text", { x: 26, y: 526, "font-size": 11, "text-anchor": "middle", fill: "#3b2412", "font-weight": "bold" }, svg).textContent = "N";
 
   var selected = null;
   function show(c, g) {
@@ -581,9 +585,10 @@
     info.appendChild(h); info.appendChild(p);
   }
   CITIES.forEach(function (c) {
+    var q = place(c.x, c.y);
     var g = el("g", { class: "nile-city", tabindex: "0", role: "button", "aria-label": c.name }, svg);
-    el("circle", { cx: c.x, cy: c.y, r: 6 }, g);
-    var t2 = el("text", { x: c.lx, y: c.ly }, g);
+    el("circle", { cx: q[0], cy: q[1], r: 6 }, g);
+    var t2 = el("text", { x: q[0] - 10, y: q[1] + 4, "text-anchor": "end" }, g);
     t2.textContent = c.name;
     g.addEventListener("click", function () { show(c, g); });
     g.addEventListener("keydown", function (e) {
