@@ -29,6 +29,7 @@
   var hud = document.getElementById("game-hud");
   var wrap = document.getElementById("game-wrap");
   var fullBtn = document.getElementById("game-full");
+  var fullExitBtn = document.getElementById("game-full-exit");
   var boardOpenBtn = document.getElementById("game-board-open");
 
   var state = "menu";            // menu | playing | levelup | over | won
@@ -283,8 +284,14 @@
     });
   }
   function updateFullBtn() {
-    fullBtn.textContent = isFull() ? "Exit full screen" : "Full screen";
+    var on = isFull();
+    fullBtn.textContent = on ? "Exit full screen" : "Full screen";
+    fullExitBtn.hidden = !on;
   }
+  fullExitBtn.addEventListener("click", function () {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) exit.call(document);
+  });
   document.addEventListener("fullscreenchange", updateFullBtn);
   document.addEventListener("webkitfullscreenchange", updateFullBtn);
 
