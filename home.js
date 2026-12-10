@@ -540,9 +540,9 @@
   el("rect", { x: 0, y: 0, width: 360, height: 600, fill: "url(#nile-sand)" }, svg);
   // Lake Nasser at the south end
   el("path", { d: "M10 0 L120 0 L110 30 Q98 60 74 56 Q44 56 28 40 Q14 24 10 0 Z", fill: "#6fa6c8", opacity: "0.9" }, svg);
-  el("text", { x: 22, y: 18, "font-size": 10, "font-style": "italic", fill: "#1f4f6e" }, svg).textContent = "Lake Nasser";
+  el("text", { x: 4, y: 9, "font-size": 9, "font-style": "italic", fill: "#1f4f6e" }, svg).textContent = "Lake Nasser";
   // Desert labels
-  el("text", { x: 258, y: 170, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "EASTERN DESERT";
+  el("text", { x: 150, y: 170, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "EASTERN DESERT";
   el("text", { x: 18, y: 340, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "WESTERN DESERT";
   // Floodplain: green band along the river
   el("path", { d: smooth(RIVER), fill: "none", stroke: "#a9b862", "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.85" }, svg);
