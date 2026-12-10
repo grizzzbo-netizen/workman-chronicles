@@ -24,11 +24,17 @@
     for (var i = 0; i < count; i++) {
       sheaves.push({ x: rand(30, W - 30), y: rand(BANK + 26, H - 24), got: false, spin: rand(0, 6) });
     }
+    player = { x: W / 2, y: H - 60, face: 1 };
     gators = [];
     for (var g = 0; g < level; g++) {
-      gators.push({ x: rand(60, W - 60), y: rand(10, BANK - 30), speed: 0.85 + level * 0.18 + g * 0.05, phase: rand(0, 6) });
+      var gx, gy, tries = 0;
+      do {
+        gx = rand(60, W - 60);
+        gy = rand(10, BANK - 30);
+        tries++;
+      } while (Math.hypot(gx - player.x, gy - player.y) < 220 && tries < 50);
+      gators.push({ x: gx, y: gy, speed: 0.5 + level * 0.12 + g * 0.04, phase: rand(0, 6) });
     }
-    player = { x: W / 2, y: H - 60, face: 1 };
     pointer = null;
   }
 
