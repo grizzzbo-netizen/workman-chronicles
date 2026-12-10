@@ -336,6 +336,9 @@ HOME_GAME = """<section class="tab-panel" id="tab-game" hidden>
 </section>"""
 
 GAME_EXTRA_CSS = """
+.home-banner{width:100%; height:clamp(160px, 26vw, 260px); overflow:hidden; background:#5a2e16 url("images/banner-poster.jpg") center/cover no-repeat; border-bottom:3px solid var(--gold)}
+.home-banner video{display:block; width:100%; height:100%; object-fit:cover}
+@media (prefers-reduced-motion: reduce){ .home-banner video{display:none} }
 .game-overlay .game-card{width:min(440px, 100%); box-sizing:border-box; flex-shrink:1; margin:auto}
 @media (max-width:600px){ .game-overlay{padding:4px} .game-overlay .game-card{padding:8px 10px} .game-overlay .game-card h3{font-size:1.05rem; margin-bottom:2px} .game-overlay .game-card p{font-size:.8rem; line-height:1.3; margin-bottom:6px} .game-overlay .go-actions{margin-top:4px} .game-overlay .go-actions button{padding:6px 14px; font-size:.95rem} }
 .game-tools{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0 0}
@@ -428,6 +431,12 @@ BOOK_CSS = """
 @media (prefers-reduced-motion: reduce){ .book .cover{transition:none} }
 """
 
+BANNER_HTML = """<div class="home-banner" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="images/banner-poster.jpg">
+    <source src="images/banner-loop.mp4" type="video/mp4">
+  </video>
+</div>"""
+
 HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
@@ -514,6 +523,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
   <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
 </svg>
 
+{BANNER_HTML if (scene is None and active != 'story') else ''}
 <header>
   <h1>{SITE_TITLE}</h1>
   <p>{SITE_TAGLINE}</p>
