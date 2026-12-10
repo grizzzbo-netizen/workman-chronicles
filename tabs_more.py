@@ -94,15 +94,16 @@ def timeline_html():
         pic = TIMELINE_PICS[n - 1] if n - 1 < len(TIMELINE_PICS) else None
         img = (f'<img class="tl-pic" src="images/more/{pic}" alt="" loading="lazy" onerror="this.remove()">'
                if pic else "")
+        side = "tl-l" if n % 2 == 1 else "tl-r"
         items.append(
-            f'<details class="tl-item"><summary><span class="tl-year">{html.escape(year)}</span> '
+            f'<details class="tl-item {side}"><summary><span class="tl-year">{html.escape(year)}</span> '
             f'<span class="tl-title">{html.escape(title)}</span></summary>'
             f'{img}<p>{html.escape(text)}</p></details>'
         )
     return ('<section class="tab-panel" id="tab-timeline" hidden>'
             '<div class="intro"><h2 class="tab-h">Pharaoh Timeline</h2>'
             '<p>Tap an event to read about it. The dates are approximate.</p></div>'
-            f'<div class="tl-list">{"".join(items)}</div></section>')
+            f'<div class="tl-zig">{"".join(items)}</div></section>')
 
 
 def pyramid_html():
@@ -155,18 +156,29 @@ def more_tabs_html():
 
 
 MORE_CSS = """
-.tl-list{max-width:620px; margin:18px auto 0; position:relative; padding-left:6px}
-.tl-list::before{content:""; position:absolute; left:22px; top:10px; bottom:10px; width:4px; background:linear-gradient(#c79a5a,#7a3d12); border-radius:2px}
-.tl-item{position:relative; margin:0 0 10px 40px; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:2px solid var(--gold); border-radius:12px; padding:10px 14px; box-shadow:0 3px 8px rgba(59,36,18,.25)}
-.tl-item::before{content:""; position:absolute; left:-27px; top:16px; width:14px; height:14px; border-radius:50%; background:var(--terracotta); border:3px solid #fff8e6; box-shadow:0 0 0 2px var(--deep)}
+
+.tl-zig{position:relative; max-width:680px; margin:18px auto 0; padding:8px 0}
+.tl-zig::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:4px; margin-left:-2px; background:linear-gradient(#c79a5a,#7a3d12); border-radius:2px}
+.tl-item{position:relative; box-sizing:border-box; width:calc(50% - 26px); margin:0 0 22px; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:2px solid var(--gold); border-radius:12px; padding:10px 14px; box-shadow:0 3px 8px rgba(59,36,18,.25)}
+.tl-item.tl-l{margin-left:0; margin-right:auto}
+.tl-item.tl-r{margin-left:auto; margin-right:0}
+.tl-item::before{content:""; position:absolute; top:16px; width:14px; height:14px; border-radius:50%; background:var(--terracotta); border:3px solid #fff8e6; box-shadow:0 0 0 2px var(--deep)}
+.tl-item.tl-l::before{left:calc(100% + 19px)}
+.tl-item.tl-r::before{left:-33px}
 .tl-item summary{cursor:pointer; list-style:none; font-family:Georgia,serif; color:var(--deep); font-size:1.02rem; line-height:1.35}
 .tl-item summary::-webkit-details-marker{display:none}
-.tl-item summary::after{content:"+"; float:right; font-weight:bold; color:var(--terracotta); font-size:1.2rem; line-height:1}
+.tl-item summary{position:relative; padding-right:26px}
+.tl-item summary::after{content:"+"; position:absolute; right:0; top:0; font-weight:bold; color:var(--terracotta); font-size:1.3rem; line-height:1}
 .tl-item[open] summary::after{content:"\\2212"}
-.tl-year{display:inline-block; font-weight:bold; color:var(--lapis); margin-right:6px}
+.tl-year{display:block; font-weight:bold; color:var(--lapis); font-size:.9rem}
+.tl-title{display:block}
 .tl-item p{margin:8px 0 2px; color:var(--ink); line-height:1.5}
-.tl-pic{display:block; width:100%; max-width:260px; aspect-ratio:1/1; object-fit:cover; margin:10px auto 0; border-radius:10px; border:2px solid var(--gold)}
-
+.tl-pic{display:block; width:100%; max-width:240px; aspect-ratio:1/1; object-fit:cover; margin:10px auto 0; border-radius:10px; border:2px solid var(--gold)}
+@media (max-width:600px){
+  .tl-zig::before{left:14px; margin-left:0}
+  .tl-item, .tl-item.tl-l, .tl-item.tl-r{width:auto; margin-left:36px; margin-right:0}
+  .tl-item.tl-l::before, .tl-item.tl-r::before{left:-29px}
+}
 .pyr-wrap, .mm-wrap{max-width:360px; margin:16px auto 0; text-align:center; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:2px solid var(--gold); border-radius:14px; padding:14px; box-sizing:border-box; box-shadow:0 4px 12px rgba(59,36,18,.3)}
 .pyr-stage{position:relative; width:320px; height:340px; margin:0 auto; overflow:hidden; border-radius:14px; border:3px double var(--gold);
   background:linear-gradient(180deg,#9fd0e8 0%,#f3dca6 60%,#e0b872 100%); cursor:pointer; box-sizing:content-box}
