@@ -55,6 +55,7 @@
       p.hidden = p.id !== "tab-" + name;
     });
     if (scene) scene.style.backgroundImage = "url('" + SCENES[name] + "')";
+    document.body.classList.toggle("reeds-off", ["names", "egypt", "game", "learn"].indexOf(name) !== -1);
     if (updateHash) {
       try { history.replaceState(null, "", "#" + name); } catch (e) {}
     }
