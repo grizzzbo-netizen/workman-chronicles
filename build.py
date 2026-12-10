@@ -18,6 +18,11 @@ from tabs_more import more_tabs_buttons, more_tabs_html, MORE_CSS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+import hashlib as _hashlib
+def _asset_version(name):
+    """Short content hash so browsers fetch a fresh copy after every change."""
+    return _hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:10]
+
 UPLOADS = ROOT / "uploads"
 OUT_STORIES = ROOT / "stories"
 SITE_TITLE = "The Workman Family Chronicles"
@@ -542,7 +547,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script><script src="../narrator.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="narrator.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script><script src="learn.js" defer></script>'}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script><script src="../narrator.js" defer></script>' if active == 'story' else f'<script src="reader.js" defer></script><script src="narrator.js" defer></script><script src="home.js?v={_asset_version('home.js')}" defer></script><script src="game.js?v={_asset_version('game.js')}" defer></script><script src="learn.js" defer></script>'}
 </body></html>
 """
 
