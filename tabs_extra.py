@@ -281,6 +281,22 @@ EXTRA_CSS = """
 .tablet-epithet{display:block; font-size:.78rem; font-style:italic; color:#6b4a2b; margin-top:2px; line-height:1.25}
 .god-modal{position:fixed; inset:0; z-index:50; background:rgba(40,25,12,.7); display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box}
 .god-modal[hidden]{display:none}
+.crack-overlay{position:fixed; inset:0; z-index:60; background:rgba(40,25,12,.82); display:flex; align-items:center; justify-content:center}
+.crack-tablet{position:relative; width:min(300px,70vw); aspect-ratio:3/4; border-radius:150px 150px 14px 14px / 110px 110px 14px 14px; border:4px solid var(--gold); background:#c79a5a; box-shadow:0 0 40px rgba(240,200,110,.35)}
+.crack-half{position:absolute; inset:0; overflow:hidden; border-radius:inherit; transition:transform .75s ease-in, opacity .75s ease-in}
+.crack-half img{width:100%; height:100%; object-fit:cover; display:block}
+.crack-l{clip-path:polygon(0 0, 52% 0, 46% 18%, 55% 32%, 44% 48%, 54% 64%, 46% 80%, 52% 100%, 0 100%)}
+.crack-r{clip-path:polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 46% 80%, 54% 64%, 44% 48%, 55% 32%, 46% 18%)}
+.crack-line{position:absolute; inset:0; width:100%; height:100%; overflow:visible; opacity:0}
+.crack-line polyline{fill:none; stroke:#2a1608; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke}
+.crack-overlay.shake .crack-tablet{animation:crackShake .35s linear}
+.crack-overlay.shake .crack-line{opacity:1; transition:opacity .2s}
+.crack-overlay.split .crack-l{transform:translate(-46px,18px) rotate(-9deg); opacity:0}
+.crack-overlay.split .crack-r{transform:translate(46px,18px) rotate(9deg); opacity:0}
+.crack-overlay.split .crack-line{opacity:0; transition:opacity .2s}
+.crack-overlay.split .crack-tablet{transition:opacity .75s ease-in; opacity:.6}
+@keyframes crackShake{0%,100%{transform:translate(0,0)} 20%{transform:translate(-6px,2px) rotate(-1deg)} 40%{transform:translate(6px,-2px) rotate(1deg)} 60%{transform:translate(-4px,1px)} 80%{transform:translate(4px,-1px)}}
+@media (prefers-reduced-motion: reduce){ .crack-half{transition:none} .crack-overlay.shake .crack-tablet{animation:none} }
 .god-modal-panel{position:relative; width:min(640px,100%); max-height:92vh; overflow-y:auto; box-sizing:border-box; padding:22px 24px;
   background:linear-gradient(180deg,#f7ead0,#ead2a0); border:4px double var(--gold); border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .god-close{position:absolute; top:8px; right:12px; font-size:1.8rem; line-height:1; background:none; border:none; color:var(--deep); cursor:pointer}

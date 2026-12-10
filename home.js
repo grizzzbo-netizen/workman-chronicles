@@ -136,17 +136,43 @@
   var closeBtn = document.getElementById("god-close");
   if (!modal || !body) return;
   function close() { modal.hidden = true; body.innerHTML = ""; }
+  var busy = false;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showGod(btn) {
+    var src = document.getElementById("god-" + btn.getAttribute("data-god"));
+    if (!src) return;
+    var copy = src.cloneNode(true);
+    copy.removeAttribute("hidden");
+    body.innerHTML = "";
+    body.appendChild(copy);
+    modal.hidden = false;
+    modal.scrollTop = 0;
+    closeBtn.focus();
+  }
+  // Tablet cracks open, then the god's details appear.
+  function crackOpen(btn, done) {
+    var img = btn.querySelector("img");
+    var src = img ? img.getAttribute("src") : "";
+    var ov = document.createElement("div");
+    ov.className = "crack-overlay";
+    ov.setAttribute("aria-hidden", "true");
+    var pic = '<img src="' + src + '" alt="">';
+    ov.innerHTML = '<div class="crack-tablet">' +
+      '<div class="crack-half crack-l">' + pic + '</div>' +
+      '<div class="crack-half crack-r">' + pic + '</div>' +
+      '<svg class="crack-line" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+      '<polyline points="52,0 46,18 55,32 44,48 54,64 46,80 52,100"/></svg></div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function () { ov.classList.add("shake"); });
+    setTimeout(function () { ov.classList.add("split"); }, 380);
+    setTimeout(function () { ov.remove(); done(); }, 1150);
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".tablet[data-god]"), function (btn) {
     btn.addEventListener("click", function () {
-      var src = document.getElementById("god-" + btn.getAttribute("data-god"));
-      if (!src) return;
-      var copy = src.cloneNode(true);
-      copy.removeAttribute("hidden");
-      body.innerHTML = "";
-      body.appendChild(copy);
-      modal.hidden = false;
-      modal.scrollTop = 0;
-      closeBtn.focus();
+      if (busy) return;
+      busy = true;
+      if (reduceMotion) { showGod(btn); busy = false; return; }
+      crackOpen(btn, function () { showGod(btn); busy = false; });
     });
   });
   closeBtn.addEventListener("click", close);
