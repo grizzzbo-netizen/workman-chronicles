@@ -360,7 +360,30 @@ HOME_LEARN = """<section class="tab-panel" id="tab-learn" hidden>
   </div>
 </section>"""
 
-HOME_CSS = NARR_CSS + """
+BOOK_CSS = """
+.book-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:40px 28px; margin-top:24px; padding:8px 0 20px}
+.book-item{text-align:center}
+.book{position:relative; display:block; aspect-ratio:2/3; max-width:250px; margin:0 auto; perspective:1400px; text-decoration:none; color:var(--ink); border-radius:6px; outline:none}
+.book:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.book .pages{position:absolute; inset:4px 6px 4px 4px; border-radius:4px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px 14px; background:linear-gradient(90deg,#e9d6a8,#fbf3da 35%,#fbf3da 70%,#e9d6a8); box-shadow:inset 0 0 18px rgba(90,46,22,.22), 0 8px 16px rgba(90,46,22,.3); border:1px solid #c9a46a}
+.book .pages .tp-num{color:var(--lapis); letter-spacing:.2em; text-transform:uppercase; font-size:.72rem}
+.book .pages h3{margin:10px 0 6px; font-family:Georgia,serif; color:var(--deep); font-size:1.2rem; line-height:1.25}
+.book .pages .tp-line{width:55%; height:2px; background:var(--gold); margin:6px 0}
+.book .pages .tp-sub{margin:0 0 6px; font-size:.8rem; color:var(--terracotta); font-style:italic; line-height:1.3}
+.book .pages .tp-by{margin:4px 0 0; font-size:.75rem; color:#6b4a2b; letter-spacing:.08em}
+.book .cover{position:absolute; inset:0; overflow:hidden; border-radius:4px 8px 8px 4px; border:2px solid var(--gold); box-shadow:0 10px 18px rgba(90,46,22,.35); transform-origin:left center; transform-style:preserve-3d; backface-visibility:hidden; transition:transform .9s cubic-bezier(.45,.05,.25,1); background:var(--sand)}
+.book .cover::before{content:""; position:absolute; left:0; top:0; bottom:0; width:10px; background:linear-gradient(90deg,#4a2212,#8a4b26); z-index:2}
+.book .cover img{display:block; width:100%; height:100%; object-fit:cover}
+.book .cover .band{position:absolute; left:14px; right:8px; top:10px; padding:7px 6px; text-align:center; background:rgba(251,243,218,.93); border:2px solid var(--gold); border-radius:6px; z-index:1}
+.book .cover .band span{display:block; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--lapis)}
+.book .cover .band h2{margin:3px 0 0; font-family:Georgia,serif; font-size:1rem; line-height:1.2; color:var(--deep)}
+.book:hover .cover, .book:focus-visible .cover, .book.is-open .cover{transform:rotateY(-160deg)}
+.book-cap{margin:14px auto 0; max-width:250px; font-size:.92rem; color:#6b4a2b; line-height:1.45}
+.book-read{display:inline-block; margin-top:8px; color:var(--turquoise); font-weight:bold; text-decoration:none}
+@media (prefers-reduced-motion: reduce){ .book .cover{transition:none} }
+"""
+
+HOME_CSS = NARR_CSS + BOOK_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
 .tab-btn:hover{filter:brightness(1.05)}
@@ -584,17 +607,28 @@ def build():
         mins = max(1, round(words / 220))
         excerpt = next((t for k, t in s["blocks"] if k == "p"), "")
         excerpt = (excerpt[:150] + "...") if len(excerpt) > 150 else excerpt
+        subtitle = next((t for k, t in s["blocks"] if k == "h2"), "")
+        sub_html = f'<p class="tp-sub">{html.escape(subtitle)}</p>' if subtitle else ""
+        if (ROOT / "images" / f"cover-book{i}.jpg").exists():
+            cover_src = f"images/cover-book{i}.jpg"
+        else:
+            cover_src = "images/" + (BOOK_SCENES[i - 1] if i - 1 < len(BOOK_SCENES) else "home-nile.jpg")
+        t = html.escape(re.sub(r"[:\s]*Book \d+$", "", s["title"]).strip())
         cards.append(
-            f'<a class="card" href="stories/{s["slug"]}.html">'
-            f'<div class="num">Story {i}</div>'
-            f'<h2>{html.escape(s["title"])}</h2>'
-            f'<p>{html.escape(excerpt)}</p>'
-            f'<span class="read">Read &rarr; ({mins} min)</span></a>'
+            '<div class="book-item">'
+            f'<a class="book" href="stories/{s["slug"]}.html" aria-label="Open {t}">'
+            f'<div class="pages"><span class="tp-num">Book {i}</span><h3>{t}</h3>'
+            f'<div class="tp-line"></div>{sub_html}<p class="tp-by">The Workman Family</p></div>'
+            f'<div class="cover"><img src="{cover_src}" alt=""><div class="band"><span>Book {i}</span><h2>{t}</h2></div></div>'
+            '</a>'
+            f'<p class="book-cap">{html.escape(excerpt)}</p>'
+            f'<a class="book-read" href="stories/{s["slug"]}.html">Read &rarr; ({mins} min)</a>'
+            '</div>'
         )
     if not cards:
         cards_html = '<p class="intro">No stories yet. Add .docx, .txt or .md files to the uploads folder and run build.py.</p>'
     else:
-        cards_html = f'<div class="card-grid">{"".join(cards)}</div>'
+        cards_html = f'<div class="book-grid">{"".join(cards)}</div>'
     home_body = HOME_TABS + (
         '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '

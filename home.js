@@ -108,3 +108,20 @@
     render();
   }
 })();
+
+// Book covers: on touch screens (no hover) the first tap opens the cover
+// to show the title page; a second tap goes to the story.
+(function () {
+  var touchOnly = window.matchMedia && window.matchMedia("(hover: none)");
+  var books = document.querySelectorAll(".book");
+  books.forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      if (!touchOnly || !touchOnly.matches) return;
+      if (!b.classList.contains("is-open")) {
+        e.preventDefault();
+        books.forEach(function (o) { if (o !== b) o.classList.remove("is-open"); });
+        b.classList.add("is-open");
+      }
+    });
+  });
+})();
