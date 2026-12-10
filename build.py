@@ -173,6 +173,8 @@ FRIEZE = """<svg class="frieze" viewBox="0 0 640 44" aria-hidden="true">
 </svg>"""
 
 
+NARR_CSS = ".narr{margin:0 0 18px} .narr-box{background:var(--sand-light); border:2px solid var(--gold); border-radius:12px; padding:12px 16px; text-align:center; max-width:560px; margin:0 auto 18px} .narr-title{font-weight:bold; color:var(--deep); margin-bottom:8px} .narr-box audio{width:100%; max-width:520px} .narr-dl{display:inline-block; margin-top:8px; color:var(--terracotta); font-weight:bold} .narr-msg{color:#8a2a1a; font-style:italic; margin:8px 0 0} .narr-opt{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; align-items:center; margin-top:14px} .narr-opt label{font-family:Georgia,serif; color:var(--deep); font-weight:bold}"
+
 def make_frieze():
     parts = []
     for i in range(0, 640, 40):
@@ -280,6 +282,13 @@ HOME_OPTIONS = """<section class="tab-panel" id="tab-options" hidden>
       </label>
     </div>
   </div>
+    <div class="narr-opt" role="radiogroup" aria-label="Narrator">
+      <span class="rd-title">Narrator</span>
+      <label><input type="radio" name="narrator" value="female"> Female</label>
+      <label><input type="radio" name="narrator" value="male"> Male</label>
+      <label><input type="radio" name="narrator" value="none"> No narration</label>
+    </div>
+  </div>
 </section>"""
 
 HOME_GAME = """<section class="tab-panel" id="tab-game" hidden>
@@ -351,7 +360,7 @@ HOME_LEARN = """<section class="tab-panel" id="tab-learn" hidden>
   </div>
 </section>"""
 
-HOME_CSS = """
+HOME_CSS = NARR_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
 .tab-btn:hover{filter:brightness(1.05)}
@@ -448,7 +457,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script><script src="learn.js" defer></script>'}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script><script src="../narrator.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="narrator.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script><script src="learn.js" defer></script>'}
 </body></html>
 """
 
@@ -562,9 +571,10 @@ def build():
         prev_l = (f"{stories[i-1]['slug']}.html", stories[i-1]["title"]) if i > 0 else None
         next_l = (f"{stories[i+1]['slug']}.html", stories[i+1]["title"]) if i < len(stories) - 1 else None
         body = story_html(s["title"], s["byline"], s["blocks"], prev_l, next_l)
+        body = f'<div class="narr" data-book="{i+1}" hidden></div>' + body
         scene_file = BOOK_SCENES[i] if i < len(BOOK_SCENES) else None
         scene_url = f"../images/{scene_file}" if scene_file else None
-        extra = dict(extra_css=STORY_PAD_CSS + (CRICKET_CSS if i == 3 else ""), extra_html=CRICKET_HTML if i == 3 else "")
+        extra = dict(extra_css=STORY_PAD_CSS + NARR_CSS + (CRICKET_CSS if i == 3 else ""), extra_html=CRICKET_HTML if i == 3 else "")
         (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url, **extra), encoding="utf-8")
 
     # Home page
