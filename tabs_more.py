@@ -43,6 +43,8 @@ TIMELINE = [
      "had come to an end."),
 ]
 
+PIC = {"Abu Simbel": "abu-simbel", "Aswan": "aswan", "Kom Ombo": "kom-ombo", "Edfu": "edfu", "Luxor (Thebes)": "luxor", "Abydos": "abydos", "Amarna": "amarna", "Giza": "giza", "Alexandria": "alexandria"}
+
 TIMELINE_PICS = [
     "timeline-01-unification.jpg", "timeline-02-step-pyramid.jpg", "timeline-03-great-pyramid.jpg",
     "timeline-04-middle-kingdom.jpg", "timeline-05-hatshepsut.jpg", "timeline-06-akhenaten.jpg",
@@ -137,7 +139,7 @@ def nile_html():
             '<p>The Nile flows north from the south of Egypt to the Mediterranean Sea. Tap a city to learn about it. '
             'This map is a simple drawing, not to scale.</p></div>'
             f'<div class="nile-wrap"><div class="nile-map" id="nile-map" data-path="{html.escape(NILE_D)}" '
-            f'data-cities="{html.escape(json.dumps([{"name":n,"x":x,"y":y,"lx":lx,"ly":ly,"text":t} for n,x,y,lx,ly,t in CITIES]), quote=True)}"></div>'
+            f'data-cities="{html.escape(json.dumps([{"name":n,"x":x,"y":y,"lx":lx,"ly":ly,"text":t,"pic":"nile-"+PIC[n]+".jpg"} for n,x,y,lx,ly,t in CITIES]), quote=True)}"></div>'
             '<div class="nile-info" id="nile-info" aria-live="polite"></div></div></section>')
 
 
@@ -194,7 +196,7 @@ MORE_CSS = """
 .mm-moves{margin:4px 0 0; font-weight:bold; color:var(--deep)}
 
 .nile-wrap{max-width:560px; margin:16px auto 0; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-start}
-.nile-map{width:260px; flex:0 0 auto; border:3px double var(--gold); border-radius:12px; overflow:hidden; background:#ecd49a}
+.nile-map{width:300px; flex:0 0 auto; border:3px double var(--gold); border-radius:12px; overflow:hidden; background:#ecd49a}
 .nile-map svg{display:block; width:100%; height:auto}
 .nile-city{cursor:pointer; outline:none}
 .nile-city circle{fill:#8a2a12; stroke:#fff8e6; stroke-width:2; transition:r .15s}
@@ -203,4 +205,5 @@ MORE_CSS = """
 .nile-info{flex:1 1 220px; min-height:200px; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:2px solid var(--gold); border-radius:12px; padding:14px 16px; box-sizing:border-box; color:var(--ink); line-height:1.5}
 .nile-info h3{margin:0 0 6px; font-family:Georgia,serif; color:var(--deep); font-size:1.25rem}
 .nile-info p{margin:0}
+.nile-pic{display:block; width:100%; max-width:240px; aspect-ratio:1/1; object-fit:cover; border-radius:10px; border:2px solid var(--gold); margin:0 auto 10px}
 """

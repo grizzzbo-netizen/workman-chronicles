@@ -510,27 +510,81 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  var svg = el("svg", { viewBox: "0 0 360 600", role: "img", "aria-label": "Simple map of the Nile from Abu Simbel north to Alexandria" }, box);
-  el("rect", { x: 0, y: 0, width: 360, height: 600, fill: "#ecd49a" }, svg);
-  el("rect", { x: 0, y: 580, width: 360, height: 20, fill: "#4f8fb8" }, svg);
-  el("text", { x: 250, y: 595, "font-size": 11, fill: "#fff8e6" }, svg).textContent = "Mediterranean Sea";
-  el("path", { d: box.getAttribute("data-path"), fill: "none", stroke: "#2f78a8", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
-  el("path", { d: "M212 520 Q232 540 246 574", fill: "none", stroke: "#2f78a8", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+  // Smooth curve through points (Catmull-Rom converted to cubic Bezier)
+  function smooth(pts) {
+    var d = "M" + pts[0][0] + " " + pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += " C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + p2[0] + " " + p2[1];
+    }
+    return d;
+  }
+  var RIVER = [[62, 24], [70, 58], [80, 100], [92, 128], [100, 160], [108, 190], [116, 214], [126, 240],
+               [134, 266], [144, 296], [152, 326], [160, 360], [170, 392], [180, 420], [192, 458],
+               [200, 486], [208, 512], [214, 540]];
+  var DELTA = [
+    [[214, 540], [222, 556], [230, 572]],
+    [[212, 530], [216, 552], [212, 574]],
+    [[210, 522], [204, 548], [194, 574]],
+    [[208, 516], [226, 530], [246, 572]],
+    [[206, 512], [186, 532], [180, 574]]
+  ];
+  var svg = el("svg", { viewBox: "0 0 360 600", role: "img", "aria-label": "Map of the Nile from Lake Nasser at Abu Simbel north to the Mediterranean at Alexandria" }, box);
+  var defs = el("defs", {}, svg);
+  var grad = el("linearGradient", { id: "nile-sand", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el("stop", { offset: "0", "stop-color": "#f1d9a2" }, grad);
+  el("stop", { offset: "1", "stop-color": "#d9ad6a" }, grad);
+  // desert
+  el("rect", { x: 0, y: 0, width: 360, height: 600, fill: "url(#nile-sand)" }, svg);
+  // Lake Nasser at the south end
+  el("path", { d: "M10 0 L120 0 L110 30 Q98 60 74 56 Q44 56 28 40 Q14 24 10 0 Z", fill: "#6fa6c8", opacity: "0.9" }, svg);
+  el("text", { x: 22, y: 18, "font-size": 10, "font-style": "italic", fill: "#1f4f6e" }, svg).textContent = "Lake Nasser";
+  // Desert labels
+  el("text", { x: 258, y: 170, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "EASTERN DESERT";
+  el("text", { x: 18, y: 340, "font-size": 11, "letter-spacing": 2, fill: "#9a6a34", "font-style": "italic" }, svg).textContent = "WESTERN DESERT";
+  // Floodplain: green band along the river
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#a9b862", "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.85" }, svg);
+  // Delta green
+  el("path", { d: "M214 540 L246 572 L180 574 Z", fill: "#a9b862", opacity: "0.85" }, svg);
+  // River
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#3d7fae", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+  el("path", { d: smooth(RIVER), fill: "none", stroke: "#8cc3e3", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.7" }, svg);
+  DELTA.forEach(function (pts) {
+    el("path", { d: smooth(pts), fill: "none", stroke: "#3d7fae", "stroke-width": 3, "stroke-linecap": "round" }, svg);
+  });
+  // Mediterranean coast with a wavy edge
+  el("path", { d: "M0 580 Q30 572 60 580 T120 580 T180 580 T240 580 T300 580 T360 578 L360 600 L0 600 Z", fill: "#3f7fae" }, svg);
+  el("path", { d: "M0 580 Q30 572 60 580 T120 580 T180 580 T240 580 T300 580 T360 578", fill: "none", stroke: "#e8f4fa", "stroke-width": 1.5, opacity: "0.8" }, svg);
+  el("text", { x: 262, y: 596, "font-size": 10, "font-style": "italic", fill: "#eaf6ff" }, svg).textContent = "Mediterranean Sea";
+  // Compass
+  el("path", { d: "M332 40 L336 56 L332 52 L328 56 Z", fill: "#7a3d12" }, svg);
+  el("text", { x: 332, y: 36, "font-size": 11, "text-anchor": "middle", fill: "#3b2412", "font-weight": "bold" }, svg).textContent = "N";
+
   var selected = null;
   function show(c, g) {
     if (selected) selected.classList.remove("on");
     selected = g;
     g.classList.add("on");
     info.textContent = "";
+    if (c.pic) {
+      var img = document.createElement("img");
+      img.className = "nile-pic";
+      img.src = "images/more/" + c.pic;
+      img.alt = "";
+      img.onerror = function () { img.remove(); };
+      info.appendChild(img);
+    }
     var h = document.createElement("h3"); h.textContent = c.name;
     var p = document.createElement("p"); p.textContent = c.text;
     info.appendChild(h); info.appendChild(p);
   }
   CITIES.forEach(function (c) {
     var g = el("g", { class: "nile-city", tabindex: "0", role: "button", "aria-label": c.name }, svg);
-    el("circle", { cx: c.x, cy: c.y, r: 7 }, g);
-    var t = el("text", { x: c.lx, y: c.ly }, g);
-    t.textContent = c.name;
+    el("circle", { cx: c.x, cy: c.y, r: 6 }, g);
+    var t2 = el("text", { x: c.lx, y: c.ly }, g);
+    t2.textContent = c.name;
     g.addEventListener("click", function () { show(c, g); });
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(c, g); }
