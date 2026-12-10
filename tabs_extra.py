@@ -380,9 +380,9 @@ ANIMAL_CSS = """
 .animal-quiz{max-width:560px; margin:18px auto 0; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:4px double var(--gold); border-radius:16px; padding:20px 22px; text-align:center; box-shadow:0 10px 22px rgba(59,36,18,.3)}
 .quiz-progress{margin:0; font-weight:bold; color:var(--lapis); letter-spacing:.08em; text-transform:uppercase; font-size:.85rem}
 .quiz-clue{font-size:1.2rem; color:var(--deep); line-height:1.5; margin:12px 0 16px; font-family:Georgia,serif}
-.quiz-options{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.quiz-options button{font-family:Georgia,serif; font-weight:bold; font-size:1.02rem; padding:6px; border-radius:14px; cursor:pointer; color:var(--deep); background:#fffaf0; border:3px solid var(--terracotta); min-height:120px; display:flex; align-items:center; justify-content:center}
-.quiz-options button img{width:100%; height:110px; object-fit:cover; border-radius:10px; display:block}
+.quiz-options{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:520px; margin:0 auto}
+.quiz-options button{font-family:Georgia,serif; font-weight:bold; font-size:1.02rem; padding:6px; border-radius:14px; cursor:pointer; color:var(--deep); background:#fffaf0; border:3px solid var(--terracotta); display:flex; align-items:center; justify-content:center}
+.quiz-options button img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:10px; display:block}
 .quiz-options button:hover:not([disabled]){background:#f3e2b8}
 .quiz-options button.right{background:#4f7a2e; color:#fff8e6; border-color:#2f5a1e}
 .quiz-options button.wrong{background:#8a2a12; color:#fff8e6; border-color:#5a1a0a}
