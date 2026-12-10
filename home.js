@@ -486,6 +486,7 @@
       b.setAttribute("aria-label", "Hidden card");
       b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-front"></span>' +
         '<span class="mm-face mm-back"><svg viewBox="0 0 60 60" aria-hidden="true">' + c.svg + '</svg>' +
+        '<img class="mm-pic" src="images/more/match-' + c.id + '.jpg" alt="" onerror="this.remove()">' +
         '<span class="mm-name">' + c.name + '</span></span></span>';
       b.addEventListener("click", function () { flip(b, c); });
       grid.appendChild(b);

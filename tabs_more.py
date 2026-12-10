@@ -43,6 +43,13 @@ TIMELINE = [
      "had come to an end."),
 ]
 
+TIMELINE_PICS = [
+    "timeline-01-unification.jpg", "timeline-02-step-pyramid.jpg", "timeline-03-great-pyramid.jpg",
+    "timeline-04-middle-kingdom.jpg", "timeline-05-hatshepsut.jpg", "timeline-06-akhenaten.jpg",
+    "timeline-07-tutankhamun.jpg", "timeline-08-ramesses.jpg", "timeline-09-alexander.jpg",
+    "timeline-10-ptolemies.jpg", "timeline-11-cleopatra.jpg", "timeline-12-roman.jpg",
+]
+
 CITIES = [
     # name, x, y, label x, label y, text
     ("Abu Simbel", 62, 24, 74, 28,
@@ -81,11 +88,14 @@ NILE_D = ("M62 24 C70 60 84 84 80 100 C76 118 96 138 100 160 C104 182 112 196 11
 
 def timeline_html():
     items = []
-    for year, title, text in TIMELINE:
+    for n, (year, title, text) in enumerate(TIMELINE, start=1):
+        pic = TIMELINE_PICS[n - 1] if n - 1 < len(TIMELINE_PICS) else None
+        img = (f'<img class="tl-pic" src="images/more/{pic}" alt="" loading="lazy" onerror="this.remove()">'
+               if pic else "")
         items.append(
             f'<details class="tl-item"><summary><span class="tl-year">{html.escape(year)}</span> '
             f'<span class="tl-title">{html.escape(title)}</span></summary>'
-            f'<p>{html.escape(text)}</p></details>'
+            f'{img}<p>{html.escape(text)}</p></details>'
         )
     return ('<section class="tab-panel" id="tab-timeline" hidden>'
             '<div class="intro"><h2 class="tab-h">Pharaoh Timeline</h2>'
@@ -153,6 +163,7 @@ MORE_CSS = """
 .tl-item[open] summary::after{content:"\\2212"}
 .tl-year{display:inline-block; font-weight:bold; color:var(--lapis); margin-right:6px}
 .tl-item p{margin:8px 0 2px; color:var(--ink); line-height:1.5}
+.tl-pic{display:block; width:100%; max-width:260px; aspect-ratio:1/1; object-fit:cover; margin:10px auto 0; border-radius:10px; border:2px solid var(--gold)}
 
 .pyr-wrap, .mm-wrap{max-width:360px; margin:16px auto 0; text-align:center; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:2px solid var(--gold); border-radius:14px; padding:14px; box-sizing:border-box; box-shadow:0 4px 12px rgba(59,36,18,.3)}
 .pyr-stage{position:relative; width:320px; height:340px; margin:0 auto; overflow:hidden; border-radius:14px; border:3px double var(--gold);
@@ -175,6 +186,8 @@ MORE_CSS = """
 .mm-front{background:repeating-linear-gradient(45deg,#7a3d12 0 6px,#a85a2a 6px 12px); border:3px solid var(--gold); box-shadow:inset 0 0 0 3px #2a1608}
 .mm-back{transform:rotateY(180deg); background:linear-gradient(180deg,#fff8e6,#f0d9a6); border:3px solid var(--lapis); padding:4px}
 .mm-back svg{width:62%; height:auto}
+.mm-pic{position:absolute; left:4px; right:4px; top:4px; bottom:20px; width:calc(100% - 8px); height:calc(100% - 24px); object-fit:cover; border-radius:6px}
+.mm-back .mm-name{position:absolute; left:4px; right:4px; bottom:4px; background:rgba(255,248,230,.9); border-radius:4px; padding:1px 2px}
 .mm-name{font-size:.62rem; font-family:Georgia,serif; color:var(--deep); font-weight:bold; text-align:center; margin-top:2px; line-height:1.1}
 .mm-card.matched .mm-back{background:linear-gradient(180deg,#e7f2c8,#b9d68a); border-color:#4f7a2e}
 .mm-msg{margin:12px 0 0; min-height:1.4em; color:var(--ink)}
