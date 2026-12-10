@@ -38,7 +38,9 @@
     egypt: "images/egypt-nile-info.jpg",
     game: "images/game-field.jpg",
     learn: "images/names-scribe.jpg",
-    options: "images/home-nile.jpg"
+    options: "images/home-nile.jpg",
+    gods: "images/egypt-nile-info.jpg",
+    coloring: "images/names-scribe.jpg"
   };
   var scene = document.querySelector(".scene");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
@@ -55,7 +57,7 @@
       p.hidden = p.id !== "tab-" + name;
     });
     if (scene) scene.style.backgroundImage = "url('" + SCENES[name] + "')";
-    document.body.classList.toggle("reeds-off", ["names", "egypt", "game", "learn"].indexOf(name) !== -1);
+    document.body.classList.toggle("reeds-off", ["names", "egypt", "gods", "coloring", "game", "learn"].indexOf(name) !== -1);
     if (updateHash) {
       try { history.replaceState(null, "", "#" + name); } catch (e) {}
     }
@@ -123,5 +125,60 @@
         b.classList.add("is-open");
       }
     });
+  });
+})();
+
+// ----- Egyptian Gods: open a stone tablet to read about the god -----
+(function () {
+  var modal = document.getElementById("god-modal");
+  var body = document.getElementById("god-modal-body");
+  var closeBtn = document.getElementById("god-close");
+  if (!modal || !body) return;
+  function close() { modal.hidden = true; body.innerHTML = ""; }
+  Array.prototype.forEach.call(document.querySelectorAll(".tablet[data-god]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var src = document.getElementById("god-" + btn.getAttribute("data-god"));
+      if (!src) return;
+      var copy = src.cloneNode(true);
+      copy.removeAttribute("hidden");
+      body.innerHTML = "";
+      body.appendChild(copy);
+      modal.hidden = false;
+      modal.scrollTop = 0;
+      closeBtn.focus();
+    });
+  });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
+})();
+
+// ----- Coloring page: pick a color and paint a part of the picture -----
+(function () {
+  var tab = document.getElementById("tab-coloring");
+  if (!tab) return;
+  var color = "#e7c15a";
+  var pics = Array.prototype.slice.call(tab.querySelectorAll(".pic"));
+  var picBtns = Array.prototype.slice.call(tab.querySelectorAll(".pic-btn"));
+  var swatches = Array.prototype.slice.call(tab.querySelectorAll(".swatch"));
+  swatches.forEach(function (sw) {
+    sw.addEventListener("click", function () {
+      color = sw.getAttribute("data-color");
+      swatches.forEach(function (s) { s.classList.toggle("on", s === sw); });
+    });
+  });
+  picBtns.forEach(function (pb) {
+    pb.addEventListener("click", function () {
+      var id = pb.getAttribute("data-pic");
+      picBtns.forEach(function (b) { b.classList.toggle("active", b === pb); });
+      pics.forEach(function (p) { p.hidden = p.getAttribute("data-pic") !== id; });
+    });
+  });
+  tab.querySelectorAll(".region").forEach(function (r) {
+    r.addEventListener("click", function () { r.style.fill = color; });
+  });
+  var reset = document.getElementById("color-reset");
+  if (reset) reset.addEventListener("click", function () {
+    tab.querySelectorAll(".region").forEach(function (r) { r.style.fill = ""; });
   });
 })();
