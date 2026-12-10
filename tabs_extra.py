@@ -351,11 +351,15 @@ ANIMALS = [
 ]
 
 
+ANIMAL_SLUGS = ["cat", "falcon", "ibis", "crocodile", "hippopotamus", "lion", "jackal", "scarab", "vulture", "cobra",
+                "ram", "baboon", "gazelle", "donkey", "bull", "goose", "scorpion", "frog", "catfish", "heron"]
+
+
 def animals_tab_html():
     data = []
-    for name, clue, fact in ANIMALS:
-        data.append(f'<div class="animal-data" data-name="{html.escape(name)}" data-clue="{html.escape(clue)}" '
-                    f'data-fact="{html.escape(fact)}" hidden></div>')
+    for (name, clue, fact), slug in zip(ANIMALS, ANIMAL_SLUGS):
+        data.append(f'<div class="animal-data" data-name="{html.escape(name)}" data-slug="{slug}" '
+                    f'data-clue="{html.escape(clue)}" data-fact="{html.escape(fact)}" hidden></div>')
     return (
         '<section class="tab-panel" id="tab-animals" hidden>'
         '<div class="intro"><h2 class="tab-h">Guess the Animal</h2>'
@@ -377,7 +381,8 @@ ANIMAL_CSS = """
 .quiz-progress{margin:0; font-weight:bold; color:var(--lapis); letter-spacing:.08em; text-transform:uppercase; font-size:.85rem}
 .quiz-clue{font-size:1.2rem; color:var(--deep); line-height:1.5; margin:12px 0 16px; font-family:Georgia,serif}
 .quiz-options{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.quiz-options button{font-family:Georgia,serif; font-weight:bold; font-size:1.02rem; padding:12px 8px; border-radius:999px; cursor:pointer; color:var(--deep); background:#fffaf0; border:2px solid var(--terracotta)}
+.quiz-options button{font-family:Georgia,serif; font-weight:bold; font-size:1.02rem; padding:6px; border-radius:14px; cursor:pointer; color:var(--deep); background:#fffaf0; border:3px solid var(--terracotta); min-height:120px; display:flex; align-items:center; justify-content:center}
+.quiz-options button img{width:100%; height:110px; object-fit:cover; border-radius:10px; display:block}
 .quiz-options button:hover:not([disabled]){background:#f3e2b8}
 .quiz-options button.right{background:#4f7a2e; color:#fff8e6; border-color:#2f5a1e}
 .quiz-options button.wrong{background:#8a2a12; color:#fff8e6; border-color:#5a1a0a}

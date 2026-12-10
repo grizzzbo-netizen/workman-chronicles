@@ -189,7 +189,7 @@
   var panel = document.getElementById("tab-animals");
   if (!panel) return;
   var all = Array.prototype.slice.call(panel.querySelectorAll(".animal-data")).map(function (d) {
-    return { name: d.getAttribute("data-name"), clue: d.getAttribute("data-clue"), fact: d.getAttribute("data-fact") };
+    return { name: d.getAttribute("data-name"), slug: d.getAttribute("data-slug"), clue: d.getAttribute("data-clue"), fact: d.getAttribute("data-fact") };
   });
   var progress = document.getElementById("quiz-progress");
   var clue = document.getElementById("quiz-clue");
@@ -225,7 +225,13 @@
     choices.forEach(function (c) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = c.name;
+      btn.setAttribute("aria-label", "Choice: picture " + (choices.indexOf(c) + 1));
+      btn.setAttribute("data-name", c.name);
+      var img = document.createElement("img");
+      img.alt = "";
+      img.src = "images/animals/" + c.slug + ".jpg";
+      img.onerror = function () { img.remove(); btn.textContent = c.name; };
+      btn.appendChild(img);
       btn.addEventListener("click", function () { answer(btn, c, q); });
       opts.appendChild(btn);
     });
@@ -240,7 +246,7 @@
       feedback.textContent = "Correct! It was the " + q.name + ". " + q.fact;
     } else {
       btn.classList.add("wrong");
-      buttons.forEach(function (b) { if (b.textContent === q.name) b.classList.add("right"); });
+      buttons.forEach(function (b) { if (b.getAttribute("data-name") === q.name) b.classList.add("right"); });
       feedback.textContent = "Not quite. It was the " + q.name + ". " + q.fact;
     }
     progress.textContent = "Question " + (idx + 1) + " of " + order.length + "  \u2022  Score " + score;
