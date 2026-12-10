@@ -304,3 +304,86 @@ EXTRA_CSS = """
 .color-actions{text-align:center; margin-top:12px}
 #color-reset{font-family:Georgia,serif; font-weight:bold; padding:8px 18px; border-radius:999px; cursor:pointer; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold)}
 """
+
+
+# ---- Guess the Animal ----
+ANIMALS = [
+    ("Cat", "I was sacred to the goddess Bastet. Families kept me to guard the home from mice and snakes.",
+     "Cats were mummified by the hundreds of thousands as offerings to Bastet."),
+    ("Falcon", "The sky god Horus took my shape. Pharaohs were said to be his living form.",
+     "Horus is often shown as a man with a falcon's head."),
+    ("Ibis", "The scribe-god Thoth had my head. I was linked to writing and the moon.",
+     "Ibis mummies were made in huge numbers and placed in tombs at Saqqara."),
+    ("Crocodile", "The god Sobek had my head. I lived in the Nile and was honored at Kom Ombo.",
+     "At Kom Ombo, priests kept sacred crocodiles and fed them special meals."),
+    ("Hippopotamus", "Taweret, the protector of mothers in childbirth, had my body.",
+     "Hippos were feared in the Nile marshes, but Taweret kept mothers safe from harm."),
+    ("Lion", "The fierce goddess Sekhmet had my head. Pharaohs were shown hunting lions to show their strength.",
+     "The Great Sphinx at Giza has the body of a lion and the head of a king."),
+    ("Jackal", "I was the animal of Anubis, guardian of cemeteries. You could see me at the edge of the desert.",
+     "Jackals often came near cemeteries, so Egyptians connected them with the dead."),
+    ("Scarab beetle", "I rolled a ball of dung across the sand. I was a symbol of the sun rising each morning.",
+     "The god Khepri, who rolled the sun across the sky, was shown with a scarab's head."),
+    ("Vulture", "The vulture goddess Nekhbet protected Upper Egypt. My spread wings were a symbol of protection.",
+     "Pharaohs were often shown with the vulture wings of Nekhbet over their heads."),
+    ("Cobra", "The goddess Wadjet took my shape. A cobra on the pharaoh's crown showed protection.",
+     "The rearing cobra on a pharaoh's crown is called the uraeus."),
+    ("Ram", "The creator god Khnum had my head. He shaped people from clay on his potter's wheel.",
+     "Amun, the king of the gods, was also often shown as a ram."),
+    ("Baboon", "Thoth, the god of wisdom, was sometimes shown as one of us. We were thought to greet the sunrise.",
+     "Egyptians believed baboons welcomed the sun each morning with their calls."),
+    ("Gazelle", "I grazed on the desert edge and ran fast across the sand. Hunters chased me in the hills.",
+     "Gazelles appear often in tomb paintings, showing the hunts of the desert."),
+    ("Donkey", "I carried loads of grain, water, and stone for farmers and builders in the Nile valley.",
+     "Donkeys were important pack animals for moving goods across Egypt."),
+    ("Bull", "The sacred Apis bull of Memphis was honored as a living form of the god Ptah.",
+     "When an Apis bull died, it was mummified with great ceremony and buried in a special tomb."),
+    ("Goose", "The earth god Geb was linked with me. I was a symbol of the sun and of new life.",
+     "Geese were kept on farms and painted in tombs, and the Nile goose was a symbol of the sun."),
+    ("Scorpion", "The goddess Serket guarded people against my sting. Families used charms to keep me away.",
+     "Scorpion amulets and spells protected people from stings, especially children."),
+    ("Frog", "The goddess Heqet, who helped women give birth, had my shape. I stood for new life.",
+     "Frogs were a symbol of rebirth because they appeared after the Nile flood."),
+    ("Nile catfish", "I swim in the Nile with whiskers like a cat. Families caught me for food.",
+     "Fish from the Nile were an important part of the daily meals of ordinary Egyptians."),
+    ("Heron", "I stood in the marshes on one leg, watching for fish. I was painted in tomb pictures.",
+     "The benu bird, linked with the sun, was often shown as a heron."),
+]
+
+
+def animals_tab_html():
+    data = []
+    for name, clue, fact in ANIMALS:
+        data.append(f'<div class="animal-data" data-name="{html.escape(name)}" data-clue="{html.escape(clue)}" '
+                    f'data-fact="{html.escape(fact)}" hidden></div>')
+    return (
+        '<section class="tab-panel" id="tab-animals" hidden>'
+        '<div class="intro"><h2 class="tab-h">Guess the Animal</h2>'
+        '<p>Read the clue and pick the animal from ancient Egypt that it describes. Then learn a fact about it.</p></div>'
+        '<div class="animal-quiz" id="animal-quiz">'
+        '<p class="quiz-progress" id="quiz-progress"></p>'
+        '<p class="quiz-clue" id="quiz-clue"></p>'
+        '<div class="quiz-options" id="quiz-options"></div>'
+        '<p class="quiz-feedback" id="quiz-feedback" role="status"></p>'
+        '<div class="quiz-actions"><button id="quiz-next" type="button" hidden>Next</button></div>'
+        '</div>'
+        + "".join(data) +
+        '</section>'
+    )
+
+
+ANIMAL_CSS = """
+.animal-quiz{max-width:560px; margin:18px auto 0; background:linear-gradient(180deg,#f7ead0,#ead2a0); border:4px double var(--gold); border-radius:16px; padding:20px 22px; text-align:center; box-shadow:0 10px 22px rgba(59,36,18,.3)}
+.quiz-progress{margin:0; font-weight:bold; color:var(--lapis); letter-spacing:.08em; text-transform:uppercase; font-size:.85rem}
+.quiz-clue{font-size:1.2rem; color:var(--deep); line-height:1.5; margin:12px 0 16px; font-family:Georgia,serif}
+.quiz-options{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.quiz-options button{font-family:Georgia,serif; font-weight:bold; font-size:1.02rem; padding:12px 8px; border-radius:999px; cursor:pointer; color:var(--deep); background:#fffaf0; border:2px solid var(--terracotta)}
+.quiz-options button:hover:not([disabled]){background:#f3e2b8}
+.quiz-options button.right{background:#4f7a2e; color:#fff8e6; border-color:#2f5a1e}
+.quiz-options button.wrong{background:#8a2a12; color:#fff8e6; border-color:#5a1a0a}
+.quiz-options button[disabled]{cursor:default}
+.quiz-feedback{min-height:3.2em; margin:14px 0 6px; color:var(--ink); line-height:1.45}
+.quiz-actions button{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:8px 22px; cursor:pointer}
+.quiz-actions button[hidden]{display:none}
+@media (max-width:600px){ .quiz-options{grid-template-columns:1fr} .quiz-clue{font-size:1.05rem} }
+"""

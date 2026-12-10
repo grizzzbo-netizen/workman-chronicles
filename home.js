@@ -40,7 +40,8 @@
     learn: "images/names-scribe.jpg",
     options: "images/home-nile.jpg",
     gods: "images/egypt-nile-info.jpg",
-    coloring: "images/names-scribe.jpg"
+    coloring: "images/names-scribe.jpg",
+    animals: "images/egypt-nile-info.jpg"
   };
   var scene = document.querySelector(".scene");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
@@ -57,7 +58,7 @@
       p.hidden = p.id !== "tab-" + name;
     });
     if (scene) scene.style.backgroundImage = "url('" + SCENES[name] + "')";
-    document.body.classList.toggle("reeds-off", ["names", "egypt", "gods", "coloring", "game", "learn"].indexOf(name) !== -1);
+    document.body.classList.toggle("reeds-off", ["names", "egypt", "gods", "coloring", "animals", "game", "learn"].indexOf(name) !== -1);
     if (updateHash) {
       try { history.replaceState(null, "", "#" + name); } catch (e) {}
     }
@@ -181,4 +182,88 @@
   if (reset) reset.addEventListener("click", function () {
     tab.querySelectorAll(".region").forEach(function (r) { r.style.fill = ""; });
   });
+})();
+
+// ----- Guess the Animal quiz -----
+(function () {
+  var panel = document.getElementById("tab-animals");
+  if (!panel) return;
+  var all = Array.prototype.slice.call(panel.querySelectorAll(".animal-data")).map(function (d) {
+    return { name: d.getAttribute("data-name"), clue: d.getAttribute("data-clue"), fact: d.getAttribute("data-fact") };
+  });
+  var progress = document.getElementById("quiz-progress");
+  var clue = document.getElementById("quiz-clue");
+  var opts = document.getElementById("quiz-options");
+  var feedback = document.getElementById("quiz-feedback");
+  var next = document.getElementById("quiz-next");
+  var order = [], idx = 0, score = 0;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function start() {
+    order = shuffle(all.slice());
+    idx = 0; score = 0;
+    show();
+  }
+
+  function show() {
+    if (idx >= order.length) return finish();
+    var q = order[idx];
+    progress.textContent = "Question " + (idx + 1) + " of " + order.length + "  \u2022  Score " + score;
+    clue.textContent = q.clue;
+    feedback.textContent = "";
+    next.hidden = true;
+    var others = shuffle(all.filter(function (a) { return a.name !== q.name; })).slice(0, 3);
+    var choices = shuffle([q].concat(others));
+    opts.innerHTML = "";
+    choices.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = c.name;
+      btn.addEventListener("click", function () { answer(btn, c, q); });
+      opts.appendChild(btn);
+    });
+  }
+
+  function answer(btn, chosen, q) {
+    var buttons = Array.prototype.slice.call(opts.querySelectorAll("button"));
+    buttons.forEach(function (b) { b.disabled = true; });
+    if (chosen.name === q.name) {
+      btn.classList.add("right");
+      score++;
+      feedback.textContent = "Correct! It was the " + q.name + ". " + q.fact;
+    } else {
+      btn.classList.add("wrong");
+      buttons.forEach(function (b) { if (b.textContent === q.name) b.classList.add("right"); });
+      feedback.textContent = "Not quite. It was the " + q.name + ". " + q.fact;
+    }
+    progress.textContent = "Question " + (idx + 1) + " of " + order.length + "  \u2022  Score " + score;
+    next.textContent = idx + 1 < order.length ? "Next" : "See my score";
+    next.hidden = false;
+  }
+
+  function finish() {
+    progress.textContent = "Quiz complete";
+    clue.textContent = "You scored " + score + " out of " + order.length + ".";
+    opts.innerHTML = "";
+    feedback.textContent = score === order.length
+      ? "Perfect! You know your animals of ancient Egypt."
+      : "Well done. Play again to try for a higher score.";
+    next.textContent = "Play again";
+    next.hidden = false;
+  }
+
+  next.addEventListener("click", function () {
+    if (next.textContent === "Play again") return start();
+    if (idx + 1 < order.length) { idx++; show(); }
+    else finish();
+  });
+
+  start();
 })();
