@@ -205,12 +205,112 @@ CRICKET_HTML = """<div class="cricket-wrap" aria-hidden="true"><svg viewBox="0 0
   <path d="M30 40 Q40 36 50 40 L44 62 L36 62 Z" fill="#8a5a2b" opacity=".6"/>
 </svg></div>"""
 
+HOME_TABS = """<div class="tabs" role="tablist">
+  <button class="tab-btn" type="button" role="tab" data-tab="stories">Stories</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="names">Hieroglyph Names</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="egypt">Egypt &amp; the Nile</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="options">Options</button>
+</div>"""
+
+HOME_NAMES = """<section class="tab-panel" id="tab-names" hidden>
+  <div class="intro">
+    <h2 class="tab-h">Write Your Name in Hieroglyphs</h2>
+    <p>Ancient Egyptians wrote with pictures called hieroglyphs. Most signs stood for a sound, a bit like a letter.
+    Type a name below to see it written in signs. Letters without their own sign use the closest one, so the spelling is a fun approximation.</p>
+    <input id="name-input" class="name-input" type="text" maxlength="30" placeholder="Type your name" aria-label="Your name">
+  </div>
+  <div id="name-output" class="name-output"></div>
+  <p id="name-note" class="name-note"></p>
+  <div class="intro alpha-box">
+    <h2 class="tab-h">The Hieroglyphic Alphabet</h2>
+    <p>These are the single-sound signs. Each one is shown with the letter it stands for.</p>
+    <div id="alphabet-grid" class="alphabet-grid"></div>
+  </div>
+</section>"""
+
+HOME_EGYPT = """<section class="tab-panel" id="tab-egypt" hidden>
+  <div class="intro">
+    <h2 class="tab-h">Egypt and the Gift of the Nile</h2>
+    <p>Egypt is a land of desert, and almost all of its life grows beside one great river. Here is why the Nile mattered so much to the families in our stories.</p>
+  </div>
+  <div class="info-grid">
+    <div class="panel info-card">
+      <h3>A Gift Every Year</h3>
+      <p>Each year the Nile rose and spread across the valley, leaving a layer of dark, rich soil. The ancient Egyptians called their homeland <em>Kemet</em>, the Black Land, after this soil. The surrounding desert they called <em>Deshret</em>, the Red Land.</p>
+    </div>
+    <div class="panel info-card">
+      <h3>Three Seasons</h3>
+      <p>Egyptians divided the year by the river. <em>Akhet</em> was the flood season, when fields were underwater. <em>Peret</em> was the growing season, when crops sprouted. <em>Shemu</em> was the harvest, when the water had drained away.</p>
+    </div>
+    <div class="panel info-card">
+      <h3>Hapi and Sobek</h3>
+      <p>People honored the gods of the river. <em>Hapi</em> was the god of the yearly flood, who brought abundance. <em>Sobek</em>, the crocodile god, was linked with the water's dangers and its power. Offerings to both appear in Book One.</p>
+    </div>
+    <div class="panel info-card">
+      <h3>A River of Roads</h3>
+      <p>The Nile was Egypt's main highway. Boats carried grain, stone for temples and pyramids, copper, and people from town to town. Sailors on the river could travel far more easily than over the desert.</p>
+    </div>
+    <div class="panel info-card">
+      <h3>Papyrus and Reeds</h3>
+      <p>Tall papyrus grew in the marshes. Its stalks were used for boats, baskets, sandals, and paper, and the reeds gave shelter to birds and fish. The reed beds appear in several of our stories.</p>
+    </div>
+  </div>
+</section>"""
+
+HOME_OPTIONS = """<section class="tab-panel" id="tab-options" hidden>
+  <div class="intro">
+    <h2 class="tab-h">Reading Options</h2>
+    <p>These settings apply to every story and are remembered on this device.</p>
+    <div class="rd-panel rd-inline" role="group" aria-label="Reading options">
+      <span class="rd-title">Text size</span>
+      <button type="button" id="rd-smaller" aria-label="Smaller text">A&minus;</button>
+      <span id="rd-size-label" class="rd-size"></span>
+      <button type="button" id="rd-larger" aria-label="Larger text">A+</button>
+      <label class="rd-label">Colors
+        <select id="rd-theme" aria-label="Color theme">
+          <option value="classic">Classic</option>
+          <option value="contrast">High contrast</option>
+          <option value="sepia">Sepia</option>
+          <option value="dark">Night</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</section>"""
+
+HOME_CSS = """
+.tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
+.tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
+.tab-btn:hover{filter:brightness(1.05)}
+.tab-btn.active{background:linear-gradient(180deg,var(--terracotta),var(--deep)); color:var(--sand-light)}
+.tab-panel[hidden]{display:none !important}
+.tab-h{color:var(--deep); margin:0 0 8px; font-size:1.7rem; text-align:center}
+.info-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; margin-top:18px}
+.info-card h3{margin:0 0 8px; color:var(--terracotta); font-size:1.2rem}
+.info-card p{margin:0; color:var(--ink); line-height:1.6}
+.name-input{display:block; width:min(420px,90%); margin:14px auto 0; font-family:Georgia,serif; font-size:1.2rem; padding:10px 14px; border-radius:10px; border:2px solid var(--gold); background:#fff8e6; color:var(--ink); text-align:center}
+.name-output{display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:12px; margin:22px auto 6px; max-width:860px; min-height:120px}
+.name-cell{display:flex; flex-direction:column; align-items:center; min-width:76px; background:var(--sand-light); border:2px solid var(--gold); border-radius:12px; padding:8px 10px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
+.name-sign{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; font-size:48px; line-height:1.1; color:var(--lapis)}
+.name-letter{font-family:Georgia,serif; font-size:.9rem; color:var(--deep); margin-top:4px; letter-spacing:.1em}
+.name-gap{width:24px}
+.name-hint,.name-note{text-align:center; color:var(--deep); margin:4px 0 0; font-style:italic}
+.alpha-box{margin-top:26px}
+.alphabet-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; margin-top:12px}
+.alpha-cell{background:var(--sand-light); border:2px solid var(--gold); border-radius:12px; padding:10px 6px; text-align:center}
+.alpha-sign{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; font-size:40px; line-height:1.15; color:var(--lapis)}
+.alpha-sound{font-weight:bold; color:var(--deep); letter-spacing:.1em}
+.alpha-name{font-size:.8rem; color:#6b4a2b; font-style:italic}
+.rd-inline{position:static !important; transform:none !important; max-width:none; margin:14px auto 0; justify-content:center; width:fit-content}
+.rd-inline button{min-width:40px}
+"""
+
 def page(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | {SITE_TITLE}</title>
-<style>{CSS}{extra_css}</style>
+<style>{CSS}{HOME_CSS if active != 'story' else ''}{extra_css}</style>
 </head><body class="{'home' if (scene is None and active != 'story') else ''}">
 <div class="scene {'home' if scene is None else ''}" style="background-image:url('{scene or 'images/home-nile.jpg'}')"></div>
 <div class="haze"></div>
@@ -235,7 +335,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else ''}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script>'}
 </body></html>
 """
 
@@ -372,9 +472,11 @@ def build():
         cards_html = '<p class="intro">No stories yet. Add .docx, .txt or .md files to the uploads folder and run build.py.</p>'
     else:
         cards_html = f'<div class="card-grid">{"".join(cards)}</div>'
-    home_body = (
+    home_body = HOME_TABS + (
+        '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '
-        f'Choose a story below and read at your own pace.</p>{cards_html}'
+        f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
+        + HOME_NAMES + HOME_EGYPT + HOME_OPTIONS
     )
     (ROOT / "index.html").write_text(page("Home", home_body), encoding="utf-8")
     print(f"Built {len(stories)} stories -> index.html and stories/")

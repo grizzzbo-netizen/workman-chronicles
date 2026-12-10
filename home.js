@@ -1,0 +1,107 @@
+/* Home page tabs, hieroglyphic alphabet and name writer. */
+(function () {
+  // Standard uniliteral signs used for the alphabet (approximate, for fun)
+  var ALPHABET = [
+    { sign: "\u{1313F}", sound: "A", name: "vulture" },
+    { sign: "\u{131CB}", sound: "I", name: "reed" },
+    { sign: "\u{13171}", sound: "W", name: "quail chick" },
+    { sign: "\u{130C0}", sound: "B", name: "foot" },
+    { sign: "\u{132AA}", sound: "P", name: "stool" },
+    { sign: "\u{13191}", sound: "F", name: "horned viper" },
+    { sign: "\u{13153}", sound: "M", name: "owl" },
+    { sign: "\u{13216}", sound: "N", name: "water" },
+    { sign: "\u{1308B}", sound: "R", name: "mouth" },
+    { sign: "\u{13254}", sound: "H", name: "reed shelter" },
+    { sign: "\u{1339B}", sound: "K", name: "basket" },
+    { sign: "\u{132F4}", sound: "S", name: "folded cloth" },
+    { sign: "\u{13219}", sound: "SH", name: "pool" },
+    { sign: "\u{13209}", sound: "Q", name: "hill" },
+    { sign: "\u{133BC}", sound: "G", name: "jar stand" },
+    { sign: "\u{133CF}", sound: "T", name: "loaf" },
+    { sign: "\u{130A7}", sound: "D", name: "hand" },
+    { sign: "\u{13193}", sound: "J", name: "cobra" }
+  ];
+
+  // Letters without their own sign borrow the closest one
+  var MAP = {
+    a: "A", b: "B", c: "K", d: "D", e: "A", f: "F", g: "G", h: "H", i: "I",
+    j: "J", k: "K", l: "R", m: "M", n: "N", o: "W", p: "P", q: "Q", r: "R",
+    s: "S", t: "T", u: "W", v: "F", w: "W", x: "K", y: "I", z: "S"
+  };
+  var SIGN_FOR = {};
+  ALPHABET.forEach(function (a) { SIGN_FOR[a.sound] = a.sign; });
+
+  // ----- Tabs -----
+  var SCENES = {
+    stories: "images/home-nile.jpg",
+    names: "images/names-scribe.jpg",
+    egypt: "images/egypt-nile-info.jpg",
+    options: "images/home-nile.jpg"
+  };
+  var scene = document.querySelector(".scene");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+
+  function openTab(name, updateHash) {
+    if (!SCENES[name]) name = "stories";
+    buttons.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.id !== "tab-" + name;
+    });
+    if (scene) scene.style.backgroundImage = "url('" + SCENES[name] + "')";
+    if (updateHash) {
+      try { history.replaceState(null, "", "#" + name); } catch (e) {}
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      openTab(b.getAttribute("data-tab"), true);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    openTab(location.hash.replace("#", ""), false);
+  });
+  openTab(location.hash.replace("#", "") || "stories", false);
+
+  // ----- Alphabet grid -----
+  var grid = document.getElementById("alphabet-grid");
+  if (grid) {
+    grid.innerHTML = ALPHABET.map(function (a) {
+      return '<div class="alpha-cell"><div class="alpha-sign" aria-hidden="true">' + a.sign +
+             '</div><div class="alpha-sound">' + a.sound + '</div><div class="alpha-name">' + a.name + '</div></div>';
+    }).join("");
+  }
+
+  // ----- Name writer -----
+  var input = document.getElementById("name-input");
+  var out = document.getElementById("name-output");
+  var note = document.getElementById("name-note");
+  function render() {
+    if (!input || !out) return;
+    var text = input.value.toLowerCase();
+    var html = "";
+    var letters = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === " ") {
+        html += '<span class="name-gap"></span>';
+      } else if (MAP[ch]) {
+        letters++;
+        html += '<div class="name-cell"><div class="name-sign" aria-hidden="true">' + SIGN_FOR[MAP[ch]] +
+                '</div><div class="name-letter">' + ch.toUpperCase() + '</div></div>';
+      }
+    }
+    out.innerHTML = html || '<p class="name-hint">Type a name above to see it written in hieroglyphs.</p>';
+    if (note) note.textContent = letters ? "Your name uses " + letters + " signs." : "";
+  }
+  if (input) {
+    input.addEventListener("input", render);
+    render();
+  }
+})();
