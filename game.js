@@ -68,6 +68,18 @@
     var r = canvas.getBoundingClientRect();
     return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
   }
+  // On-screen arrow buttons (for phones and tablets)
+  var pad = document.querySelectorAll(".dpad button[data-dir]");
+  Array.prototype.forEach.call(pad, function (btn) {
+    var dir = btn.getAttribute("data-dir");
+    var on = function (e) { e.preventDefault(); keys[dir] = true; };
+    var off = function () { keys[dir] = false; };
+    btn.addEventListener("pointerdown", on);
+    btn.addEventListener("pointerup", off);
+    btn.addEventListener("pointerleave", off);
+    btn.addEventListener("pointercancel", off);
+  });
+
   canvas.addEventListener("pointerdown", function (e) {
     if (state !== "playing") return;
     pointer = canvasPoint(e);
@@ -283,8 +295,10 @@
 
   function updateHud() {
     if (!hud) return;
-    if (state === "playing") {
-      hud.textContent = "Gather the barley before the alligator reaches you!";
+    if (state === "playing" || state === "levelup") {
+      var left = sheaves.filter(function (x) { return !x.got; }).length;
+      hud.textContent = "Level " + level + " of " + LEVELS + "  \u2022  Barley left: " + left + " of " + sheaves.length +
+        "  \u2022  Alligators: " + gators.length;
     } else {
       hud.textContent = "";
     }
