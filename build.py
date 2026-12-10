@@ -210,6 +210,7 @@ HOME_TABS = """<div class="tabs" role="tablist">
   <button class="tab-btn" type="button" role="tab" data-tab="names">Hieroglyph Names</button>
   <button class="tab-btn" type="button" role="tab" data-tab="egypt">Egypt &amp; the Nile</button>
   <button class="tab-btn" type="button" role="tab" data-tab="game">Harvest Game</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="learn">Learn &amp; Play</button>
   <button class="tab-btn" type="button" role="tab" data-tab="options">Options</button>
 </div>"""
 
@@ -305,6 +306,49 @@ HOME_GAME = """<section class="tab-panel" id="tab-game" hidden>
   </div>
 </section>"""
 
+HOME_LEARN = """<section class="tab-panel" id="tab-learn" hidden>
+  <div class="intro">
+    <h2 class="tab-h">Learn &amp; Play</h2>
+    <p>Practice writing letters and numbers, or practice adding and taking away with barley bundles.</p>
+    <div class="sub-tabs">
+      <button class="sub-btn active" type="button" data-sub="trace">Trace Letters &amp; Numbers</button>
+      <button class="sub-btn" type="button" data-sub="math">Barley Math</button>
+    </div>
+  </div>
+  <div id="sub-trace" class="sub-panel">
+    <div class="intro">
+      <p class="trace-target">Trace: <strong id="trace-char">A</strong> <span id="trace-count" class="trace-count"></span></p>
+      <div class="trace-wrap">
+        <canvas id="trace-canvas" width="600" height="400" aria-label="Tracing area"></canvas>
+      </div>
+      <div class="trace-controls">
+        <button type="button" id="trace-prev">&larr; Back</button>
+        <button type="button" id="trace-hint">Show me</button>
+        <button type="button" id="trace-clear">Clear</button>
+        <button type="button" id="trace-next">Next &rarr;</button>
+      </div>
+      <p id="trace-msg" class="trace-msg">Follow the dashed line with your finger or mouse.</p>
+    </div>
+  </div>
+  <div id="sub-math" class="sub-panel" hidden>
+    <div class="intro">
+      <p class="math-level">Numbers up to
+        <select id="math-max" aria-label="Largest number">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+      </p>
+      <p id="math-count" class="math-count"></p>
+      <div id="math-scene" class="math-scene"></div>
+      <p id="math-question" class="math-question"></p>
+      <div id="math-choices" class="math-choices"></div>
+      <p id="math-msg" class="trace-msg"></p>
+      <button type="button" id="math-new" class="math-new" hidden>Play again</button>
+    </div>
+  </div>
+</section>"""
+
 HOME_CSS = """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
@@ -340,6 +384,32 @@ HOME_CSS = """
 .dpad-row{display:flex; gap:8px}
 .dpad button{width:64px; height:56px; font-size:1.4rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:14px; touch-action:none; box-shadow:0 4px 10px rgba(59,36,18,.3)}
 .dpad button:active{filter:brightness(1.25)}
+.sub-tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0 4px}
+.sub-btn{font-family:Georgia,serif; font-weight:bold; font-size:.95rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:7px 16px}
+.sub-btn.active{background:linear-gradient(180deg,var(--lapis),#15365f); color:var(--sand-light)}
+.sub-panel[hidden]{display:none !important}
+.trace-target{text-align:center; font-size:1.2rem; color:var(--deep); margin:0 0 8px}
+.trace-count{font-size:.9rem; color:#6b4a2b; font-style:italic}
+.trace-wrap{max-width:600px; margin:0 auto; border:3px double var(--gold); border-radius:14px; overflow:hidden; box-shadow:0 8px 20px rgba(59,36,18,.25); background:#f6ead0; touch-action:none}
+#trace-canvas{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair}
+.trace-controls{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px}
+.trace-controls button, .math-new{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:9px 18px}
+.trace-msg{text-align:center; font-size:1.1rem; color:var(--deep); min-height:1.6em; margin:12px 0 0}
+.trace-msg.good{color:#2a6b2a; font-weight:bold}
+.math-level{text-align:center; font-size:1.1rem; color:var(--deep)}
+.math-level select{font-family:Georgia,serif; font-size:1rem; padding:4px 8px; border-radius:8px; border:2px solid var(--gold); background:#fff8e6}
+.math-count{text-align:center; color:#6b4a2b; font-style:italic; margin:4px 0}
+.math-scene{min-height:110px; display:flex; justify-content:center; align-items:center; margin:8px auto; background:rgba(255,248,230,.7); border:2px solid var(--gold); border-radius:14px; padding:12px}
+.bundle-row{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px; max-width:620px}
+.bundle{font-size:2.1rem; line-height:1; transition:opacity .3s}
+.bundle.gone{opacity:.25; filter:grayscale(1)}
+.op{font-size:2.4rem; color:var(--lapis); font-weight:bold; margin:0 8px}
+.math-question{text-align:center; font-size:2.2rem; color:var(--deep); font-weight:bold; margin:10px 0 6px; letter-spacing:.05em}
+.math-choices{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:10px}
+.choice{width:92px; height:72px; font-family:Georgia,serif; font-size:2rem; font-weight:bold; color:var(--deep); background:var(--sand-light); border:3px solid var(--gold); border-radius:16px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
+.choice.right{background:#bfe3a8; border-color:#2a6b2a; color:#1d4a1d}
+.choice.wrong{background:#f2c2b0; border-color:#a8532b; color:#7a2e10; opacity:.7}
+.math-new{margin:14px auto 0; display:block}
 .game-hud{text-align:center; color:var(--deep); font-style:italic; margin:12px 0 0; min-height:1.4em}
 .rd-inline{position:static !important; transform:none !important; max-width:none; margin:14px auto 0; justify-content:center; width:fit-content}
 .rd-inline button{min-width:40px}
@@ -375,7 +445,7 @@ def page(title, body, active="", scene=None, extra_css="", extra_html=""):
 </main>
 <footer>&#9775; {SITE_TITLE} &#9775;</footer>
 {extra_html}
-{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script>'}
+{'<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script>' if active == 'story' else '<script src="reader.js" defer></script><script src="home.js" defer></script><script src="game.js" defer></script><script src="learn.js" defer></script>'}
 </body></html>
 """
 
@@ -516,7 +586,7 @@ def build():
         '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '
         f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
-        + HOME_NAMES + HOME_EGYPT + HOME_GAME + HOME_OPTIONS
+        + HOME_NAMES + HOME_EGYPT + HOME_GAME + HOME_LEARN + HOME_OPTIONS
     )
     (ROOT / "index.html").write_text(page("Home", home_body), encoding="utf-8")
     print(f"Built {len(stories)} stories -> index.html and stories/")
