@@ -48,13 +48,11 @@ header{
   text-align:center; padding:48px 20px 24px; position:relative;
   background-color:#b8733f;
   background-image:url(__SANDSTONE__);
-  background-size:cover; background-position:center;
+  background-size:cover; background-position:center; background-attachment:fixed;
   color:#fff6e0; border-bottom:6px solid var(--gold);
   box-shadow:inset 0 -10px 18px rgba(59,24,8,.35);
 }
-header::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, rgba(70,28,10,.38), rgba(70,28,10,0) 70%)}
-header > *{position:relative; z-index:1}
-header h1{margin:0; font-size:2.6rem; letter-spacing:.05em; text-transform:uppercase; color:#f8ead0; text-shadow:0 2px 1px rgba(28,10,3,.95), 1px 2px 2px rgba(28,10,3,.7), -1px -1px 0 rgba(28,10,3,.55), 0 0 10px rgba(40,16,6,.6)}
+header h1{margin:0; font-size:2.6rem; letter-spacing:.05em; text-transform:uppercase; position:relative; background:linear-gradient(rgba(34,12,4,.74),rgba(34,12,4,.74)), url(__SANDSTONE__) center/cover fixed; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 -1px 0 rgba(12,4,1,.95)) drop-shadow(0 1px 0 rgba(255,226,180,.65)) drop-shadow(0 2px 2px rgba(20,7,2,.6))}
 header p{margin:8px 0 0; font-style:italic; color:#fbe9c8; text-shadow:0 1px 3px rgba(40,18,6,.85)}
 .frieze{display:block; margin:0 auto; width:min(640px,90%); height:44px}
 nav{text-align:center; padding:12px}
