@@ -52,7 +52,9 @@ header{
   color:#fff6e0; border-bottom:6px solid var(--gold);
   box-shadow:inset 0 -10px 18px rgba(59,24,8,.35);
 }
-header h1{margin:0; font-size:2.6rem; letter-spacing:.06em; text-transform:uppercase; color:#7a3418; text-shadow:-1px -1px 1px rgba(30,12,4,.9), -2px -2px 3px rgba(30,12,4,.55), 1px 1px 0 rgba(255,226,180,.55), 2px 2px 1px rgba(255,226,180,.25)}
+header::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, rgba(70,28,10,.38), rgba(70,28,10,0) 70%)}
+header > *{position:relative; z-index:1}
+header h1{margin:0; font-size:2.6rem; letter-spacing:.05em; text-transform:uppercase; color:#f8ead0; text-shadow:0 2px 1px rgba(28,10,3,.95), 1px 2px 2px rgba(28,10,3,.7), -1px -1px 0 rgba(28,10,3,.55), 0 0 10px rgba(40,16,6,.6)}
 header p{margin:8px 0 0; font-style:italic; color:#fbe9c8; text-shadow:0 1px 3px rgba(40,18,6,.85)}
 .frieze{display:block; margin:0 auto; width:min(640px,90%); height:44px}
 nav{text-align:center; padding:12px}
