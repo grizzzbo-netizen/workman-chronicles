@@ -453,7 +453,7 @@
         ctx.beginPath(); ctx.arc(gx, gy, 2, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255,210,80," + (0.5 + 0.5 * Math.sin(pan.time * 3 + g)) + ")"; ctx.fill();
       }
-      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
       ctx.fillText("Sluice box" + (n > 1 ? " x" + n : ""), x + w / 2, y - 6);
     });
   }
@@ -465,7 +465,7 @@
       ctx.strokeStyle = "#4a3420"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(0, 18, 26, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
       ctx.restore();
-      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
       ctx.fillText("Rocker box", x + 30, y - 22);
     });
   }
@@ -480,7 +480,7 @@
       ctx.lineTo(x + 10 + Math.cos(swing - 0.6) * 26, y - 12 + Math.sin(swing - 0.6) * 26); ctx.stroke();
       ctx.fillStyle = "#8a8a8a";
       ctx.fillRect(x + 10 + Math.cos(swing - 0.6) * 26 - 4, y - 12 + Math.sin(swing - 0.6) * 26 - 2, 9, 6);
-      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
       ctx.fillText("Hired hand", x + 10, y - 40);
     });
   }
@@ -494,7 +494,7 @@
         ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(190,230,245," + (1 - t * 0.5) + ")"; ctx.fill();
       }
-      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
       ctx.fillText("Hydraulic sluice", x + 40, y - 20);
     });
   }
@@ -512,7 +512,7 @@
         ctx.fillRect(Math.cos(a) * r - 4, Math.sin(a) * r - 4, 8, 8);
       }
       ctx.restore();
-      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
       ctx.fillText("Water wheel", cx, cy - r - 8);
     });
   }

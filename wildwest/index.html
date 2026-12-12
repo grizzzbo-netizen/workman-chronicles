@@ -70,6 +70,9 @@
     .game-box.pseudo-full canvas, .game-box:fullscreen canvas { max-height:56vh; }
     .game-box.pseudo-full .game-help, .game-box:fullscreen .game-help { display:none; }
   }
+  .scene-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:10px 0 0; }
+  .scene-wrap canvas { display:block; margin:0 auto; }
+  @media (max-width:520px) { #pan-scene { width:600px; max-width:none; height:auto; } }
   .game-box canvas { display:block; max-width:100%; height:auto; margin:10px auto; background:#1d1408; border-radius:8px; border:1px solid #6b4a1f; touch-action:none; }
   .sign-clue { font-style:italic; font-size:1.1rem; line-height:1.55; min-height:4.5em; margin:10px 0; }
   .sign-photo { display:block; margin:0 auto; max-width:100%; max-height:300px; height:auto; border:2px solid #c9a24a; border-radius:6px; }
@@ -214,7 +217,7 @@
       <button class="wood game-full" type="button" data-full="game-pan">Full screen</button>
       <p class="game-help">Tap the pan to wash dust from the creek gravel. Buy tools to wash more gold for you, and work your claim up the Klondike. Save enough dust to buy the claim at Dawson.</p>
       <p id="pan-stage" class="game-meta"></p>
-      <canvas id="pan-scene" width="640" height="200"></canvas>
+      <div class="scene-wrap"><canvas id="pan-scene" width="640" height="200"></canvas></div>
       <canvas id="pan-canvas" width="320" height="320"></canvas>
       <p id="pan-stats" class="game-meta"></p>
       <div class="pan-progress"><div id="pan-bar"></div></div>
