@@ -150,7 +150,7 @@
     { id: "hydro",  name: "Hydraulic sluice", kind: "auto",  val: 120,   base: 40000,  growth: 1.20, note: "+120 dust per second" },
     { id: "wheel",  name: "Water wheel",      kind: "auto",  val: 600,   base: 250000, growth: 1.20, note: "+600 dust per second" }
   ];
-  var pan = { running: true, bgName: null, time: 0, ripples: [], toasts: [], drips: [], tilt: 0, tiltV: 0, dripAcc: 0, lastStage: null, dust: 0, total: 0, washes: 0, lv: {}, won: false,
+  var pan = { running: true, popAt: {}, bgName: null, time: 0, ripples: [], toasts: [], drips: [], tilt: 0, tiltV: 0, dripAcc: 0, lastStage: null, dust: 0, total: 0, washes: 0, lv: {}, won: false,
               floaters: [], sparks: [], saveT: 0, textT: 0, shopBuilt: false };
 
   function panLevel(u) { return pan.lv[u.id] || 0; }
@@ -176,6 +176,7 @@
     return n.toLocaleString("en-US");
   }
   function panSave() {
+    var best = getBest("wwPanBest"); if (pan.total > best) setBest("wwPanBest", Math.floor(pan.total));
     try { localStorage.setItem(PAN_SAVE, JSON.stringify({ dust: pan.dust, total: pan.total, washes: pan.washes, lv: pan.lv, won: pan.won })); } catch (e) { /* private mode */ }
   }
   function panLoad() {
@@ -211,6 +212,7 @@
     if (pan.dust < c) return;
     pan.dust -= c;
     pan.lv[u.id] = panLevel(u) + 1;
+    pan.popAt[u.id] = pan.time;
     panToast("Bought " + u.name + " (level " + panLevel(u) + ")", false);
     for (var k = 0; k < 16; k++) {
       pan.sparks.push({ x: 160, y: 160, vx: rnd(-120, 120), vy: rnd(-160, 30), t: 0, r: rnd(2, 3), c: "rgba(255,215,90,A)" });
@@ -240,7 +242,7 @@
       $("game-pan").style.backgroundSize = "cover";
       $("game-pan").style.backgroundPosition = "center";
     }
-    $("pan-stats").textContent = "Dust: " + fmt(pan.dust) + "   |   Per wash: " + panWashValue() +
+    $("pan-stats").textContent = "Score: " + fmt(pan.total) + "   |   Best: " + fmt(Math.max(getBest("wwPanBest"), pan.total)) + "   |   Dust: " + fmt(pan.dust) + "   |   Per wash: " + panWashValue() +
       "   |   Per second: " + panAutoRate() + "   |   Washes: " + fmt(pan.washes);
     var pct = Math.min(100, (pan.total / PAN_GOAL) * 100);
     $("pan-bar").style.width = pct.toFixed(2) + "%";
@@ -417,6 +419,125 @@
       ctx.globalAlpha = 1;
     });
   }
+  /* ---------- Equipment scene (sluice, rocker box, hand, hydraulic sluice, wheel) ---------- */
+  function panLv(id) { return pan.lv[id] || 0; }
+  function popScale(id) {
+    var at = pan.popAt[id];
+    if (at === undefined) return 1;
+    var t = Math.min(1, (pan.time - at) / 0.5);
+    return 1 + (t < 1 ? Math.sin(t * Math.PI) * 0.12 : 0);
+  }
+  function withPop(ctx, id, ax, ay, fn) {
+    var s = popScale(id);
+    ctx.save(); ctx.translate(ax, ay); ctx.scale(s, s); ctx.translate(-ax, -ay);
+    fn(); ctx.restore();
+  }
+  function drawSluice(ctx, x, y, w, n) {
+    withPop(ctx, "sluice", x + w / 2, y + 12, function () {
+      ctx.fillStyle = "#5e4223"; ctx.fillRect(x, y + 20, 8, 22); ctx.fillRect(x + w - 8, y + 20, 8, 22);
+      ctx.fillStyle = "#7a5a33"; ctx.fillRect(x, y, w, 22);
+      ctx.fillStyle = "#4a3420";
+      for (var i = 8; i < w; i += 18) ctx.fillRect(x + i, y + 4, 4, 14);
+      ctx.save(); ctx.beginPath(); ctx.rect(x + 2, y + 2, w - 4, 18); ctx.clip();
+      var wat = ctx.createLinearGradient(0, y, 0, y + 22);
+      wat.addColorStop(0, "#7fb6c8"); wat.addColorStop(1, "#2d5a6a");
+      ctx.fillStyle = wat; ctx.fillRect(x + 2, y + 4, w - 4, 16);
+      ctx.fillStyle = "rgba(230,250,255,.55)";
+      for (var k = 0; k < w; k += 14) {
+        var sx = x + ((k + pan.time * 70) % w);
+        ctx.fillRect(sx, y + 8 + (k % 3) * 3, 9, 2);
+      }
+      ctx.restore();
+      for (var g = 0; g < 4; g++) {
+        var gx = x + 26 + g * 44, gy = y + 14;
+        ctx.beginPath(); ctx.arc(gx, gy, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,210,80," + (0.5 + 0.5 * Math.sin(pan.time * 3 + g)) + ")"; ctx.fill();
+      }
+      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.fillText("Sluice box" + (n > 1 ? " x" + n : ""), x + w / 2, y - 6);
+    });
+  }
+  function drawRocker(ctx, x, y) {
+    withPop(ctx, "rocker", x + 30, y, function () {
+      ctx.save(); ctx.translate(x + 30, y + 16); ctx.rotate(Math.sin(pan.time * 3) * 0.12);
+      ctx.fillStyle = "#6e4c2a"; ctx.fillRect(-30, -12, 60, 24);
+      ctx.fillStyle = "#4a3420"; ctx.fillRect(-26, -8, 52, 4);
+      ctx.strokeStyle = "#4a3420"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 18, 26, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.restore();
+      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.fillText("Rocker box", x + 30, y - 22);
+    });
+  }
+  function drawHand(ctx, x, y) {
+    withPop(ctx, "hand", x + 10, y, function () {
+      var swing = Math.sin(pan.time * 2.6) * 0.5;
+      ctx.fillStyle = "#c69a72"; ctx.beginPath(); ctx.arc(x + 10, y - 22, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6a3e1e"; ctx.beginPath(); ctx.arc(x + 10, y - 26, 6, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#4b5a6a"; ctx.fillRect(x + 4, y - 16, 12, 22);
+      ctx.strokeStyle = "#3a2a1a"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x + 10, y - 12);
+      ctx.lineTo(x + 10 + Math.cos(swing - 0.6) * 26, y - 12 + Math.sin(swing - 0.6) * 26); ctx.stroke();
+      ctx.fillStyle = "#8a8a8a";
+      ctx.fillRect(x + 10 + Math.cos(swing - 0.6) * 26 - 4, y - 12 + Math.sin(swing - 0.6) * 26 - 2, 9, 6);
+      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.fillText("Hired hand", x + 10, y - 40);
+    });
+  }
+  function drawHydro(ctx, x, y) {
+    withPop(ctx, "hydro", x + 40, y, function () {
+      ctx.fillStyle = "#5c5c5a"; ctx.fillRect(x, y - 8, 64, 10);
+      ctx.fillStyle = "#8a8a88"; ctx.fillRect(x + 56, y - 12, 12, 18);
+      for (var k = 0; k < 14; k++) {
+        var t = (pan.time * 1.6 + k / 14) % 1;
+        var px = x + 68 + t * 46, py = y + 6 + t * t * 70;
+        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(190,230,245," + (1 - t * 0.5) + ")"; ctx.fill();
+      }
+      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.fillText("Hydraulic sluice", x + 40, y - 20);
+    });
+  }
+  function drawWheel(ctx, cx, cy, r) {
+    withPop(ctx, "wheel", cx, cy, function () {
+      ctx.fillStyle = "#4a3420";
+      ctx.fillRect(cx - r - 6, cy + r - 4, 6, 26); ctx.fillRect(cx + r, cy + r - 4, 6, 26);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(pan.time * 1.1);
+      ctx.strokeStyle = "#8a6a40"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.stroke();
+        ctx.fillStyle = "#6a4c2a";
+        ctx.fillRect(Math.cos(a) * r - 4, Math.sin(a) * r - 4, 8, 8);
+      }
+      ctx.restore();
+      ctx.font = "11px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#f3d78a";
+      ctx.fillText("Water wheel", cx, cy - r - 8);
+    });
+  }
+  function panDrawScene() {
+    var c = $("pan-scene");
+    if (!c) return;
+    var ctx = c.getContext("2d"), W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#2a1c10"; ctx.fillRect(0, H - 34, W, 34);
+    ctx.fillStyle = "#2b4a58"; ctx.fillRect(0, H - 24, W, 14);
+    for (var x = 0; x < W; x += 22) {
+      var sx = (x + pan.time * 40) % W;
+      ctx.fillStyle = "rgba(190,230,240,.35)"; ctx.fillRect(sx, H - 18 + (x % 3) * 3, 10, 2);
+    }
+    if (panLv("sluice") > 0) drawSluice(ctx, 20, 88, 200, panLv("sluice"));
+    if (panLv("rocker") > 0) drawRocker(ctx, 250, 118);
+    if (panLv("hand") > 0) drawHand(ctx, 330, 128);
+    if (panLv("hydro") > 0) drawHydro(ctx, 380, 88);
+    if (panLv("wheel") > 0) drawWheel(ctx, 548, 96, 40);
+    if (!PAN_UPGRADES.some(function (u) { return panLv(u.id) > 0; })) {
+      ctx.font = "13px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#c9b68a";
+      ctx.fillText("Buy tools below to set up your claim.", W / 2, 60);
+    }
+  }
+
   pan.frame = function (dt) {
     pan.time += dt;
     var st = panStage();
@@ -455,6 +576,7 @@
     pan.toasts = pan.toasts.filter(function (tt) { return tt.t < 2.6; });
     checkWin();
     panDraw();
+    panDrawScene();
     pan.textT += dt;
     if (pan.textT >= 0.2) { pan.textT = 0; panUpdateText(); }
     pan.saveT += dt;
@@ -693,6 +815,7 @@
     $("pan-canvas").addEventListener("pointerdown", function (e) { e.preventDefault(); panWash(e); });
     $("pan-reset").addEventListener("click", function () {
       if (!window.confirm("Start the claim over from Bonanza Creek? Your dust and tools will be lost.")) return;
+      panSave();
       pan.dust = 0; pan.total = 0; pan.washes = 0; pan.lv = {}; pan.won = false;
       pan.floaters = []; pan.sparks = []; pan.ripples = []; panSave(); panUpdateText();
     });
