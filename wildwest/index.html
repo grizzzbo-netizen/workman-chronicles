@@ -58,6 +58,18 @@
   .pan-buy span { color:#c9b68a; font-size:.82rem; }
   .pan-buy:disabled { opacity:.45; cursor:not-allowed; }
   .pan-buy:not(:disabled):hover { border-color:#c99a2e; }
+  .game-full { font-size:.9rem; padding:6px 14px; margin:0 0 10px; }
+  .rotate-hint { display:none; margin:0 0 10px; padding:8px 12px; border:1px solid #b8893b; border-radius:8px; background:rgba(43,26,10,.85); color:#f3d78a; }
+  @media (orientation: portrait) and (max-width: 900px) { #game-run .rotate-hint { display:block; } }
+  .game-box.pseudo-full, .game-box:fullscreen { position:fixed; inset:0; z-index:300; max-width:none; width:100%; height:100%; margin:0; border:0; border-radius:0; overflow:auto; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; background-color:#1d1408; }
+  .game-box.pseudo-full canvas, .game-box:fullscreen canvas { width:auto; height:auto; max-width:100%; max-height:62vh; margin:8px auto; }
+  .game-box.pseudo-full #run-canvas, .game-box:fullscreen #run-canvas { width:100%; max-height:70vh; }
+  .game-box.pseudo-full .game-help, .game-box:fullscreen .game-help { text-align:center; }
+  .game-box.pseudo-full .pan-shop, .game-box:fullscreen .pan-shop { width:100%; }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .game-box.pseudo-full canvas, .game-box:fullscreen canvas { max-height:56vh; }
+    .game-box.pseudo-full .game-help, .game-box:fullscreen .game-help { display:none; }
+  }
   .game-box canvas { display:block; max-width:100%; height:auto; margin:10px auto; background:#1d1408; border-radius:8px; border:1px solid #6b4a1f; touch-action:none; }
   .sign-clue { font-style:italic; font-size:1.1rem; line-height:1.55; min-height:4.5em; margin:10px 0; }
   .sign-photo { display:block; margin:0 auto; max-width:100%; max-height:300px; height:auto; border:2px solid #c9a24a; border-radius:6px; }
@@ -170,6 +182,10 @@
     <figure class="art"><button class="art-open" type="button" data-full="images/artwork/midday-alt.jpg" aria-label="View full screen: Wild West background, midday (option)"><img src="images/artwork/midday-alt.jpg" alt="Wild West background, midday (option)" loading="lazy"></button><figcaption>Wild West background, midday (option)</figcaption></figure>
     <figure class="art"><button class="art-open" type="button" data-full="images/artwork/cover-home-again-alt.jpg" aria-label="View full screen: Cover: Home Again (option)"><img src="images/artwork/cover-home-again-alt.jpg" alt="Cover: Home Again (option)" loading="lazy"></button><figcaption>Cover: Home Again (option)</figcaption></figure>
     <figure class="art"><button class="art-open" type="button" data-full="images/artwork/cover-trappers-son-alt.jpg" aria-label="View full screen: Cover: The Trapper&#x27;s Son (option)"><img src="images/artwork/cover-trappers-son-alt.jpg" alt="Cover: The Trapper&#x27;s Son (option)" loading="lazy"></button><figcaption>Cover: The Trapper&#x27;s Son (option)</figcaption></figure>
+    <figure class="art"><button class="art-open" type="button" data-full="images/games/bg-pan-bonanza.jpg" aria-label="View full screen: Game backdrop: Bonanza Creek"><img src="images/games/bg-pan-bonanza.jpg" alt="Game backdrop: Bonanza Creek" loading="lazy"></button><figcaption>Game backdrop: Bonanza Creek</figcaption></figure>
+    <figure class="art"><button class="art-open" type="button" data-full="images/games/bg-pan-eldorado.jpg" aria-label="View full screen: Game backdrop: Eldorado Creek"><img src="images/games/bg-pan-eldorado.jpg" alt="Game backdrop: Eldorado Creek" loading="lazy"></button><figcaption>Game backdrop: Eldorado Creek</figcaption></figure>
+    <figure class="art"><button class="art-open" type="button" data-full="images/games/bg-pan-dominion.jpg" aria-label="View full screen: Game backdrop: Dominion Creek"><img src="images/games/bg-pan-dominion.jpg" alt="Game backdrop: Dominion Creek" loading="lazy"></button><figcaption>Game backdrop: Dominion Creek</figcaption></figure>
+    <figure class="art"><button class="art-open" type="button" data-full="images/games/bg-pan-dawson.jpg" aria-label="View full screen: Game backdrop: Dawson City"><img src="images/games/bg-pan-dawson.jpg" alt="Game backdrop: Dawson City" loading="lazy"></button><figcaption>Game backdrop: Dawson City</figcaption></figure>
   </div>
   </section>
   <section class="panel" id="panel-games" hidden>
@@ -185,6 +201,7 @@
     </div>
     <div class="game-box" id="game-sign" hidden>
       <h3>Read the Sign</h3>
+      <button class="wood game-full" type="button" data-full="game-sign">Full screen</button>
       <p class="game-help">Teal'c reads the tracks along the creek. Name the animal that left each sign.</p>
       <p id="sign-progress" class="game-meta">Press Start to begin.</p>
       <p id="sign-clue" class="sign-clue"></p>
@@ -194,6 +211,7 @@
     </div>
     <div class="game-box" id="game-pan" hidden>
       <h3>Gold Pan</h3>
+      <button class="wood game-full" type="button" data-full="game-pan">Full screen</button>
       <p class="game-help">Tap the pan to wash dust from the creek gravel. Buy tools to wash more gold for you, and work your claim up the Klondike. Save enough dust to buy the claim at Dawson.</p>
       <p id="pan-stage" class="game-meta"></p>
       <canvas id="pan-canvas" width="320" height="320"></canvas>
@@ -205,7 +223,9 @@
     </div>
     <div class="game-box" id="game-run" hidden>
       <h3>Trapline Run</h3>
+      <button class="wood game-full" type="button" data-full="game-run">Full screen</button>
       <p class="game-help">Run the trapline. Tap or press Space to jump over rocks and logs, and grab the pelts in the air.</p>
+      <p class="rotate-hint">Turn your phone sideways for a wider view of the trapline.</p>
       <p id="run-meta" class="game-meta">Press Start run to begin.</p>
       <canvas id="run-canvas" width="640" height="240"></canvas>
       <button class="wood game-start" id="run-start" type="button">Start run</button>

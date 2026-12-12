@@ -150,7 +150,7 @@
     { id: "hydro",  name: "Hydraulic sluice", kind: "auto",  val: 120,   base: 40000,  growth: 1.20, note: "+120 dust per second" },
     { id: "wheel",  name: "Water wheel",      kind: "auto",  val: 600,   base: 250000, growth: 1.20, note: "+600 dust per second" }
   ];
-  var pan = { running: true, bgName: null, dust: 0, total: 0, washes: 0, lv: {}, won: false,
+  var pan = { running: true, bgName: null, time: 0, ripples: [], dust: 0, total: 0, washes: 0, lv: {}, won: false,
               floaters: [], sparks: [], saveT: 0, textT: 0, shopBuilt: false };
 
   function panLevel(u) { return pan.lv[u.id] || 0; }
@@ -190,8 +190,11 @@
     var v = panWashValue();
     pan.dust += v; pan.total += v; pan.washes++;
     pan.floaters.push({ x: x, y: y, t: 0, text: "+" + v });
-    for (var i = 0; i < 8; i++) {
-      pan.sparks.push({ x: x, y: y, vx: rnd(-90, 90), vy: rnd(-140, -40), t: 0 });
+    pan.ripples.push({ x: x, y: y, t: 0 });
+    for (var i = 0; i < 10; i++) {
+      var water = i % 3 !== 0;
+      pan.sparks.push({ x: x, y: y, vx: rnd(-110, 110), vy: rnd(-170, -50), t: 0, r: water ? rnd(1.2, 2) : rnd(1.5, 3),
+        c: water ? "rgba(190,225,240,A)" : "rgba(110,90,62,A)" });
     }
     checkWin();
   }
@@ -228,7 +231,7 @@
     if (pan.bgName !== st.bg) {
       pan.bgName = st.bg;
       $("game-pan").style.backgroundImage =
-        "linear-gradient(rgba(20,13,6,.35),rgba(20,13,6,.6)), url(\"images/games/" + st.bg + "\")";
+        "linear-gradient(rgba(20,13,6,.35),rgba(20,13,6,.6)), url('images/games/" + st.bg + "')";
       $("game-pan").style.backgroundSize = "cover";
       $("game-pan").style.backgroundPosition = "center";
     }
@@ -246,29 +249,88 @@
       b.disabled = pan.dust < c;
     });
   }
+  var PAN_GRAVEL = null, PAN_FLECKS = null;
+  function panPrepare() {
+    if (PAN_GRAVEL) return;
+    var seed = 11;
+    function rr() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var palette = ["#6f655a", "#8a7e6d", "#4f4740", "#a39378", "#5c5148", "#b8a88a", "#3e3731", "#978a74"];
+    PAN_GRAVEL = [];
+    for (var i = 0; i < 420; i++) {
+      var a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 118;
+      PAN_GRAVEL.push({ x: 160 + Math.cos(a) * d, y: 160 + Math.sin(a) * d,
+        r: 1.2 + rr() * 3.2, rot: rr() * Math.PI, c: palette[Math.floor(rr() * palette.length)] });
+    }
+    PAN_FLECKS = [];
+    for (var j = 0; j < 30; j++) {
+      var b = rr() * Math.PI * 2, e = Math.sqrt(rr()) * 100;
+      PAN_FLECKS.push({ x: 160 + Math.cos(b) * e, y: 160 + Math.sin(b) * e,
+        ph: rr() * 6.28, sp: 1.5 + rr() * 2.5, s: 1.6 + rr() * 1.8 });
+    }
+  }
   function panDraw() {
     var c = $("pan-canvas"), ctx = c.getContext("2d");
+    panPrepare();
     ctx.clearRect(0, 0, c.width, c.height);
+    // table
     ctx.fillStyle = "#1d1408"; ctx.fillRect(0, 0, c.width, c.height);
-    // the pan
-    ctx.beginPath(); ctx.arc(160, 160, 140, 0, Math.PI * 2);
-    ctx.fillStyle = "#3a3a3a"; ctx.fill();
-    ctx.beginPath(); ctx.arc(160, 160, 128, 0, Math.PI * 2);
-    ctx.fillStyle = "#2a2622"; ctx.fill();
-    ctx.lineWidth = 6; ctx.strokeStyle = "#8a8a8a"; ctx.stroke();
-    // gravel (fixed pattern from the stage name length, so it stays put)
-    var seed = 7;
-    function rr() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    for (var i = 0; i < 90; i++) {
-      var a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 118;
-      ctx.beginPath(); ctx.arc(160 + Math.cos(a) * d, 160 + Math.sin(a) * d, 1.5 + rr() * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(120,110,100," + (0.4 + rr() * 0.4) + ")"; ctx.fill();
-    }
-    // sparks and floating numbers
-    pan.sparks.forEach(function (s) {
-      ctx.beginPath(); ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,215,90," + Math.max(0, 1 - s.t) + ")"; ctx.fill();
+    // steel pan: brushed rim with a light edge and a dark side
+    var steel = ctx.createLinearGradient(30, 20, 290, 300);
+    steel.addColorStop(0, "#e4e4e0"); steel.addColorStop(0.35, "#8b8b88");
+    steel.addColorStop(0.6, "#4b4b49"); steel.addColorStop(1, "#b5b5b1");
+    ctx.beginPath(); ctx.arc(160, 160, 150, 0, Math.PI * 2); ctx.fillStyle = steel; ctx.fill();
+    ctx.beginPath(); ctx.arc(160, 160, 142, 0, Math.PI * 2);
+    ctx.fillStyle = "#3c3c3a"; ctx.fill();
+    // inner pan: wet, darker toward the rim
+    ctx.save();
+    ctx.beginPath(); ctx.arc(160, 160, 132, 0, Math.PI * 2); ctx.clip();
+    var wet = ctx.createRadialGradient(150, 140, 16, 160, 160, 132);
+    wet.addColorStop(0, "#5a4b3a"); wet.addColorStop(0.65, "#33291f"); wet.addColorStop(1, "#17120c");
+    ctx.fillStyle = wet; ctx.fillRect(0, 0, 320, 320);
+    // gravel: each grain has a shadow, a body, and a highlight
+    PAN_GRAVEL.forEach(function (g) {
+      ctx.beginPath(); ctx.arc(g.x + 1, g.y + 1.4, g.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(g.x, g.y, g.r * 1.25, g.r * 0.85, g.rot, 0, Math.PI * 2);
+      ctx.fillStyle = g.c; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(g.x - g.r * 0.25, g.y - g.r * 0.3, g.r * 0.5, g.r * 0.3, g.rot, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,250,235,.12)"; ctx.fill();
     });
+    // wet sheen moving slowly across the water
+    var sx = 60 + Math.sin(pan.time * 0.4) * 60;
+    var sheen = ctx.createLinearGradient(sx - 90, 40, sx + 90, 280);
+    sheen.addColorStop(0, "rgba(200,230,240,0)");
+    sheen.addColorStop(0.5, "rgba(200,230,240,.13)");
+    sheen.addColorStop(1, "rgba(200,230,240,0)");
+    ctx.fillStyle = sheen; ctx.fillRect(0, 0, 320, 320);
+    // gold flecks, glinting now and then
+    PAN_FLECKS.forEach(function (f) {
+      var tw = 0.5 + 0.5 * Math.sin(pan.time * f.sp + f.ph);
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.s, 0, Math.PI * 2);
+      ctx.fillStyle = "#b8862a"; ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x - f.s * 0.3, f.y - f.s * 0.3, f.s * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,236,150," + (0.55 + tw * 0.45) + ")"; ctx.fill();
+      if (tw > 0.94) {
+        ctx.strokeStyle = "rgba(255,255,230,.9)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(f.x - 5, f.y); ctx.lineTo(f.x + 5, f.y);
+        ctx.moveTo(f.x, f.y - 5); ctx.lineTo(f.x, f.y + 5); ctx.stroke();
+      }
+    });
+    // ripples from each wash
+    pan.ripples.forEach(function (r) {
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.t * 110, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(200,228,240," + (0.5 * (1 - r.t)) + ")"; ctx.lineWidth = 2; ctx.stroke();
+    });
+    // splashes: muddy grit and water droplets
+    pan.sparks.forEach(function (s) {
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.c.replace("A", (1 - s.t / 0.9).toFixed(2)); ctx.fill();
+    });
+    ctx.restore();
+    // rim highlight
+    ctx.beginPath(); ctx.arc(160, 160, 140, Math.PI * 1.1, Math.PI * 1.6);
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 3; ctx.stroke();
+    // floating amounts
     pan.floaters.forEach(function (f) {
       ctx.globalAlpha = Math.max(0, 1 - f.t);
       ctx.font = (f.big ? "bold 26px" : "bold 18px") + " Georgia, serif";
@@ -279,10 +341,13 @@
     });
   }
   pan.frame = function (dt) {
+    pan.time += dt;
     var auto = panAutoRate() * dt;
     pan.dust += auto; pan.total += auto;
-    pan.sparks.forEach(function (s) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt; });
-    pan.sparks = pan.sparks.filter(function (s) { return s.t < 0.8; });
+    pan.sparks.forEach(function (s) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; });
+    pan.sparks = pan.sparks.filter(function (s) { return s.t < 0.9; });
+    pan.ripples.forEach(function (r) { r.t += dt; });
+    pan.ripples = pan.ripples.filter(function (r) { return r.t < 1; });
     pan.floaters.forEach(function (f) { f.t += dt; });
     pan.floaters = pan.floaters.filter(function (f) { return f.t < 1.0; });
     checkWin();
@@ -447,6 +512,61 @@
     runDraw();
   };
 
+  /* ---------- Full screen (all games) ---------- */
+  function fsTarget(id) { return document.getElementById(id); }
+  function isFull(el) { return el.classList.contains("pseudo-full") || document.fullscreenElement === el; }
+  function setFullLabels() {
+    document.querySelectorAll(".game-full").forEach(function (b) {
+      var el = fsTarget(b.dataset.full);
+      b.textContent = el && isFull(el) ? "Exit full screen" : "Full screen";
+    });
+  }
+  function exitFull(el) {
+    el.classList.remove("pseudo-full");
+    document.body.style.overflow = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    setFullLabels();
+  }
+  function toggleFull(id) {
+    var el = fsTarget(id);
+    if (!el) return;
+    if (isFull(el)) { exitFull(el); return; }
+    var useNative = document.fullscreenEnabled && el.requestFullscreen;
+    if (useNative) {
+      el.requestFullscreen().then(function () {
+        if (id === "game-run" && screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(function () { /* not supported here */ });
+        }
+        setFullLabels();
+      }).catch(function () { pseudoFull(el); });
+    } else {
+      pseudoFull(el);
+    }
+  }
+  function pseudoFull(el) {
+    el.classList.add("pseudo-full");
+    document.body.style.overflow = "hidden";
+    setFullLabels();
+    window.scrollTo(0, 0);
+  }
+  function wireFullScreen() {
+    document.querySelectorAll(".game-full").forEach(function (b) {
+      b.addEventListener("click", function () { toggleFull(b.dataset.full); });
+    });
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement) {
+        document.querySelectorAll(".game-box").forEach(function (el) { el.classList.remove("pseudo-full"); });
+        if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) { /* ignore */ } }
+      }
+      document.body.style.overflow = "";
+      setFullLabels();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".game-box.pseudo-full").forEach(function (el) { exitFull(el); });
+    });
+  }
+
   /* ---------- Menu, input, and wiring ---------- */
   var games = { sign: sign, pan: pan, run: run };
   var boxes = { sign: "game-sign", pan: "game-pan", run: "game-run" };
@@ -471,7 +591,7 @@
     $("pan-reset").addEventListener("click", function () {
       if (!window.confirm("Start the claim over from Bonanza Creek? Your dust and tools will be lost.")) return;
       pan.dust = 0; pan.total = 0; pan.washes = 0; pan.lv = {}; pan.won = false;
-      pan.floaters = []; pan.sparks = []; panSave(); panUpdateText();
+      pan.floaters = []; pan.sparks = []; pan.ripples = []; panSave(); panUpdateText();
     });
     panLoad();
     panUpdateText();
@@ -483,6 +603,7 @@
       if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); runJump(); }
     });
 
+    wireFullScreen();
     panDraw();
     runDraw();
   }
