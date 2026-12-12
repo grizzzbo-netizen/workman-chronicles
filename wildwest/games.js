@@ -549,6 +549,9 @@
     if (st.name !== pan.lastStage) {
       pan.lastStage = st.name;
       panToast("Now working: " + st.name, true);
+      $("loc-title").textContent = "New location: " + st.name;
+      $("loc-text").textContent = "Your claim moves on to " + st.name + ". The scenery changes around you.";
+      $("location-note").hidden = false;
       pan.sparks = [];
       for (var k = 0; k < 24; k++) {
         pan.sparks.push({ x: 160, y: 160, vx: rnd(-150, 150), vy: rnd(-180, 40), t: 0, r: rnd(2, 3.4), c: "rgba(255,215,90,A)" });
@@ -818,6 +821,7 @@
     $("sign-start").addEventListener("click", signStart);
     $("pan-canvas").addEventListener("pointerdown", function (e) { e.preventDefault(); panWash(e); });
     $("claim-ok").addEventListener("click", function () { $("claim-note").hidden = true; });
+    $("loc-ok").addEventListener("click", function () { $("location-note").hidden = true; });
     $("pan-reset").addEventListener("click", function () {
       if (!window.confirm("Start the claim over from Bonanza Creek? Your dust and tools will be lost.")) return;
       panSave();
