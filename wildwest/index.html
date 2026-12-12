@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wild West Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:#f6ead0; font-family:Marcellus, Georgia, serif;
+    background:#2b2116 url("../images/front-bg.jpg") 0% 50% / cover no-repeat fixed;
+    display:flex; flex-direction:column; align-items:center; padding:24px 16px;
+  }
+  nav a.back {
+    align-self:flex-start; color:#e9c46a; text-decoration:none; font-size:.9rem; letter-spacing:.12em;
+    background:rgba(20,13,6,.85); border:1px solid #b8893b; border-radius:8px; padding:8px 14px;
+  }
+  h1 { font-family:Rye, Georgia, serif; font-weight:400; color:#e9c46a; font-size:clamp(2rem,6vw,3.8rem);
+       text-align:center; text-shadow:0 3px 0 #3b2a10, 0 6px 18px rgba(0,0,0,.6); margin:32px 0 6px; }
+  .tag { margin:0 0 28px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,.7); }
+  .books { width:100%; max-width:900px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .book {
+    background:linear-gradient(180deg, rgba(38,26,12,.88), rgba(20,13,6,.92));
+    border:2px solid #b8893b; border-radius:14px; padding:20px; box-shadow:0 10px 26px rgba(0,0,0,.5);
+  }
+  .book h2 { font-family:Rye, Georgia, serif; font-weight:400; color:#e9c46a; font-size:1.3rem; margin:0 0 8px; }
+  .book p { margin:0; line-height:1.5; opacity:.92; }
+  .soon { display:inline-block; margin-top:12px; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#e9c46a; }
+</style>
+</head>
+<body>
+  <nav><a class="back" href="../index.html">&larr; All series</a></nav>
+  <h1>The Wild West Series</h1>
+  <p class="tag">Trapping &middot; Hunting &middot; Gold Fever</p>
+  <section class="books">
+    <article class="book">
+      <h2>Home Again</h2>
+      <span class="soon">Coming soon</span>
+    </article>
+    <article class="book">
+      <h2>The Trapper's Son</h2>
+      <span class="soon">Coming soon</span>
+    </article>
+  </section>
+</body>
+</html>

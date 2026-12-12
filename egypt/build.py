@@ -566,7 +566,7 @@ def _page_raw(title, body, active="", scene=None, extra_css="", extra_html=""):
   <p>{SITE_TAGLINE}</p>
   {make_frieze()}
 </header>
-<nav><a href="{'../' if active=='story' else ''}index.html">Home</a></nav>
+<nav><a href="{'../../' if active=='story' else '../'}index.html">Home</a></nav>
 <main>
 {body}
 </main>
