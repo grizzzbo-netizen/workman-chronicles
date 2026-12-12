@@ -150,7 +150,7 @@
     { id: "hydro",  name: "Hydraulic sluice", kind: "auto",  val: 120,   base: 40000,  growth: 1.20, note: "+120 dust per second" },
     { id: "wheel",  name: "Water wheel",      kind: "auto",  val: 600,   base: 250000, growth: 1.20, note: "+600 dust per second" }
   ];
-  var pan = { running: true, bgName: null, time: 0, ripples: [], dust: 0, total: 0, washes: 0, lv: {}, won: false,
+  var pan = { running: true, bgName: null, time: 0, ripples: [], toasts: [], drips: [], tilt: 0, tiltV: 0, dripAcc: 0, lastStage: null, dust: 0, total: 0, washes: 0, lv: {}, won: false,
               floaters: [], sparks: [], saveT: 0, textT: 0, shopBuilt: false };
 
   function panLevel(u) { return pan.lv[u.id] || 0; }
@@ -191,6 +191,7 @@
     pan.dust += v; pan.total += v; pan.washes++;
     pan.floaters.push({ x: x, y: y, t: 0, text: "+" + v });
     pan.ripples.push({ x: x, y: y, t: 0 });
+    pan.tiltV += (Math.random() < 0.5 ? -1 : 1) * rnd(1.6, 2.6);
     for (var i = 0; i < 10; i++) {
       var water = i % 3 !== 0;
       pan.sparks.push({ x: x, y: y, vx: rnd(-110, 110), vy: rnd(-170, -50), t: 0, r: water ? rnd(1.2, 2) : rnd(1.5, 3),
@@ -210,6 +211,10 @@
     if (pan.dust < c) return;
     pan.dust -= c;
     pan.lv[u.id] = panLevel(u) + 1;
+    panToast("Bought " + u.name + " (level " + panLevel(u) + ")", false);
+    for (var k = 0; k < 16; k++) {
+      pan.sparks.push({ x: 160, y: 160, vx: rnd(-120, 120), vy: rnd(-160, 30), t: 0, r: rnd(2, 3), c: "rgba(255,215,90,A)" });
+    }
     panSave();
     panUpdateText();
   }
@@ -259,52 +264,97 @@
     for (var i = 0; i < 420; i++) {
       var a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 118;
       PAN_GRAVEL.push({ x: 160 + Math.cos(a) * d, y: 160 + Math.sin(a) * d,
-        r: 1.2 + rr() * 3.2, rot: rr() * Math.PI, c: palette[Math.floor(rr() * palette.length)] });
+        r: 1.2 + rr() * 3.2, rot: rr() * Math.PI, order: rr(),
+        c: palette[Math.floor(rr() * palette.length)] });
     }
     PAN_FLECKS = [];
-    for (var j = 0; j < 30; j++) {
+    for (var j = 0; j < 40; j++) {
       var b = rr() * Math.PI * 2, e = Math.sqrt(rr()) * 100;
       PAN_FLECKS.push({ x: 160 + Math.cos(b) * e, y: 160 + Math.sin(b) * e,
-        ph: rr() * 6.28, sp: 1.5 + rr() * 2.5, s: 1.6 + rr() * 1.8 });
+        ph: rr() * 6.28, sp: 1.5 + rr() * 2.5, s: 1.6 + rr() * 1.8, order: rr() });
     }
+  }
+  // share of the gravel already washed away (0 to 0.9), grows with total dust
+  function panWashedFrac() {
+    var f = Math.min(1, pan.total / PAN_GOAL);
+    return Math.min(0.9, Math.sqrt(f) * 0.9);
+  }
+  // how much gold has settled in the bottom of the pan (0 to 1)
+  function panPile() {
+    return Math.min(1, Math.sqrt(pan.total) / 900);
+  }
+  function panToast(text, big) {
+    pan.toasts.push({ text: text, t: 0, big: !!big });
   }
   function panDraw() {
     var c = $("pan-canvas"), ctx = c.getContext("2d");
     panPrepare();
+    var frac = panWashedFrac();
+    var stageIdx = 0;
+    PAN_STAGES.forEach(function (st, i) { if (pan.total >= st.at) stageIdx = i; });
     ctx.clearRect(0, 0, c.width, c.height);
-    // table
     ctx.fillStyle = "#1d1408"; ctx.fillRect(0, 0, c.width, c.height);
-    // steel pan: brushed rim with a light edge and a dark side
+
+    // progress ring toward the Dawson claim (drawn upright, outside the pan)
+    var prog = Math.min(1, pan.total / PAN_GOAL);
+    ctx.beginPath(); ctx.arc(160, 160, 157, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(60,40,20,.85)"; ctx.lineWidth = 5; ctx.stroke();
+    if (prog > 0) {
+      ctx.beginPath(); ctx.arc(160, 160, 157, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2);
+      var pg = ctx.createLinearGradient(0, 0, 320, 320);
+      pg.addColorStop(0, "#fff1b8"); pg.addColorStop(0.5, "#e0b048"); pg.addColorStop(1, "#b9801f");
+      ctx.strokeStyle = pg; ctx.lineWidth = 5; ctx.stroke();
+    }
+
+    // the pan tilts with each wash, then settles back
+    ctx.save();
+    ctx.translate(160, 160); ctx.rotate(pan.tilt); ctx.translate(-160, -160);
+
     var steel = ctx.createLinearGradient(30, 20, 290, 300);
     steel.addColorStop(0, "#e4e4e0"); steel.addColorStop(0.35, "#8b8b88");
     steel.addColorStop(0.6, "#4b4b49"); steel.addColorStop(1, "#b5b5b1");
     ctx.beginPath(); ctx.arc(160, 160, 150, 0, Math.PI * 2); ctx.fillStyle = steel; ctx.fill();
-    ctx.beginPath(); ctx.arc(160, 160, 142, 0, Math.PI * 2);
-    ctx.fillStyle = "#3c3c3a"; ctx.fill();
-    // inner pan: wet, darker toward the rim
+    ctx.beginPath(); ctx.arc(160, 160, 142, 0, Math.PI * 2); ctx.fillStyle = "#3c3c3a"; ctx.fill();
+
     ctx.save();
     ctx.beginPath(); ctx.arc(160, 160, 132, 0, Math.PI * 2); ctx.clip();
     var wet = ctx.createRadialGradient(150, 140, 16, 160, 160, 132);
     wet.addColorStop(0, "#5a4b3a"); wet.addColorStop(0.65, "#33291f"); wet.addColorStop(1, "#17120c");
     ctx.fillStyle = wet; ctx.fillRect(0, 0, 320, 320);
-    // gravel: each grain has a shadow, a body, and a highlight
+
+    // gravel: grains wash away as progress grows
     PAN_GRAVEL.forEach(function (g) {
-      ctx.beginPath(); ctx.arc(g.x + 1, g.y + 1.4, g.r, 0, Math.PI * 2);
+      if (g.order < frac) return;
+      ctx.beginPath(); ctx.ellipse(g.x + 1, g.y + 1.4, g.r * 1.25, g.r * 0.85, g.rot, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fill();
       ctx.beginPath(); ctx.ellipse(g.x, g.y, g.r * 1.25, g.r * 0.85, g.rot, 0, Math.PI * 2);
       ctx.fillStyle = g.c; ctx.fill();
       ctx.beginPath(); ctx.ellipse(g.x - g.r * 0.25, g.y - g.r * 0.3, g.r * 0.5, g.r * 0.3, g.rot, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(255,250,235,.12)"; ctx.fill();
     });
-    // wet sheen moving slowly across the water
+
+    // gold settling in the bottom of the pan
+    var pile = panPile();
+    if (pile > 0.01) {
+      var px = 160, py = 214, rx = 22 + pile * 100, ry = 7 + pile * 20;
+      var gg = ctx.createRadialGradient(px - rx * 0.3, py - ry * 0.5, 2, px, py, rx);
+      gg.addColorStop(0, "#fff0a0"); gg.addColorStop(0.4, "#e4b444"); gg.addColorStop(1, "#8a5f14");
+      ctx.beginPath(); ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = gg; ctx.globalAlpha = 0.55 + pile * 0.45; ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    // wet sheen
     var sx = 60 + Math.sin(pan.time * 0.4) * 60;
     var sheen = ctx.createLinearGradient(sx - 90, 40, sx + 90, 280);
     sheen.addColorStop(0, "rgba(200,230,240,0)");
     sheen.addColorStop(0.5, "rgba(200,230,240,.13)");
     sheen.addColorStop(1, "rgba(200,230,240,0)");
     ctx.fillStyle = sheen; ctx.fillRect(0, 0, 320, 320);
-    // gold flecks, glinting now and then
-    PAN_FLECKS.forEach(function (f) {
+
+    // gold flecks: more of them, and brighter, with each new location
+    var fleckCount = 12 + stageIdx * 9;
+    PAN_FLECKS.forEach(function (f, i) {
+      if (i >= fleckCount) return;
       var tw = 0.5 + 0.5 * Math.sin(pan.time * f.sp + f.ph);
       ctx.beginPath(); ctx.arc(f.x, f.y, f.s, 0, Math.PI * 2);
       ctx.fillStyle = "#b8862a"; ctx.fill();
@@ -316,20 +366,47 @@
         ctx.moveTo(f.x, f.y - 5); ctx.lineTo(f.x, f.y + 5); ctx.stroke();
       }
     });
+
+    // gold drips falling in from the sluice
+    pan.drips.forEach(function (d) {
+      var y = d.y0 + (200 - d.y0) * Math.min(1, d.t / 0.7);
+      ctx.beginPath(); ctx.arc(d.x, y, 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffd766"; ctx.fill();
+    });
+
     // ripples from each wash
     pan.ripples.forEach(function (r) {
       ctx.beginPath(); ctx.arc(r.x, r.y, r.t * 110, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(200,228,240," + (0.5 * (1 - r.t)) + ")"; ctx.lineWidth = 2; ctx.stroke();
     });
+
     // splashes: muddy grit and water droplets
     pan.sparks.forEach(function (s) {
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = s.c.replace("A", (1 - s.t / 0.9).toFixed(2)); ctx.fill();
     });
     ctx.restore();
-    // rim highlight
+
     ctx.beginPath(); ctx.arc(160, 160, 140, Math.PI * 1.1, Math.PI * 1.6);
     ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+
+    // toasts: new location, new tool
+    pan.toasts.forEach(function (tt) {
+      var a = Math.min(1, tt.t * 4, (2.6 - tt.t) * 2);
+      if (a <= 0) return;
+      ctx.globalAlpha = Math.max(0, a);
+      ctx.font = (tt.big ? "bold 19px" : "bold 15px") + " Georgia, serif";
+      ctx.textAlign = "center";
+      var y = 36 + Math.min(tt.t, 0.3) * 20;
+      var w = ctx.measureText(tt.text).width + 26;
+      ctx.fillStyle = "rgba(30,18,8,.85)"; ctx.strokeStyle = "#c99a2e"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(160 - w / 2, y - 18, w, 26, 8) : ctx.rect(160 - w / 2, y - 18, w, 26);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffe39a"; ctx.fillText(tt.text, 160, y);
+      ctx.globalAlpha = 1;
+    });
+
     // floating amounts
     pan.floaters.forEach(function (f) {
       ctx.globalAlpha = Math.max(0, 1 - f.t);
@@ -342,7 +419,31 @@
   }
   pan.frame = function (dt) {
     pan.time += dt;
-    var auto = panAutoRate() * dt;
+    var st = panStage();
+    if (pan.lastStage === null) pan.lastStage = st.name;
+    if (st.name !== pan.lastStage) {
+      pan.lastStage = st.name;
+      panToast("Now working: " + st.name, true);
+      pan.sparks = [];
+      for (var k = 0; k < 24; k++) {
+        pan.sparks.push({ x: 160, y: 160, vx: rnd(-150, 150), vy: rnd(-180, 40), t: 0, r: rnd(2, 3.4), c: "rgba(255,215,90,A)" });
+      }
+    }
+    // tilt spring: each wash kicks the pan, then it settles
+    pan.tiltV += (-pan.tilt * 46 - pan.tiltV * 3.2) * dt;
+    pan.tilt += pan.tiltV * dt;
+    // gold drips from the sluice, faster with more automatic income
+    var rate = panAutoRate();
+    if (rate > 0) {
+      pan.dripAcc += Math.min(8, rate / 25) * dt;
+      while (pan.dripAcc >= 1) {
+        pan.dripAcc -= 1;
+        pan.drips.push({ x: 150 + rnd(-14, 14), y0: 20, t: 0 });
+      }
+    }
+    pan.drips.forEach(function (d) { d.t += dt; });
+    pan.drips = pan.drips.filter(function (d) { return d.t < 0.7; });
+    var auto = rate * dt;
     pan.dust += auto; pan.total += auto;
     pan.sparks.forEach(function (s) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; });
     pan.sparks = pan.sparks.filter(function (s) { return s.t < 0.9; });
@@ -350,6 +451,8 @@
     pan.ripples = pan.ripples.filter(function (r) { return r.t < 1; });
     pan.floaters.forEach(function (f) { f.t += dt; });
     pan.floaters = pan.floaters.filter(function (f) { return f.t < 1.0; });
+    pan.toasts.forEach(function (tt) { tt.t += dt; });
+    pan.toasts = pan.toasts.filter(function (tt) { return tt.t < 2.6; });
     checkWin();
     panDraw();
     pan.textT += dt;
