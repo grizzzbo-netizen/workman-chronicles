@@ -53,14 +53,15 @@
     { clue: "Four toes with no claw marks, and a small round pad, set in a loose, tidy line.", answer: "Bobcat", wrong: ["Wolf", "Fox", "Raccoon"] },
     { clue: "A thin tail drag between small handprint marks, along the edge of a marsh.", answer: "Muskrat", wrong: ["Beaver", "Otter", "Deer"] }
   ];
-  var TRACK_IMG = {
-    Beaver: "images/tracks/track-beaver.jpg",
-    Deer: "images/tracks/track-deer.jpg",
-    Wolf: "images/tracks/track-wolf.jpg",
-    Bear: "images/tracks/track-bear.jpg",
-    Bobcat: "images/tracks/track-bobcat.jpg",
-    Muskrat: "images/tracks/track-muskrat.jpg"
-  };
+  // Three photos per animal: 18 questions in all.
+  var SIGN_PICS = [];
+  SIGNS.forEach(function (base) {
+    var slug = base.answer.toLowerCase();
+    for (var n = 1; n <= 3; n++) {
+      SIGN_PICS.push({ clue: base.clue, answer: base.answer, wrong: base.wrong,
+        img: "images/tracks/track-" + slug + "-" + n + ".jpg" });
+    }
+  });
   var sign = { running: false, qs: [], index: 0, score: 0, streak: 0, answered: false, token: 0 };
 
   function signShow() {
@@ -70,7 +71,7 @@
     var clue = $("sign-clue");
     clue.textContent = "";
     var photo = document.createElement("img");
-    photo.src = TRACK_IMG[q.answer];
+    photo.src = q.img;
     photo.alt = "Animal track: " + q.clue;
     photo.className = "sign-photo";
     clue.appendChild(photo);
@@ -120,7 +121,7 @@
   }
   function signStart() {
     sign.token += 1;
-    sign.qs = shuffle(SIGNS.slice());
+    sign.qs = shuffle(SIGN_PICS.slice());
     sign.index = 0; sign.score = 0; sign.streak = 0;
     sign.running = true;
     $("sign-start").textContent = "Restart";
