@@ -545,7 +545,8 @@ article.paper{position:relative}
 _SANDSTONE_URI = "data:image/jpeg;base64," + base64.b64encode((Path(__file__).parent / "images" / "sandstone-banner.jpg").read_bytes()).decode("ascii")
 
 def page(title, body, active="", scene=None, extra_css="", extra_html=""):
-    return _page_raw(title, body, active=active, scene=scene, extra_css=extra_css, extra_html=extra_html).replace("__SANDSTONE__", _SANDSTONE_URI)
+    prefix = "../" if active == "story" else ""
+    return _page_raw(title, body, active=active, scene=scene, extra_css=extra_css, extra_html=extra_html).replace("__SANDSTONE__", f"{prefix}images/sandstone-banner.jpg")
 
 def _page_raw(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
@@ -716,7 +717,7 @@ def build():
             f'<a class="book" href="stories/{s["slug"]}.html" aria-label="Open {t}">'
             f'<div class="pages"><span class="tp-num">Book {i}</span><h3>{t}</h3>'
             f'<div class="tp-line"></div>{sub_html}<p class="tp-by">The Workman Family</p></div>'
-            f'<div class="cover"><img src="{cover_src}" alt=""><div class="band"><span>Book {i}</span><h2>{t}</h2></div></div>'
+            f'<div class="cover"><img src="{cover_src}" alt="" loading="lazy"><div class="band"><span>Book {i}</span><h2>{t}</h2></div></div>'
             '</a>'
             f'<p class="book-cap">{html.escape(excerpt)}</p>'
             f'<a class="book-read" href="stories/{s["slug"]}.html">Read &rarr; ({mins} min)</a>'
