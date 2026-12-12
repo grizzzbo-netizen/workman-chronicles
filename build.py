@@ -12,6 +12,7 @@ Each story gets its own page in  stories/<story-name>.html
 Paragraphs are kept as written. Lines starting with '#' become chapter headings.
 """
 import html
+import base64
 import re
 from tabs_extra import gods_tab_html, coloring_tab_html, animals_tab_html, EXTRA_CSS as TABS_CSS, ANIMAL_CSS
 from tabs_more import more_tabs_buttons, more_tabs_html, MORE_CSS
@@ -45,8 +46,8 @@ body{
 }
 header{
   text-align:center; padding:48px 20px 24px; position:relative;
-  background-color:#d9a46c;
-  background-image:url(images/sandstone-header.svg);
+  background-color:#b8733f;
+  background-image:url(__SANDSTONE__);
   background-size:cover; background-position:center;
   color:#fff6e0; border-bottom:6px solid var(--gold);
   box-shadow:inset 0 -10px 18px rgba(59,24,8,.35);
@@ -545,7 +546,12 @@ footer{background:rgba(246,234,208,.92); color:var(--deep); font-weight:bold}
 article.paper{position:relative}
 """
 
+_SANDSTONE_URI = "data:image/jpeg;base64," + base64.b64encode((Path(__file__).parent / "images" / "sandstone-banner.jpg").read_bytes()).decode("ascii")
+
 def page(title, body, active="", scene=None, extra_css="", extra_html=""):
+    return _page_raw(title, body, active=active, scene=scene, extra_css=extra_css, extra_html=extra_html).replace("__SANDSTONE__", _SANDSTONE_URI)
+
+def _page_raw(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
