@@ -112,6 +112,7 @@
     sign.running = false;
     var best = getBest("wwSignBest");
     if (sign.score > best) { best = sign.score; setBest("wwSignBest", best); }
+    lbSubmit("sign", sign.score);
     $("sign-progress").textContent = "Best score: " + best;
     $("sign-clue").textContent = "You read all the tracks. Final score: " + sign.score + ".";
     $("sign-choices").innerHTML = "";
@@ -176,6 +177,7 @@
     return n.toLocaleString("en-US");
   }
   function panSave() {
+    lbSubmit("pan", pan.total);
     var best = getBest("wwPanBest"); if (pan.total > best) setBest("wwPanBest", Math.floor(pan.total));
     try { localStorage.setItem(PAN_SAVE, JSON.stringify({ dust: pan.dust, total: pan.total, washes: pan.washes, lv: pan.lv, won: pan.won })); } catch (e) { /* private mode */ }
   }
@@ -591,155 +593,391 @@
   };
 
   /* ---------- 3. Trapline Run ---------- */
-  var RUN = { W: 640, H: 240, GROUND: 190, PX: 80 };
-  var run = { running: false, over: false };
+  var RUN = { W: 800, H: 300, GROUND: 236, PX: 120, GRAV: 0.78, STEP: 1 / 60 };
+  var RUN_UP = [
+    { id: "legs",  name: "Strong legs",  note: "Jump higher",                base: 10, max: 5 },
+    { id: "coat",  name: "Thick coat",   note: "+1 life",                    base: 25, max: 2 },
+    { id: "quiet", name: "Quiet steps",  note: "Speeds up later",            base: 15, max: 5 },
+    { id: "lamp",  name: "Trap lantern", note: "Easier to grab pelts",       base: 20, max: 5 }
+  ];
+  var run = { running: false, over: false, bank: 0, lv: {}, acc: 0, shopBuilt: false, bgX: 0,
+              clouds: [], msg: "", msgT: 0 };
+  for (var ci = 0; ci < 4; ci++) {
+    run.clouds.push({ x: ci * 230 + 40, y: 36 + (ci % 2) * 26, s: 0.8 + (ci % 3) * 0.25 });
+  }
+
+  function runLv(id) { return run.lv[id] || 0; }
+  function runLoadData() {
+    try {
+      var d = JSON.parse(localStorage.getItem("wwRunSave") || "null");
+      if (d) { run.bank = d.bank || 0; run.lv = d.lv || {}; }
+    } catch (e) { /* ignore */ }
+  }
+  function runSaveData() {
+    try { localStorage.setItem("wwRunSave", JSON.stringify({ bank: run.bank, lv: run.lv })); } catch (e) { /* private mode */ }
+  }
+  function runUpCost(u) { return u.base * (runLv(u.id) + 1); }
+  function runBuy(u) {
+    if (runLv(u.id) >= u.max) return;
+    var c = runUpCost(u);
+    if (run.bank < c) return;
+    run.bank -= c;
+    run.lv[u.id] = runLv(u.id) + 1;
+    runSaveData();
+    runUpdateShop();
+  }
+  function runBuildShop() {
+    var shop = $("run-shop");
+    shop.innerHTML = "";
+    RUN_UP.forEach(function (u) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pan-buy"; b.dataset.id = u.id;
+      b.addEventListener("click", function () { runBuy(u); });
+      shop.appendChild(b);
+    });
+    run.shopBuilt = true;
+  }
+  function runUpdateShop() {
+    if (!run.shopBuilt) runBuildShop();
+    document.querySelectorAll("#run-shop .pan-buy").forEach(function (b) {
+      var u = RUN_UP.filter(function (x) { return x.id === b.dataset.id; })[0];
+      var maxed = runLv(u.id) >= u.max;
+      var c = runUpCost(u);
+      b.innerHTML = "<strong>" + u.name + "</strong> (" + runLv(u.id) + "/" + u.max + ")<br><span>" + u.note + "</span><br>" +
+        (maxed ? "Maxed" : "Cost: " + c + " pelts");
+      b.disabled = maxed || run.bank < c;
+    });
+    $("run-bank").textContent = "Pelt bank: " + run.bank + " (pelts from your runs are saved here)";
+  }
 
   function runReset() {
-    run.player = { y: RUN.GROUND, vy: 0, onGround: true };
-    run.obstacles = []; run.pelts = [];
-    run.speed = 4; run.dist = 0; run.pelletCount = 0; run.lives = 3;
-    run.obsTimer = 60; run.peltTimer = 50; run.invul = 0; run.frames = 0;
-    run.over = false;
+    run.player = { y: RUN.GROUND, vy: 0, onGround: true, coyote: 0, buffer: 0, hold: false, step: 0 };
+    run.obstacles = []; run.pelts = []; run.dust = []; run.floaters = [];
+    run.speed = 4.2; run.dist = 0; run.pelletCount = 0;
+    run.maxLives = 3 + runLv("coat");
+    run.lives = run.maxLives;
+    run.obsTimer = 110; run.peltTimer = 60; run.invul = 0; run.frames = 0;
+    run.counting = 150; run.shake = 0; run.flash = 0; run.acc = 0;
+    run.over = false; run.msg = "Get ready..."; run.msgT = 2.5;
   }
-  function runJump() {
-    if (!run.running || run.over || !run.player.onGround) return;
-    run.player.vy = -12.5; run.player.onGround = false;
+  function runPress() {
+    if (!run.running) { if (!run.over) runStart(); return; }
+    if (run.over || !run.player) return;
+    run.player.hold = true;
+    run.player.buffer = 8;
   }
-  function runScore() {
-    return Math.floor(run.dist / 10) + run.pelletCount * 25;
+  function runRelease() { if (run.player) run.player.hold = false; }
+  function runJumpVel() { return 12.5 + runLv("legs") * 0.8; }
+  function runScore() { return Math.floor(run.dist) + run.pelletCount * 25; }
+  function runPuff(x, y, n) {
+    for (var i = 0; i < n; i++) {
+      run.dust.push({ x: x + rnd(-6, 6), y: y - rnd(0, 4), vx: rnd(-1.2, -0.2), vy: rnd(-1.4, -0.3), t: 0, r: rnd(3, 6) });
+    }
+  }
+  function runSpawnObstacle() {
+    var rock = Math.random() < 0.55;
+    run.obstacles.push({ x: RUN.W + 10, w: rock ? rnd(28, 36) : rnd(50, 62), h: rock ? rnd(22, 30) : rnd(16, 20), rock: rock });
   }
   function runStep() {
     var p = run.player;
+    // ground and air
+    if (p.onGround) p.coyote = 6; else if (p.coyote > 0) p.coyote -= 1;
+    if (p.buffer > 0) p.buffer -= 1;
+    if (p.buffer > 0 && (p.onGround || p.coyote > 0)) {
+      p.vy = -runJumpVel(); p.onGround = false; p.coyote = 0; p.buffer = 0;
+      runPuff(RUN.PX + 13, RUN.GROUND, 4);
+    }
     if (!p.onGround) {
-      p.vy += 0.7; p.y += p.vy;
-      if (p.y >= RUN.GROUND) { p.y = RUN.GROUND; p.vy = 0; p.onGround = true; }
+      p.vy += RUN.GRAV;
+      if (!p.hold && p.vy < -5) p.vy = -5;       // let go early for a short hop
+      p.y += p.vy;
+      if (p.y >= RUN.GROUND) {
+        p.y = RUN.GROUND; p.vy = 0; p.onGround = true;
+        runPuff(RUN.PX + 13, RUN.GROUND, 5);
+      }
+    } else {
+      p.step += run.speed * 0.13;
     }
+    // speed: the game stays slow for longer when you have quiet steps
+    var ramp0 = 260 + runLv("quiet") * 90;
+    run.speed = run.dist < ramp0 ? 4.2 : Math.min(9.5, 4.2 + (run.dist - ramp0) * 0.012);
+    run.dist += run.speed * 0.05;
     run.frames += 1;
-    run.speed = Math.min(9, 4 + run.dist / 900);
-    run.dist += run.speed;
+    run.bgX += run.speed * 0.5;
     run.obsTimer -= 1; run.peltTimer -= 1;
-    if (run.obsTimer <= 0) {
-      var rock = Math.random() < 0.5;
-      run.obstacles.push({ x: RUN.W + 10, w: rock ? rnd(26, 36) : rnd(44, 60), h: rock ? rnd(20, 30) : rnd(16, 22), rock: rock });
-      run.obsTimer = rnd(55, 95);
-    }
+    if (run.obsTimer <= 0) { runSpawnObstacle(); run.obsTimer = rnd(80, 120); }
     if (run.peltTimer <= 0) {
-      run.pelts.push({ x: RUN.W + 10, y: RUN.GROUND - rnd(70, 120), taken: false });
-      run.peltTimer = rnd(45, 85);
+      run.pelts.push({ x: RUN.W + 10, y: RUN.GROUND - rnd(70, 120), taken: false, ph: rnd(0, 6) });
+      run.peltTimer = rnd(55, 90);
     }
     run.obstacles.forEach(function (o) { o.x -= run.speed; });
     run.pelts.forEach(function (q) { q.x -= run.speed; });
+    run.dust.forEach(function (d) { d.t += RUN.STEP; d.x += d.vx; d.y += d.vy; d.vy += 0.02; });
+    run.dust = run.dust.filter(function (d) { return d.t < 0.5; });
 
+    // hits: a forgiving box, smaller than the trapper
     if (run.invul > 0) run.invul -= 1;
-    var px1 = RUN.PX, px2 = RUN.PX + 26, py1 = p.y - 40, py2 = p.y;
+    if (run.flash > 0) run.flash -= 1;
+    if (run.shake > 0) run.shake -= 1;
     if (run.invul === 0) {
+      var px1 = RUN.PX + 5, px2 = RUN.PX + 21, py1 = p.y - 28, py2 = p.y - 2;
       for (var i = run.obstacles.length - 1; i >= 0; i--) {
         var o = run.obstacles[i];
-        if (px2 > o.x && px1 < o.x + o.w && py2 > RUN.GROUND - o.h) {
-          run.lives -= 1; run.obstacles.splice(i, 1); run.invul = 45;
+        var ox1 = o.x + 4, ox2 = o.x + o.w - 4, oy1 = RUN.GROUND - o.h + 4, oy2 = RUN.GROUND;
+        if (px2 > ox1 && px1 < ox2 && py2 > oy1 && py1 < oy2) {
+          run.lives -= 1; run.obstacles.splice(i, 1); run.invul = 80; run.shake = 12; run.flash = 12;
+          runSay("Ouch! " + run.lives + (run.lives === 1 ? " life left" : " lives left"), 1.6);
           if (run.lives <= 0) { runEnd(); return; }
           break;
         }
       }
     }
+    // pelts: the lantern pulls them in from further away
+    var magnet = 26 + runLv("lamp") * 12;
     run.pelts.forEach(function (q) {
-      if (!q.taken && Math.hypot(q.x - (RUN.PX + 13), q.y - (p.y - 22)) < 24) {
+      if (!q.taken && Math.hypot(q.x - (RUN.PX + 13), q.y - (p.y - 20)) < magnet) {
         q.taken = true; run.pelletCount += 1;
+        run.floaters.push({ x: q.x, y: q.y, t: 0, text: "+1 pelt" });
+        runPuff(q.x, q.y, 3);
       }
     });
+    run.floaters.forEach(function (f) { f.t += RUN.STEP; });
+    run.floaters = run.floaters.filter(function (f) { return f.t < 0.8; });
     run.obstacles = run.obstacles.filter(function (o) { return o.x + o.w > -10; });
     run.pelts = run.pelts.filter(function (q) { return q.x > -20 && !q.taken; });
+    if (run.msgT > 0) run.msgT -= RUN.STEP;
   }
+  function runSay(text, secs) { run.msg = text; run.msgT = secs; }
   function runEnd() {
     run.running = false; run.over = true;
     var score = runScore();
+    run.bank += run.pelletCount;
+    runSaveData();
     var best = getBest("wwRunBest");
     if (score > best) { best = score; setBest("wwRunBest", best); }
-    $("run-meta").textContent = "Trapline over. Score " + score + "   |   Best " + best;
+    lbSubmit("run", score);
+    $("run-meta").textContent = "Trapline over. Score " + score + "   |   Pelts this run +" + run.pelletCount + "   |   Best " + best;
     $("run-start").textContent = "Run again";
+    runUpdateShop();
     runDraw();
     refreshActive();
   }
   function runStart() {
+    runLoadData();
     runReset();
     run.running = true;
     $("run-start").textContent = "Restart";
+    $("run-meta").textContent = "Jump over the rocks and logs. Grab the pelts.";
+    runUpdateShop();
     refreshActive();
+  }
+
+  /* drawing */
+  function runSky(ctx, W, G) {
+    var sky = ctx.createLinearGradient(0, 0, 0, G);
+    sky.addColorStop(0, "#2d3f5a"); sky.addColorStop(0.55, "#7d8fa6"); sky.addColorStop(1, "#f0b96b");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, RUN.H);
+    var sun = ctx.createRadialGradient(640, 70, 6, 640, 70, 60);
+    sun.addColorStop(0, "rgba(255,236,170,.95)"); sun.addColorStop(1, "rgba(255,236,170,0)");
+    ctx.fillStyle = sun; ctx.fillRect(560, 0, 160, 150);
+    ctx.beginPath(); ctx.arc(640, 70, 22, 0, Math.PI * 2); ctx.fillStyle = "#ffe9a8"; ctx.fill();
+    run.clouds.forEach(function (c) {
+      var x = ((c.x - run.bgX * 0.12) % (W + 200) + W + 200) % (W + 200) - 100;
+      ctx.fillStyle = "rgba(255,255,255,.28)";
+      ctx.beginPath(); ctx.ellipse(x, c.y, 46 * c.s, 12 * c.s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 26 * c.s, c.y - 6, 26 * c.s, 10 * c.s, 0, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  function runMountains(ctx, W, G) {
+    var off = (run.bgX * 0.15) % 260;
+    ctx.fillStyle = "#6d7f99";
+    ctx.beginPath(); ctx.moveTo(-260, G);
+    for (var x = -260; x <= W + 260; x += 130) {
+      var peak = ((Math.round(x / 130) % 3) === 0) ? 110 : 80;
+      ctx.lineTo(x + 65 - off, G - peak);
+      ctx.lineTo(x + 130 - off, G - 40);
+    }
+    ctx.lineTo(W + 260, G); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    for (var sx = -260; sx <= W + 260; sx += 130) {
+      if (((Math.round(sx / 130) % 3) === 0)) {
+        ctx.beginPath(); ctx.moveTo(sx + 65 - off, G - 110); ctx.lineTo(sx + 52 - off, G - 92); ctx.lineTo(sx + 78 - off, G - 92); ctx.closePath(); ctx.fill();
+      }
+    }
+  }
+  function runTrees(ctx, W, G) {
+    var spacing = 34, off = (run.bgX * 0.35) % spacing;
+    ctx.fillStyle = "#3e5a46";
+    for (var i = -1; i * spacing < W + spacing; i++) {
+      var x = i * spacing - off, h = 34 + ((i * 7 + 13) % 5) * 6;
+      ctx.beginPath(); ctx.moveTo(x, G - 6); ctx.lineTo(x + 12, G - h); ctx.lineTo(x + 24, G - 6); ctx.closePath(); ctx.fill();
+    }
+  }
+  function runHills(ctx, W, G) {
+    var off = (run.bgX * 0.6) % 220;
+    ctx.fillStyle = "#5b6d3e";
+    for (var x = -220; x < W + 220; x += 220) {
+      ctx.beginPath(); ctx.ellipse(x + 110 - off, G + 4, 130, 26, 0, Math.PI, 0); ctx.fill();
+    }
+  }
+  function runGround(ctx, W, G) {
+    ctx.fillStyle = "#6e5030"; ctx.fillRect(0, G, W, RUN.H - G);
+    ctx.fillStyle = "#4e7a2c"; ctx.fillRect(0, G - 2, W, 6);
+    var off = (run.bgX) % 40;
+    ctx.fillStyle = "rgba(0,0,0,.14)";
+    for (var x = -40; x < W + 40; x += 40) {
+      ctx.fillRect(x - off, G + 14, 16, 3);
+      ctx.fillRect(x + 18 - off, G + 30, 10, 3);
+    }
+    // river
+    ctx.fillStyle = "#3f7f9a"; ctx.fillRect(0, G + 42, W, 14);
+    ctx.fillStyle = "rgba(220,240,246,.55)";
+    var roff = (run.bgX * 1.4) % 36;
+    for (var rx = -36; rx < W + 36; rx += 36) ctx.fillRect(rx - roff, G + 47, 14, 2);
+  }
+  function drawRock(ctx, o, G) {
+    var cx = o.x + o.w / 2, cy = G - o.h / 2;
+    var g = ctx.createRadialGradient(cx - o.w * 0.2, cy - o.h * 0.25, 2, cx, cy, o.w * 0.6);
+    g.addColorStop(0, "#b9b9b5"); g.addColorStop(0.7, "#7b7b78"); g.addColorStop(1, "#55554f");
+    ctx.beginPath(); ctx.ellipse(cx, cy, o.w / 2, o.h / 2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.fillRect(o.x + 2, G - 1, o.w - 4, 3);
+  }
+  function drawLog(ctx, o, G) {
+    var x = o.x, y = G - o.h, w = o.w, h = o.h;
+    ctx.fillStyle = "#8a5a2b";
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 6) : ctx.rect(x, y, w, h); ctx.fill();
+    ctx.strokeStyle = "#5a3a1b"; ctx.lineWidth = 1.5;
+    for (var i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x + 8, y + i * h / 4); ctx.lineTo(x + w - 8, y + i * h / 4); ctx.stroke(); }
+    ctx.fillStyle = "#c9a56a"; ctx.beginPath(); ctx.ellipse(x + 2, y + h / 2, 4, h / 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#8a5a2b"; ctx.beginPath(); ctx.ellipse(x + 2, y + h / 2, 2, h / 4, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  function drawPelt(ctx, q, t) {
+    var bob = Math.sin(t * 3 + q.ph) * 3;
+    var x = q.x, y = q.y + bob;
+    ctx.save(); ctx.translate(x + 12, y); ctx.rotate(Math.sin(t * 2 + q.ph) * 0.12);
+    ctx.fillStyle = "#8f5f3a";
+    ctx.beginPath(); ctx.ellipse(0, 0, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#b47c4f";
+    ctx.beginPath(); ctx.ellipse(-2, -2, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#5a3a1b"; ctx.lineWidth = 1.5;
+    for (var i = -9; i <= 9; i += 6) { ctx.beginPath(); ctx.moveTo(i, -6); ctx.lineTo(i * 0.8, 6); ctx.stroke(); }
+    ctx.restore();
+    var tw = 0.5 + 0.5 * Math.sin(t * 5 + q.ph);
+    ctx.fillStyle = "rgba(255,240,170," + tw + ")";
+    ctx.beginPath(); ctx.arc(x + 22, y - 8, 2, 0, Math.PI * 2); ctx.fill();
+  }
+  function drawTrapper(ctx, p, invulOn) {
+    var x = RUN.PX, fy = p.y;
+    var airborne = !p.onGround;
+    var swing = Math.sin(p.step) * 4;
+    ctx.save();
+    if (invulOn) ctx.globalAlpha = 0.45;
+    // legs
+    ctx.fillStyle = "#3b2a18";
+    if (airborne) {
+      ctx.fillRect(x + 6, fy - 14, 6, 12); ctx.fillRect(x + 16, fy - 10, 6, 10);
+    } else {
+      ctx.fillRect(x + 6, fy - 14, 6, 14 + swing * 0.3);
+      ctx.fillRect(x + 16, fy - 14, 6, 14 - swing * 0.3);
+    }
+    // coat
+    ctx.fillStyle = "#5b3d22";
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + 3, fy - 34, 22, 22, 5) : ctx.rect(x + 3, fy - 34, 22, 22); ctx.fill();
+    ctx.fillStyle = "#2b1d10"; ctx.fillRect(x + 3, fy - 20, 22, 3);
+    // scarf
+    ctx.fillStyle = "#a33a2e"; ctx.fillRect(x + 6, fy - 38, 16, 4);
+    // rifle on the back
+    ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x + 5, fy - 40); ctx.lineTo(x + 25, fy - 22); ctx.stroke();
+    // arm
+    ctx.strokeStyle = "#4a3320"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x + 20, fy - 28);
+    ctx.lineTo(x + 20 + (airborne ? 6 : -swing * 0.8), fy - 20 + (airborne ? -4 : 2)); ctx.stroke();
+    // head and hat
+    ctx.fillStyle = "#e2c39a"; ctx.beginPath(); ctx.arc(x + 13, fy - 44, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#3b2a18"; ctx.fillRect(x + 4, fy - 49, 20, 3);
+    ctx.fillRect(x + 8, fy - 58, 12, 10);
+    ctx.fillStyle = "#6b4a2a"; ctx.fillRect(x + 8, fy - 52, 12, 2);
+    ctx.restore();
   }
   function runDraw() {
     var c = $("run-canvas"), ctx = c.getContext("2d"), W = RUN.W, H = RUN.H, G = RUN.GROUND;
-    var sky = ctx.createLinearGradient(0, 0, 0, G);
-    sky.addColorStop(0, "#8fc3de"); sky.addColorStop(1, "#f3d9a0");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-    // distant mountains
-    ctx.fillStyle = "#7d8fa6";
-    ctx.beginPath(); ctx.moveTo(0, G - 30);
-    for (var x = 0; x <= W; x += 80) ctx.lineTo(x + 40, G - 70 - ((x / 80) % 2) * 25);
-    ctx.lineTo(W, G); ctx.lineTo(0, G); ctx.closePath(); ctx.fill();
-    // ground and river
-    ctx.fillStyle = "#7a5a33"; ctx.fillRect(0, G, W, H - G);
-    ctx.fillStyle = "#5b8ea6"; ctx.fillRect(0, G + 14, W, 8);
-    ctx.fillStyle = "#4e7a2c"; ctx.fillRect(0, G, W, 4);
-    if (!run.player) {
-      ctx.fillStyle = "rgba(20,13,6,.7)"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#f6ead0"; ctx.font = "18px Georgia, serif"; ctx.textAlign = "center";
+    ctx.save();
+    if (run.shake > 0) ctx.translate(rnd(-3, 3), rnd(-3, 3));
+    runSky(ctx, W, G);
+    runMountains(ctx, W, G);
+    runTrees(ctx, W, G);
+    runHills(ctx, W, G);
+    runGround(ctx, W, G);
+    if (run.player) {
+      run.obstacles.forEach(function (o) { if (o.rock) drawRock(ctx, o, G); else drawLog(ctx, o, G); });
+      var t = run.frames / 60;
+      run.pelts.forEach(function (q) { if (!q.taken) drawPelt(ctx, q, t); });
+      run.dust.forEach(function (d) {
+        ctx.fillStyle = "rgba(230,215,185," + (0.6 * (1 - d.t / 0.5)) + ")";
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      });
+      drawTrapper(ctx, run.player, run.invul > 0 && Math.floor(run.invul / 6) % 2 === 0);
+      run.floaters.forEach(function (f) {
+        ctx.globalAlpha = Math.max(0, 1 - f.t / 0.8);
+        ctx.font = "bold 15px Georgia, serif"; ctx.textAlign = "center";
+        ctx.fillStyle = "#ffe39a"; ctx.strokeStyle = "#2a1a0c"; ctx.lineWidth = 3;
+        ctx.strokeText(f.text, f.x, f.y - f.t * 40); ctx.fillText(f.text, f.x, f.y - f.t * 40);
+        ctx.globalAlpha = 1;
+      });
+    }
+    // hit flash
+    if (run.flash > 0) { ctx.fillStyle = "rgba(200,40,30," + (run.flash / 24) + ")"; ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
+
+    // HUD panels
+    if (run.player) {
+      hudPanel(ctx, 10, 10, 210, 56);
+      ctx.font = "15px Georgia, serif"; ctx.textAlign = "left"; ctx.fillStyle = "#f6ead0";
+      ctx.fillText("Pelts " + run.pelletCount, 22, 33);
+      ctx.fillText("Lives " + run.lives + " / " + run.maxLives, 22, 55);
+      hudPanel(ctx, W - 170, 10, 160, 34);
+      ctx.textAlign = "right"; ctx.fillStyle = "#ffe39a";
+      ctx.fillText("Score " + runScore(), W - 22, 33);
+      if (run.counting > 0 && run.running) {
+        var n = Math.ceil(run.counting / 60);
+        ctx.font = "bold 72px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,236,170,.95)";
+        ctx.fillText(String(n), W / 2, 150);
+      }
+      if (run.msgT > 0 && run.msg) {
+        ctx.globalAlpha = Math.min(1, run.msgT * 2);
+        ctx.font = "bold 18px Georgia, serif"; ctx.textAlign = "center"; ctx.fillStyle = "#ffe39a";
+        ctx.fillText(run.msg, W / 2, 84);
+        ctx.globalAlpha = 1;
+      }
+    } else {
+      ctx.fillStyle = "rgba(20,13,6,.55)"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#f6ead0"; ctx.font = "20px Georgia, serif"; ctx.textAlign = "center";
       ctx.fillText("Press Start run, then tap or press Space to jump.", W / 2, H / 2);
-      return;
     }
-    // obstacles
-    run.obstacles.forEach(function (o) {
-      if (o.rock) {
-        ctx.fillStyle = "#7d7d7d";
-        ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, G - o.h / 2, o.w / 2, o.h / 2, 0, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.fillStyle = "#8a5a2b"; ctx.fillRect(o.x, G - o.h, o.w, o.h);
-        ctx.strokeStyle = "#5a3a1b"; ctx.strokeRect(o.x, G - o.h, o.w, o.h);
-      }
-    });
-    // pelts
-    run.pelts.forEach(function (q) {
-      if (q.taken) return;
-      ctx.fillStyle = "#8b5e3c";
-      ctx.beginPath(); ctx.ellipse(q.x + 9, q.y, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#5a3a1b"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(q.x + 19, q.y); ctx.lineTo(q.x + 25, q.y + 2); ctx.stroke();
-    });
-    // trapper
-    var p = run.player, bx = RUN.PX, by = p.y - 40;
-    var blink = run.invul > 0 && Math.floor(run.invul / 4) % 2 === 0;
-    if (!blink) {
-      ctx.fillStyle = "#6a4b2a"; ctx.fillRect(bx, by + 12, 26, 28);          // body
-      ctx.fillStyle = "#e2c39a"; ctx.beginPath(); ctx.arc(bx + 13, by + 6, 8, 0, Math.PI * 2); ctx.fill(); // head
-      ctx.fillStyle = "#3b2a18"; ctx.fillRect(bx + 3, by - 1, 20, 5);      // hat
-      ctx.fillStyle = "#2b2b2b";                                            // rifle
-      ctx.fillRect(bx + 14, by + 20, 30, 3);
-      var step = Math.floor(run.frames / 6) % 2;                            // legs
-      ctx.fillStyle = "#3b2a18";
-      if (p.onGround) {
-        ctx.fillRect(bx + 4, p.y - 12, 6, 12 + (step ? 2 : 0));
-        ctx.fillRect(bx + 16, p.y - 12, 6, 12 + (step ? 0 : 2));
-      } else {
-        ctx.fillRect(bx + 4, p.y - 12, 6, 10); ctx.fillRect(bx + 16, p.y - 12, 6, 6);
-      }
-    }
-    // HUD
-    ctx.fillStyle = "#f6ead0"; ctx.font = "16px Georgia, serif"; ctx.textAlign = "left";
-    ctx.fillText("Pelts: " + run.pelletCount + "   Lives: " + run.lives, 12, 24);
-    ctx.textAlign = "right";
-    ctx.fillText("Score: " + runScore(), W - 12, 24);
     if (run.over) {
       ctx.fillStyle = "rgba(20,13,6,.7)"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#f3d78a"; ctx.font = "26px Georgia, serif"; ctx.textAlign = "center";
-      ctx.fillText("The trapline is over", W / 2, H / 2 - 4);
+      ctx.fillStyle = "#f3d78a"; ctx.font = "bold 30px Georgia, serif"; ctx.textAlign = "center";
+      ctx.fillText("The trapline is over", W / 2, H / 2 - 16);
       ctx.font = "18px Georgia, serif"; ctx.fillStyle = "#f6ead0";
-      ctx.fillText("Score " + runScore(), W / 2, H / 2 + 26);
+      ctx.fillText("Score " + runScore() + "   |   Pelts +" + run.pelletCount + " to your bank", W / 2, H / 2 + 16);
     }
   }
-  run.frame = function () {
+  function hudPanel(ctx, x, y, w, h) {
+    ctx.fillStyle = "rgba(20,13,6,.62)";
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 8) : ctx.rect(x, y, w, h); ctx.fill();
+  }
+  run.frame = function (dt) {
     if (!run.player) return;
     if (run.running && !run.over) {
-      runStep();
-      $("run-meta").textContent = "Score " + runScore() + "   |   Pelts " + run.pelletCount + "   |   Lives " + run.lives;
+      run.acc += dt;
+      while (run.acc >= RUN.STEP && run.running) {
+        run.acc -= RUN.STEP;
+        if (run.counting > 0) { run.counting -= 1; if (run.counting === 0) runSay("Run!", 1); }
+        else runStep();
+      }
+      if (run.running) $("run-meta").textContent = "Score " + runScore() + "   |   Pelts " + run.pelletCount + "   |   Lives " + run.lives;
     }
     runDraw();
   };
@@ -799,12 +1037,50 @@
     });
   }
 
+  /* ---------- Leaderboards (saved in this browser) ---------- */
+  var lbKey = "sign";
+  var LB_NAMES = { sign: "Read the Sign", pan: "Gold Pan", run: "Trapline Run" };
+  function lbName() { try { return localStorage.getItem("wwLBName") || "Trapper"; } catch (e) { return "Trapper"; } }
+  function lbGet(g) { try { return JSON.parse(localStorage.getItem("wwLB_" + g) || "[]"); } catch (e) { return []; } }
+  function lbSubmit(g, score) {
+    score = Math.floor(score || 0);
+    if (score <= 0) return;
+    var name = lbName(), list = lbGet(g), mine = null;
+    list.forEach(function (x) { if (x.name === name) mine = x; });
+    if (mine) { if (score <= mine.score) return; mine.score = score; }
+    else list.push({ name: name, score: score });
+    list.sort(function (a, b) { return b.score - a.score; });
+    list = list.slice(0, 10);
+    try { localStorage.setItem("wwLB_" + g, JSON.stringify(list)); } catch (e) { /* private mode */ }
+    if (g === lbKey) lbRender();
+  }
+  function lbRender() {
+    var box = $("lb-list");
+    if (!box) return;
+    $("lb-title").textContent = "Leaderboard: " + LB_NAMES[lbKey];
+    var list = lbGet(lbKey);
+    box.innerHTML = "";
+    if (!list.length) {
+      var empty = document.createElement("li");
+      empty.className = "lb-empty"; empty.textContent = "No scores yet. Play to get on the board.";
+      box.appendChild(empty); return;
+    }
+    list.forEach(function (x, i) {
+      var li = document.createElement("li");
+      var n = document.createElement("span"); n.className = "lb-name"; n.textContent = (i + 1) + ". " + x.name;
+      var sc = document.createElement("span"); sc.className = "lb-score"; sc.textContent = x.score.toLocaleString("en-US");
+      li.appendChild(n); li.appendChild(sc); box.appendChild(li);
+    });
+  }
+
   /* ---------- Menu, input, and wiring ---------- */
   var games = { sign: sign, pan: pan, run: run };
   var boxes = { sign: "game-sign", pan: "game-pan", run: "game-run" };
 
   function selectGame(key) {
     current = games[key];
+    lbKey = key;
+    lbRender();
     Object.keys(boxes).forEach(function (k) {
       $(boxes[k]).hidden = (k !== key);
     });
@@ -831,12 +1107,28 @@
     panLoad();
     panUpdateText();
 
+    $("run-start").addEventListener("click", runStart);
     var rc = $("run-canvas");
-    rc.addEventListener("pointerdown", function (e) { e.preventDefault(); runJump(); });
+    rc.addEventListener("pointerdown", function (e) { e.preventDefault(); runPress(); });
+    window.addEventListener("pointerup", runRelease);
+    window.addEventListener("pointercancel", runRelease);
     document.addEventListener("keydown", function (e) {
-      if (!panelShown || !run.running) return;
-      if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); runJump(); }
+      if (!panelShown || current !== games.run) return;
+      if ((e.target && e.target.tagName === "INPUT")) return;
+      if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); if (!e.repeat) runPress(); }
     });
+    document.addEventListener("keyup", function (e) {
+      if (e.code === "Space" || e.code === "ArrowUp") runRelease();
+    });
+    runLoadData();
+    runUpdateShop();
+    $("lb-name").value = lbName();
+    $("lb-name").addEventListener("change", function () {
+      var v = $("lb-name").value.trim().slice(0, 14) || "Trapper";
+      $("lb-name").value = v;
+      try { localStorage.setItem("wwLBName", v); } catch (e) { /* private mode */ }
+    });
+    lbRender();
 
     wireFullScreen();
     panDraw();
@@ -844,6 +1136,7 @@
   }
 
   window.wwGames = {
+    runState: function () { return run; },
     show: function () { panelShown = true; refreshActive(); },
     hide: function () { panelShown = false; refreshActive(); panSave(); }
   };
