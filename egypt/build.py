@@ -560,7 +560,7 @@ def _page_raw(title, body, active="", scene=None, extra_css="", extra_html=""):
 <div class="haze"></div>
 <div class="shimmer"></div>
 
-<div style=\"text-align:center;padding:14px 12px 0\"><a href=\"{'../../' if active=='story' else '../'}index.html\" style=\"display:inline-block;color:#f6d67a;background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)),url(__SANDSTONE__) center/cover;border:2px solid #8a6419;border-radius:10px;padding:10px 20px;text-decoration:none;font-weight:bold;letter-spacing:.08em\">&larr; The Many Adventures (Front Page)</a></div>
+<div style=\"text-align:center;padding:14px 12px 0\"><a href=\"{'../index.html' if active=='story' else '../index.html'}\" style=\"display:inline-block;color:#f6d67a;background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)),url(__SANDSTONE__) center/cover;border:2px solid #8a6419;border-radius:10px;padding:10px 20px;text-decoration:none;font-weight:bold;letter-spacing:.08em\">{'&larr; Egyptian Home' if active=='story' else '&larr; The Many Adventures (Front Page)'}</a></div>
 {BANNER_HTML if (scene is None and active != 'story') else ''}
 <header>
   <h1>{SITE_TITLE}</h1>
