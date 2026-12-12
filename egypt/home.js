@@ -313,7 +313,9 @@
   var scoreEl = document.getElementById("pyr-score");
   var drop = document.getElementById("pyr-drop");
   var again = document.getElementById("pyr-again");
-  var W = 320, H = 24, BASE = 240, TARGET = 12;
+  var fullBtn = document.getElementById("pyr-full");
+  var fullView = false;
+  var W = 320, H = 24, BASE = 240;
   var FACTS = {
     3: "The Great Pyramid was the tallest human-made structure in the world for more than 3,800 years.",
     6: "Workers at Giza were fed bread and beer, and they had their own village near the pyramid.",
@@ -324,11 +326,13 @@
 
   function placed() { return blocks.length - 1; }
   function speed() { return 1.8 + 0.12 * placed(); }
-  function offset() { return Math.max(0, blocks.length - 11) * H; }
+  function offset() { return fullView ? 0 : Math.max(0, blocks.length - 11) * H; }
+  function step() { return fullView ? Math.min(H, 316 / Math.max(1, blocks.length)) : H; }
 
-  function addBlock(left, w, bottom, isMove, i) {
+  function addBlock(left, w, bottom, isMove, i, h) {
     var d = document.createElement("div");
     d.className = "pyr-block" + (isMove ? " pyr-move" : "");
+    d.style.height = h + "px";
     d.style.left = left + "px";
     d.style.width = w + "px";
     d.style.bottom = bottom + "px";
@@ -339,11 +343,11 @@
 
   function render() {
     stage.innerHTML = "";
-    var off = offset();
-    blocks.forEach(function (b, i) { addBlock(b.left, b.w, i * H - off, false, i); });
+    var off = offset(), st = step();
+    blocks.forEach(function (b, i) { addBlock(b.left, b.w, i * st - off, false, i, st); });
     moveEl = null;
-    if (running && !over) moveEl = addBlock(moving.left, moving.w, blocks.length * H - off, true, blocks.length);
-    scoreEl.textContent = "Levels: " + placed() + " of " + TARGET;
+    if (running && !over && !fullView) moveEl = addBlock(moving.left, moving.w, blocks.length * H - off, true, blocks.length, H);
+    scoreEl.textContent = "Levels: " + placed();
   }
 
   function finish(text, factText) {
@@ -353,6 +357,8 @@
     fact.textContent = factText || "";
     drop.disabled = true;
     again.hidden = false;
+    fullBtn.hidden = false;
+    fullBtn.textContent = "See full tower";
     render();
   }
 
@@ -362,6 +368,8 @@
     phase = -Math.PI / 2;
     over = false;
     running = true;
+    fullView = false;
+    fullBtn.hidden = true;
     drop.disabled = false;
     again.hidden = true;
     msg.textContent = "Tap Drop block to place each block.";
@@ -383,10 +391,6 @@
     blocks.push({ left: l, w: ow });
     moving = { left: l, w: ow };
     var k = placed();
-    if (k >= TARGET) {
-      finish("Your pyramid is complete with " + k + " levels!", FACTS[12]);
-      return;
-    }
     msg.textContent = perfect ? "Perfect! Keep going." : "Nice. The top is getting narrower.";
     fact.textContent = FACTS[k] || "";
     render();
@@ -404,6 +408,11 @@
     requestAnimationFrame(frame);
   }
 
+  fullBtn.addEventListener("click", function () {
+    fullView = !fullView;
+    fullBtn.textContent = fullView ? "Back to the build" : "See full tower";
+    render();
+  });
   drop.addEventListener("click", tryDrop);
   stage.addEventListener("click", tryDrop);
   stage.addEventListener("keydown", function (e) {

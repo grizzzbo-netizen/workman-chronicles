@@ -119,6 +119,7 @@ def pyramid_html():
             '<div class="pyr-actions">'
             '<button class="pyr-btn" id="pyr-drop" type="button">Drop block</button>'
             '<button class="pyr-btn" id="pyr-again" type="button" hidden>Build again</button>'
+            '<button class="pyr-btn" id="pyr-full" type="button" hidden>See full tower</button>'
             '</div></div></section>')
 
 
