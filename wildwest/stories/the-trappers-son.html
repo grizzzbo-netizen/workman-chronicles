@@ -8,7 +8,8 @@
 <style>
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; color:#2a1a0c; font-family:"Libre Baskerville",Georgia,serif;
-         background:#2b2116 url("../images/bg-trappers-son-dusk.jpg") center / cover no-repeat fixed; padding:16px 16px 42vh; }
+         background:#2b2116; padding:16px 16px 42vh; }
+  #bg-layer { position:fixed; left:0; top:0; z-index:-1; pointer-events:none; max-width:none; }
   .bar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:6px 0 18px; }
   .bar a { color:#e9c46a; text-decoration:none; font-family:Marcellus,Georgia,serif; letter-spacing:.1em;
            background:rgba(20,13,6,.88); border:2px solid #b8893b; border-radius:10px; padding:9px 16px; }
@@ -23,6 +24,7 @@
 </style>
 </head>
 <body>
+  <img id="bg-layer" src="../images/bg-trappers-son-dusk.jpg" alt="" aria-hidden="true">
   <div class="bar">
     <a href="../index.html">&larr; The Wild West Series</a>
     <a href="../../index.html">&larr; Front Page</a>
@@ -231,5 +233,27 @@
     <p><em>In the years that followed, the beaver trade would fade as it had risen, as silk hats came into fashion back east and the hatters no longer paid such princely sums for mountain fur. But Brayden&#x27;s cabin stood on through those changing years, and his children grew up knowing the creeks and the mountains the way their father had taught them — Paisley becoming nearly as fine a trapper as her brother, Asher following in his turn when his own tenth year came round and he got his own long-awaited rifle, and Teal&#x27;c himself, in time, teaching his own children to load a gun slow and careful, to read a beaver slide in the mud, and to stand steady, breath slow, when the moment called for steadiness above all else — just as his father had once taught him, on a cold morning by a mountain pond, in the pinnacle days when the beaver trade ran thick through the high, clear waters of Idaho.</em></p>
     <p class="end">The End</p>
   </main>
+<script>
+(function () {
+  var img = document.getElementById("bg-layer");
+  function move() {
+    var vh = window.innerHeight, h = img.offsetHeight;
+    var max = Math.max(1, document.documentElement.scrollHeight - vh);
+    var p = Math.min(1, window.scrollY / max);
+    img.style.transform = "translateY(" + (-(p * Math.max(0, h - vh))) + "px)";
+  }
+  function size() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var ar = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1.778;
+    var w = Math.max(vw, vh * 1.5 * ar), h = w / ar;
+    img.style.width = w + "px"; img.style.height = h + "px";
+    img.style.marginLeft = (-(w - vw) / 2) + "px";
+    move();
+  }
+  if (img.complete) size(); else img.addEventListener("load", size);
+  window.addEventListener("resize", size);
+  window.addEventListener("scroll", function () { requestAnimationFrame(move); }, { passive: true });
+})();
+</script>
 </body>
 </html>
