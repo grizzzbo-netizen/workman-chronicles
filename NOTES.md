@@ -6,10 +6,13 @@
   - Status: on hold. Decided by the user: "we will worry about this later."
 
 ## Narrative versions
-- Finish the narrated (audio) versions of the books.
-  - Book 3: narration complete (audio/book3-male.mp3 and book3-female.mp3). Live mp3s returned 404 on GitHub Pages in an earlier check; still unresolved.
-  - Books 4 to 6: deferred until the user asks.
-  - Book 7: not started.
+- Voices: male = voice-04, female = voice-05 (registered in this session; the audition results did not state gender, so the mapping follows the request order. Confirm with the user if in doubt).
+- Player: narrator.js loads ../audio/book<N>-<male|female>.mp3 for any book. No code change is needed to add a book; commit the two mp3s.
+- Book 1, Book 2, Book 3: complete (male and female mp3s in audio/).
+- Book 4: complete. Both voices generated in 39 parts each (narr/book4/male and narr/book4/female, text in narr/book4/part001-039.txt). Joined into audio/book4-male.mp3 and audio/book4-female.mp3.
+- Books 5, 6, 7, 8: not started. Deferred by the user ("let's do the other books later"). Each book is about 45 parts per voice. The generate_speech tool allows 10 clips per turn, so each book takes several turns.
+- Method: split the book .txt in uploads/ into chunks of about 1,400 characters at line breaks (script in session; output in narr/bookN/partNNN.txt), strip leading "# " from headings, generate each part with generate_speech, then join the parts with cat into audio/bookN-<voice>.mp3.
+- Earlier note: Book 3 mp3s returned 404 on GitHub Pages in an earlier check. Recheck after the next push.
 
 ## Story inconsistencies to fix
 - **Book 1, Nile and Red Sea:** Says the Nile "began to widen before meeting the Red Sea." The Nile does not reach the Red Sea. Fix: the route is Coptos, then east by caravan road to the Red Sea.
