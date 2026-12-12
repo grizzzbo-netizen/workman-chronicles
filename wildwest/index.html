@@ -21,18 +21,14 @@
     display:flex; flex-direction:column; align-items:center; padding:24px 16px;
   }
   nav { width:100%; max-width:560px; }
-  nav a.back {
-    display:block; text-align:center; line-height:1.35; color:#e9c46a; text-decoration:none; font-size:.9rem; letter-spacing:.08em;
-    background:rgba(20,13,6,.85); border:1px solid #b8893b; border-radius:8px; padding:8px 14px;
-  }
+  nav a.back { display:block; text-align:center; line-height:1.35; text-decoration:none; font-size:.95rem; letter-spacing:.06em; padding:10px 16px; background:linear-gradient(rgba(24,15,7,.55),rgba(24,15,7,.55)), url("images/barnwood.jpg") center / cover no-repeat; border:2px solid #6b4a1f; border-radius:8px; color:#f3d78a; font-family:Rye, Georgia, serif; text-shadow:0 2px 3px rgba(0,0,0,.85); box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}
   h1 { font-family:Rye, Georgia, serif; font-weight:400; color:#e9c46a; font-size:clamp(2rem,6vw,3.8rem);
        text-align:center; text-shadow:0 3px 0 #3b2a10, 0 6px 18px rgba(0,0,0,.6); margin:32px 0 6px; }
   .tag { margin:0 0 28px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,.7); }
   .tabs { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:0 0 28px; }
-  .tab-btn { font-family:Rye, Georgia, serif; font-size:1rem; letter-spacing:.06em; color:#e2b24a; cursor:pointer;
-    background:linear-gradient(rgba(14,8,4,.9),rgba(14,8,4,.9)); border:2px solid #8a6419; border-radius:10px; padding:10px 22px; }
-  .tab-btn:hover { border-color:#e2b24a; color:#f6d67a; }
-  .tab-btn.active { background:linear-gradient(rgba(14,8,4,.96),rgba(14,8,4,.96)); border-color:#e2b24a; color:#f6d67a; box-shadow:0 0 0 2px rgba(226,178,74,.35) inset; }
+  .tab-btn { font-size:1.05rem; letter-spacing:.06em; cursor:pointer; padding:10px 24px; background:linear-gradient(rgba(24,15,7,.55),rgba(24,15,7,.55)), url("images/barnwood.jpg") center / cover no-repeat; border:2px solid #6b4a1f; border-radius:8px; color:#f3d78a; font-family:Rye, Georgia, serif; text-shadow:0 2px 3px rgba(0,0,0,.85); box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}
+  .tab-btn:hover { border-color:#c99a2e; color:#ffe39a; }
+  .tab-btn.active { border-color:#e2b24a; color:#ffe39a; box-shadow:0 0 0 2px rgba(226,178,74,.45), 0 4px 10px rgba(0,0,0,.5); }
   .art-open { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:6px; }
   .art-open:focus-visible { outline:3px solid #e9c46a; outline-offset:3px; }
   .lb { position:fixed; inset:0; z-index:100; background:rgba(8,5,2,.95); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }

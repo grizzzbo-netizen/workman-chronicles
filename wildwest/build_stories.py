@@ -59,8 +59,7 @@ def build(src_path, slug):
          background:#2b2116; padding:16px 16px 42vh; }}
   #bg-layer {{ position:fixed; left:0; top:0; z-index:-1; pointer-events:none; max-width:none; }}
   .bar {{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:6px 0 18px; }}
-  .bar a {{ color:#e9c46a; text-decoration:none; font-family:Marcellus,Georgia,serif; letter-spacing:.1em;
-           background:rgba(20,13,6,.88); border:2px solid #b8893b; border-radius:10px; padding:9px 16px; }}
+  .bar a {{ text-decoration:none; font-size:1rem; letter-spacing:.06em; padding:10px 18px; background:linear-gradient(rgba(24,15,7,.55),rgba(24,15,7,.55)), url("../images/barnwood.jpg") center / cover no-repeat; border:2px solid #6b4a1f; border-radius:8px; color:#f3d78a; font-family:Rye, Georgia, serif; text-shadow:0 2px 3px rgba(0,0,0,.85); box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}}
   .page {{ max-width:760px; margin:0 auto; background:rgba(244,230,196,.9); border:3px solid #b8893b; border-radius:12px;
           padding:clamp(22px,5vw,48px); box-shadow:0 14px 40px rgba(0,0,0,.5); }}
   h1 {{ font-family:Rye,Georgia,serif; font-weight:400; color:#5a2e16; text-align:center; font-size:clamp(1.7rem,5vw,2.5rem); margin:0 0 6px; }}
