@@ -53,13 +53,27 @@
     { clue: "Four toes with no claw marks, and a small round pad, set in a loose, tidy line.", answer: "Bobcat", wrong: ["Wolf", "Fox", "Raccoon"] },
     { clue: "A thin tail drag between small handprint marks, along the edge of a marsh.", answer: "Muskrat", wrong: ["Beaver", "Otter", "Deer"] }
   ];
+  var TRACK_IMG = {
+    Beaver: "images/tracks/track-beaver.jpg",
+    Deer: "images/tracks/track-deer.jpg",
+    Wolf: "images/tracks/track-wolf.jpg",
+    Bear: "images/tracks/track-bear.jpg",
+    Bobcat: "images/tracks/track-bobcat.jpg",
+    Muskrat: "images/tracks/track-muskrat.jpg"
+  };
   var sign = { running: false, qs: [], index: 0, score: 0, streak: 0, answered: false, token: 0 };
 
   function signShow() {
     var q = sign.qs[sign.index];
     $("sign-progress").textContent = "Track " + (sign.index + 1) + " of " + sign.qs.length +
       "   |   Score " + sign.score + "   |   Streak " + sign.streak;
-    $("sign-clue").textContent = q.clue;
+    var clue = $("sign-clue");
+    clue.textContent = "";
+    var photo = document.createElement("img");
+    photo.src = TRACK_IMG[q.answer];
+    photo.alt = "Animal track: " + q.clue;
+    photo.className = "sign-photo";
+    clue.appendChild(photo);
     $("sign-feedback").textContent = "";
     var box = $("sign-choices");
     box.innerHTML = "";
