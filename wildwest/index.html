@@ -139,7 +139,7 @@
 .book-item:nth-child(5) .cover{animation:bookPeek 3.2s ease-in-out 2.1s 1}
 .book-item:nth-child(6) .cover{animation:bookPeek 3.2s ease-in-out 2.5s 1}
 @media (prefers-reduced-motion: reduce){ .book, .book .cover{animation:none !important; transition:none !important} .book{transform:none} }
-  .book-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:40px 28px; }
+  .book-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:40px 28px; }
   .book .band span, .book .tp-num { font-family:Marcellus, Georgia, serif; }
   .book .pages { background:linear-gradient(90deg,#e9d6a8,#f6ead0 40%,#f1e3bd); }
   .book .pages h3 { font-family:Rye, Georgia, serif; }
@@ -149,7 +149,7 @@
   /* desktop: give the tab panels full width so the books sit side by side */
   .panel { width:100%; max-width:860px; }
   /* phone fit: keep the book shelf inside the screen width */
-  .book-grid { width:100%; max-width:820px; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+  .book-grid { width:100%; max-width:820px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
   .book-item { min-width:0; width:100%; }
   @media (max-width:520px) { .book-grid { grid-template-columns:minmax(0,1fr); gap:36px 0; } .book, .book-cap { max-width:220px; } }
   @media (max-width:520px) { .art-grid { grid-template-columns:minmax(0,1fr); } .game-box { max-width:100%; } }
