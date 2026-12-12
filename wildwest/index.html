@@ -22,6 +22,15 @@
        text-align:center; text-shadow:0 3px 0 #3b2a10, 0 6px 18px rgba(0,0,0,.6); margin:32px 0 6px; }
   .tag { margin:0 0 28px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,.7); }
   .books { width:100%; max-width:900px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  a.book { display:block; text-decoration:none; color:inherit; transition:transform .25s ease, box-shadow .25s ease; }
+  a.book:hover, a.book:focus-visible { transform:translateY(-4px); box-shadow:0 16px 36px rgba(0,0,0,.6); }
+  .book.later { opacity:.7; }
+  .book .meta { margin:0 0 10px; font-style:italic; opacity:.9; }
+  .book .go { display:inline-block; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#e9c46a; }
+  a.book, a.book * { text-decoration:none !important; }
+  a.book .meta { color:#f6ead0 !important; }
+  a.book .go { color:#e9c46a !important; }
+  a.book h2 { color:#e9c46a !important; }
   .book {
     background:linear-gradient(180deg, rgba(38,26,12,.88), rgba(20,13,6,.92));
     border:2px solid #b8893b; border-radius:14px; padding:20px; box-shadow:0 10px 26px rgba(0,0,0,.5);
@@ -36,13 +45,15 @@
   <h1>The Wild West Series</h1>
   <p class="tag">Trapping &middot; Hunting &middot; Gold Fever</p>
   <section class="books">
-    <article class="book">
-      <h2>Home Again</h2>
-      <span class="soon">Coming soon</span>
-    </article>
-    <article class="book">
+    <a class="book" href="stories/the-trappers-son.html">
       <h2>The Trapper's Son</h2>
-      <span class="soon">Coming soon</span>
+      <p class="meta">A Story of the Idaho Mountains, 1832</p>
+      <span class="go">Read the story &rarr;</span>
+    </a>
+    <article class="book later">
+      <h2>Home Again</h2>
+      <p class="meta">The Klondike</p>
+      <span class="go">Coming soon</span>
     </article>
   </section>
 </body>
