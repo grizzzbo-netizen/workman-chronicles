@@ -111,12 +111,13 @@ article.paper{
 }
 
 .back{margin-bottom:44px !important}
-.gl{position:absolute; color:var(--lapis); font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; overflow:hidden; white-space:nowrap; pointer-events:none; background:var(--sand); border:2px solid var(--gold)}
-.gl-top,.gl-bottom{left:-8px; right:-8px; height:30px; line-height:30px; font-size:17px; letter-spacing:.25em; display:flex; justify-content:center}
-.gl-top{top:-40px} .gl-bottom{bottom:-40px}
-.gl-left,.gl-right{top:-8px; bottom:-8px; width:30px; font-size:17px; line-height:1.5; writing-mode:vertical-rl; text-align:center; letter-spacing:.25em}
-.gl-left{left:-40px} .gl-right{right:-40px}
-@media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
+.gl{position:absolute; display:flex; align-items:center; justify-content:space-between; overflow:hidden; pointer-events:none; box-sizing:border-box; color:#e2b84a; font-family:\"Noto Sans Egyptian Hieroglyphs\",\"Segoe UI Historic\",\"Aegyptus\",\"Egyptian Text\",serif; background:repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.035) 0 1px, transparent 1px 4px), repeating-radial-gradient(circle at 70% 60%, rgba(0,0,0,.25) 0 1px, transparent 1px 5px), linear-gradient(180deg,#2f2823,#17130f); border:2px solid #b8891f; box-shadow:inset 0 0 6px rgba(0,0,0,.7), 0 2px 6px rgba(40,25,10,.35)}
+.gl span{display:block; line-height:1; font-size:14px; text-shadow:0 0 2px rgba(255,214,110,.55), 0 1px 0 rgba(0,0,0,.6)}
+.gl-top,.gl-bottom{left:-6px; right:-6px; height:24px; padding:0 12px; flex-direction:row}
+.gl-top{top:-30px} .gl-bottom{bottom:-30px}
+.gl-left,.gl-right{top:-6px; bottom:-6px; width:24px; padding:12px 0; flex-direction:column}
+.gl-left{left:-28px} .gl-right{right:-28px}
+@media (max-width:600px){ .gl-left{left:-12px} .gl-right{right:-12px} .gl-top,.gl-bottom{left:0; right:0} .gl-top,.gl-bottom{height:20px} }
 
 
 html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
@@ -538,6 +539,7 @@ nav a{color:var(--deep); background:rgba(246,234,208,.94); border:2px solid var(
 nav a:hover{color:var(--terracotta)}
 .back{background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; color:var(--deep); box-shadow:0 3px 8px rgba(59,36,18,.25)}
 footer{background:rgba(246,234,208,.92); color:var(--deep); font-weight:bold}
+article.paper{position:relative}
 """
 
 def page(title, body, active="", scene=None, extra_css="", extra_html=""):
@@ -630,11 +632,15 @@ def parse_story(lines, fallback_title):
 
 GLYPH_ROW = '𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 '
 
+_GLYPHS = ['𓀀', '𓉹', '𓇳']
+GLYPH_H = ''.join(f'<span>{_GLYPHS[i % 3]}</span>' for i in range(44))
+GLYPH_V = ''.join(f'<span>{_GLYPHS[i % 3]}</span>' for i in range(70))
+
 def story_html(title, byline, blocks, prev_link, next_link):
     out = [f'<a class="back" href="../index.html">&larr; Back to all stories</a>']
     out.append('<article class="paper">')
-    out.append(f'<div class="gl gl-top">{GLYPH_ROW}</div><div class="gl gl-bottom">{GLYPH_ROW}</div>')
-    out.append(f'<div class="gl gl-left">{GLYPH_ROW}</div><div class="gl gl-right">{GLYPH_ROW}</div>')
+    out.append(f'<div class="gl gl-top">{GLYPH_H}</div><div class="gl gl-bottom">{GLYPH_H}</div>')
+    out.append(f'<div class="gl gl-left">{GLYPH_V}</div><div class="gl gl-right">{GLYPH_V}</div>')
     out.append(f"<h1>{html.escape(title)}</h1>")
     if byline:
         out.append(f'<div class="byline">{html.escape(byline)}</div>')
@@ -652,6 +658,7 @@ def story_html(title, byline, blocks, prev_link, next_link):
             first_para = False
     out.append('<div class="end">&#10086; &#10086; &#10086;</div>')
     out.append("</article>")
+    out.append("<script>(function(){var G=['𓀀', '𓉹', '𓇳'];function fill(el,n){el.textContent='';for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=G[i%3];el.appendChild(s);}}function run(){document.querySelectorAll('.gl-top,.gl-bottom').forEach(function(e){fill(e,Math.max(4,Math.floor(e.clientWidth/24)))});document.querySelectorAll('.gl-left,.gl-right').forEach(function(e){fill(e,Math.max(4,Math.floor(e.clientHeight/24)))});}run();window.addEventListener('resize',run);})();</script>")
     nav = []
     if prev_link:
         nav.append(f'<a class="card read" href="{prev_link[0]}">&larr; {html.escape(prev_link[1])}</a>')
