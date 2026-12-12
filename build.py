@@ -467,9 +467,9 @@ BANNER_HTML = """<div class="home-banner" aria-hidden="true">
 
 HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
-.tab-btn{font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:9px 18px; box-shadow:0 4px 10px rgba(59,36,18,.25)}
-.tab-btn:hover{filter:brightness(1.05)}
-.tab-btn.active{background:linear-gradient(180deg,var(--terracotta),var(--deep)); color:var(--sand-light)}
+.tab-btn{font-family:\"Cinzel Decorative\",\"Cinzel\",Georgia,serif; font-weight:700; font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; color:#e2b24a; background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:9px 18px; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
+.tab-btn:hover{border-color:#e2b24a; color:#f6d67a}
+.tab-btn.active{color:#fbe3a0; border-color:#e2b24a; box-shadow:inset 0 2px 4px rgba(0,0,0,.8), 0 0 0 2px rgba(226,178,74,.35), 0 4px 10px rgba(30,12,4,.4)}
 .tab-panel[hidden]{display:none !important}
 .tab-h{color:var(--deep); margin:0 0 8px; font-size:1.7rem; text-align:center}
 .info-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; margin-top:18px}
