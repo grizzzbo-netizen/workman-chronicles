@@ -467,6 +467,7 @@ BANNER_HTML = """<div class="home-banner" aria-hidden="true">
 
 HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
+.stone-intro{background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:16px 22px; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); font-family:\"Marcellus\",\"Cinzel\",Georgia,serif; font-weight:400; font-size:1.12rem; line-height:1.7; letter-spacing:.03em; text-transform:lowercase; color:#e2b24a; text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
 .tab-btn{font-family:\"Cinzel Decorative\",\"Cinzel\",Georgia,serif; font-weight:700; font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; color:#e2b24a; background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:9px 18px; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
 .tab-btn:hover{border-color:#e2b24a; color:#f6d67a}
 .tab-btn.active{color:#fbe3a0; border-color:#e2b24a; box-shadow:inset 0 2px 4px rgba(0,0,0,.8), 0 0 0 2px rgba(226,178,74,.35), 0 4px 10px rgba(30,12,4,.4)}
@@ -550,7 +551,7 @@ def _page_raw(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cinzel+Decorative:wght@700&family=Marcellus&display=swap" rel="stylesheet">
 <title>{html.escape(title)} | {SITE_TITLE}</title>
 <style>{CSS}{READ_CSS}{HOME_CSS if active != 'story' else ''}{extra_css}</style>
 </head><body class="{'home' if (scene is None and active != 'story') else ''}">
@@ -727,7 +728,7 @@ def build():
         cards_html = f'<div class="book-grid">{"".join(cards)}</div>'
     home_body = HOME_TABS + (
         '<section class="tab-panel" id="tab-stories">'
-        f'<p class="intro">Follow the Workman family as they journey through the land of the pharaohs. '
+        f'<p class="intro stone-intro">Follow the Workman family as they journey through the land of the pharaohs. '
         f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
         + HOME_NAMES + HOME_EGYPT + gods_tab_html() + HOME_GAME + coloring_tab_html() + animals_tab_html() + more_tabs_html() + HOME_LEARN + HOME_OPTIONS
     )
