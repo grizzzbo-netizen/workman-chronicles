@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Road to the Pyramids: Book 8 | The Workman Family Chronicles</title>
+<style>
+:root{
+  --sand:#e9d3a6; --sand-light:#f6ead0; --terracotta:#a8532b; --deep:#5a2e16;
+  --gold:#c99a2e; --lapis:#1f4e8c; --ink:#3b2412; --turquoise:#2a8c8a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Georgia,"Times New Roman",serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,240,200,.5), transparent 40%),
+    linear-gradient(180deg,#f3e2b8 0%,#e6c98f 100%);
+  min-height:100vh; line-height:1.8;
+}
+header{
+  text-align:center; padding:48px 20px 24px; position:relative;
+  background:linear-gradient(180deg,var(--deep),var(--terracotta));
+  color:var(--sand-light); border-bottom:6px solid var(--gold);
+}
+header h1{margin:0; font-size:2.6rem; letter-spacing:.06em; text-transform:uppercase}
+header p{margin:8px 0 0; font-style:italic; color:var(--sand)}
+.frieze{display:block; margin:0 auto; width:min(640px,90%); height:44px}
+nav{text-align:center; padding:12px}
+nav a{color:var(--deep); margin:0 12px; text-decoration:none; font-weight:bold}
+nav a:hover{color:var(--terracotta); text-decoration:underline}
+main{max-width:860px; margin:0 auto; padding:24px 22px 60px}
+.card-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; margin-top:20px}
+.card{
+  background:var(--sand-light); border:3px double var(--gold); border-radius:14px;
+  padding:22px; text-decoration:none; color:var(--ink);
+  box-shadow:0 6px 14px rgba(90,46,22,.25); transition:transform .15s;
+}
+.card:hover{transform:translateY(-4px)}
+.card .num{color:var(--lapis); font-size:.85rem; letter-spacing:.15em; text-transform:uppercase}
+.card h2{margin:6px 0 8px; font-size:1.4rem; color:var(--deep)}
+.card p{margin:0; font-size:.95rem; color:#6b4a2b}
+.card .read{display:inline-block; margin-top:12px; color:var(--turquoise); font-weight:bold}
+.intro{text-align:center; font-size:1.1rem; max-width:620px; margin:0 auto}
+article{background:var(--sand-light); border:3px double var(--gold); border-radius:14px;
+  padding:40px 46px; box-shadow:0 8px 20px rgba(90,46,22,.2)}
+article h1{font-size:2.2rem; color:var(--deep); text-align:center; margin:0 0 6px}
+article .byline{text-align:center; color:var(--lapis); font-style:italic; margin-bottom:28px}
+article h2{color:var(--terracotta); padding-top:0; margin-top:40px; font-size:calc(1.5rem * var(--text-scale,1)); text-align:center}
+article h2::before{content:"\13002 \132F9 \131F3 \132F9 \13002"; display:block; font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; color:var(--lapis); font-size:1.4rem; letter-spacing:.35em; margin-bottom:8px}
+article p{font-size:calc(1.1rem * var(--text-scale,1)); text-indent:1.6em; margin:0 0 1em; text-align:justify}
+article p.noindent{text-indent:0}
+.dropcap::first-letter{float:left; font-size:3.8rem; line-height:.9; padding:6px 10px 0 0; color:var(--lapis); font-weight:bold}
+.back{display:inline-block; margin:0 0 18px; color:var(--deep); font-weight:bold; text-decoration:none}
+.end{text-align:center; color:var(--gold); font-size:1.6rem; margin-top:30px}
+footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; border-top:4px solid var(--gold)}
+
+.scene{position:fixed; inset:0; z-index:-3; background-size:cover; background-position:center; background-repeat:no-repeat}
+.scene::after{content:""; position:absolute; inset:0; background:linear-gradient(rgba(246,234,208,.10),rgba(90,46,22,.35))}
+.scene.home::after{background:linear-gradient(rgba(255,240,200,.05),rgba(59,36,18,.15))}
+.shimmer{position:fixed; left:0; right:0; bottom:0; height:38%; z-index:-2; pointer-events:none;
+  background:repeating-linear-gradient(100deg, rgba(255,250,225,0) 0 40px, rgba(255,250,225,.22) 60px, rgba(255,250,225,0) 90px);
+  background-size:300px 100%; mix-blend-mode:soft-light; animation:shimmer 14s linear infinite}
+@keyframes shimmer{from{background-position:0 0} to{background-position:600px 0}}
+.haze{position:fixed; top:-10%; left:-40%; width:180%; height:45%; z-index:-2; pointer-events:none; opacity:.35;
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,245,215,.8), rgba(255,245,215,0) 60%); animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)} to{transform:translateX(8%)}}
+.reeds{position:fixed; left:0; bottom:0; width:min(240px,40vw); height:60vh; z-index:-1; pointer-events:none}
+.reeds path{transform-box:view-box; animation:sway 5s ease-in-out infinite alternate}
+.reeds path:nth-child(2){animation-duration:6.5s; animation-delay:-2s}
+.reeds path:nth-child(3){animation-duration:4.2s; animation-delay:-1s}
+@keyframes sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
+.panel{background:rgba(246,234,208,.94); border:3px double var(--gold); border-radius:14px; padding:22px 26px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.intro{background:rgba(246,234,208,.92); border:3px double var(--gold); border-radius:14px; padding:18px 22px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.story-top{background:rgba(246,234,208,.0)}
+
+article.paper{position:relative; margin-top:12px}
+article.paper{
+  background-color:#f3e3bd;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    repeating-linear-gradient(92deg, rgba(120,80,40,0.05) 0px, rgba(120,80,40,0.05) 2px, rgba(255,255,255,0) 2px, rgba(255,255,255,0) 11px),
+    repeating-linear-gradient(3deg, rgba(160,110,50,0.035) 0px, rgba(160,110,50,0.035) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 17px),
+    radial-gradient(ellipse at 30% 20%, rgba(255,250,230,0.5), rgba(255,250,230,0) 60%);
+  box-shadow:inset 0 0 40px rgba(120,70,30,0.18), 0 8px 20px rgba(59,36,18,0.25);
+}
+
+.back{margin-bottom:44px !important}
+.gl{position:absolute; display:flex; align-items:center; justify-content:space-between; overflow:hidden; pointer-events:none; box-sizing:border-box; color:#e2b84a; font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; background:repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.035) 0 1px, transparent 1px 4px), repeating-radial-gradient(circle at 70% 60%, rgba(0,0,0,.25) 0 1px, transparent 1px 5px), linear-gradient(180deg,#2f2823,#17130f); border:2px solid #b8891f; box-shadow:inset 0 0 6px rgba(0,0,0,.7), 0 2px 6px rgba(40,25,10,.35)}
+.gl span{display:block; line-height:1; font-size:14px; text-shadow:0 0 2px rgba(255,214,110,.55), 0 1px 0 rgba(0,0,0,.6)}
+.gl-top,.gl-bottom{left:-6px; right:-6px; height:24px; padding:0 12px; flex-direction:row}
+.gl-top{top:-30px} .gl-bottom{bottom:-30px}
+.gl-left,.gl-right{top:-6px; bottom:-6px; width:24px; padding:12px 0; flex-direction:column}
+.gl-left{left:-28px} .gl-right{right:-28px}
+@media (max-width:600px){ .gl-left{left:-12px} .gl-right{right:-12px} .gl-top,.gl-bottom{left:0; right:0} .gl-top,.gl-bottom{height:20px} }
+
+
+html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
+a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
+body.home, body.home *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, auto}
+body.home a, body.home button, body.home .card{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, pointer}
+body.reeds-off .reeds{display:none}
+.bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
+.bm-btn:hover{filter:brightness(1.1)}
+.bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
+.bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
+.bm-toast.bm-hide{opacity:0}
+@media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+@media (max-width:600px){ .game-card{padding:10px 12px; max-width:100%} .game-card h3{font-size:1.1rem; margin-bottom:4px} .game-card p{font-size:.9rem; margin-bottom:8px; line-height:1.35} .game-card button{padding:8px 18px; font-size:1rem} }
+
+
+.rd-panel{position:fixed; left:14px; bottom:14px; z-index:55; display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--sand-light); border:2px solid var(--gold); border-radius:14px; padding:8px 12px; box-shadow:0 6px 14px rgba(59,36,18,.3); font-family:Georgia,serif; color:var(--deep); max-width:calc(100vw - 150px)}
+.rd-panel .rd-title{font-weight:bold; letter-spacing:.08em; text-transform:uppercase; font-size:.75rem}
+.rd-panel button{font-family:Georgia,serif; font-weight:bold; background:var(--terracotta); color:var(--sand-light); border:none; border-radius:8px; padding:4px 10px; font-size:1rem}
+.rd-panel .rd-size{min-width:44px; text-align:center; font-size:.9rem}
+.rd-panel .rd-label{font-size:.85rem; display:flex; align-items:center; gap:6px}
+.rd-panel select{font-family:Georgia,serif; padding:3px 6px; border-radius:6px; border:1px solid var(--gold); background:#fff8e6; color:var(--ink)}
+html[data-theme=contrast] article.paper{background:#ffffff !important; background-image:none !important; color:#000 !important; box-shadow:0 0 0 3px #000 inset, 0 8px 20px rgba(0,0,0,.2)}
+html[data-theme=contrast] article p, html[data-theme=contrast] article h1, html[data-theme=contrast] article h2, html[data-theme=contrast] article .byline{color:#000 !important; text-shadow:none}
+html[data-theme=contrast] article p{font-weight:500}
+html[data-theme=contrast] article h2{color:#5a0000 !important}
+html[data-theme=contrast] .gl{background:#ffffff !important; color:#000 !important; border-color:#000 !important}
+html[data-theme=sepia] article.paper{background:#efdcaa !important; background-image:none !important; color:#3b2412 !important}
+html[data-theme=sepia] article p{color:#3b2412 !important}
+html[data-theme=sepia] .gl{background:#efdcaa !important}
+html[data-theme=dark] article.paper{background:#2a1d12 !important; background-image:none !important; color:#f3e6c8 !important; box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html[data-theme=dark] article p{color:#f3e6c8 !important}
+html[data-theme=dark] article h1{color:#f3e6c8 !important}
+html[data-theme=dark] article h2{color:#e9b860 !important}
+html[data-theme=dark] article .byline{color:#c9b38a !important}
+html[data-theme=dark] .gl{background:#2a1d12 !important; color:#e9b860 !important; border-color:#c99a2e !important}
+html[data-theme=dark] .back{color:#e9b860 !important}
+@media (max-width:600px){ .rd-panel{left:8px; bottom:auto; top:auto; bottom:70px; max-width:calc(100vw - 16px)} }
+
+
+.rd-panel{transition:transform .35s ease}
+.rd-panel.rd-closed{transform:translateX(calc(-100% - 40px))}
+.rd-tab{position:fixed; left:0; bottom:14px; z-index:56; font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--lapis),#15365f); border:2px solid var(--gold); border-left:none; border-radius:0 12px 12px 0; padding:8px 12px; box-shadow:0 4px 10px rgba(59,36,18,.3)}
+.rd-tab:hover{filter:brightness(1.12)}
+@media (prefers-reduced-motion: reduce){ .rd-panel{transition:none} }
+
+@media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
+
+@media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
+
+nav a{color:var(--deep); background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; margin:4px 8px; display:inline-block; box-shadow:0 3px 8px rgba(59,36,18,.25)}
+nav a:hover{color:var(--terracotta)}
+.back{background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; color:var(--deep); box-shadow:0 3px 8px rgba(59,36,18,.25)}
+footer{background:rgba(246,234,208,.92); color:var(--deep); font-weight:bold}
+article.paper{position:relative}
+main{padding-bottom:75vh}.narr{margin:0 0 18px} .narr-box{background:var(--sand-light); border:2px solid var(--gold); border-radius:12px; padding:12px 16px; text-align:center; max-width:560px; margin:0 auto 18px} .narr-title{font-weight:bold; color:var(--deep); margin-bottom:8px} .narr-box audio{width:100%; max-width:520px} .narr-dl{display:inline-block; margin-top:8px; color:var(--terracotta); font-weight:bold} .narr-msg{color:#8a2a1a; font-style:italic; margin:8px 0 0} .narr-opt{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; align-items:center; margin-top:14px} .narr-opt label{font-family:Georgia,serif; color:var(--deep); font-weight:bold}</style>
+</head><body class="">
+<div class="scene home" style="background-image:url('images/home-nile.jpg')"></div>
+<div class="haze"></div>
+<div class="shimmer"></div>
+<svg class="reeds" viewBox="0 0 240 360" aria-hidden="true">
+  <g fill="none" stroke="#3f6b2e" stroke-width="3" stroke-linecap="round">
+    <path style="transform-origin:40px 360px" d="M40 360 Q30 200 55 60"/>
+    <path style="transform-origin:90px 360px" d="M90 360 Q80 190 110 30"/>
+    <path style="transform-origin:150px 360px" d="M150 360 Q160 200 135 90"/>
+  </g>
+  <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
+</svg>
+
+
+<header>
+  <h1>The Workman Family Chronicles</h1>
+  <p>Adventures along the Nile in ancient Egypt</p>
+  <svg class="frieze" viewBox="0 0 640 44" aria-hidden="true">
+  <rect x="0" y="0" width="640" height="44" fill="none"/>
+  <g fill="none" stroke="#c99a2e" stroke-width="2">
+    <path d="M0 6 H640 M0 38 H640"/>
+  </g>
+  <g fill="#f6ead0" stroke="#c99a2e" stroke-width="1.5">
+    <path d="M20 36 Q10 22 20 8 Q30 22 20 36 Z" fill="#a8532b"/>
+    <circle cx="20" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M60 36 Q50 22 60 8 Q70 22 60 36 Z" fill="#a8532b"/>
+    <circle cx="60" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M100 36 Q90 22 100 8 Q110 22 100 36 Z" fill="#a8532b"/>
+    <circle cx="100" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M140 36 Q130 22 140 8 Q150 22 140 36 Z" fill="#a8532b"/>
+    <circle cx="140" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M180 36 Q170 22 180 8 Q190 22 180 36 Z" fill="#a8532b"/>
+    <circle cx="180" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M220 36 Q210 22 220 8 Q230 22 220 36 Z" fill="#a8532b"/>
+    <circle cx="220" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M260 36 Q250 22 260 8 Q270 22 260 36 Z" fill="#a8532b"/>
+    <circle cx="260" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M300 36 Q290 22 300 8 Q310 22 300 36 Z" fill="#a8532b"/>
+    <circle cx="300" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M340 36 Q330 22 340 8 Q350 22 340 36 Z" fill="#a8532b"/>
+    <circle cx="340" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M380 36 Q370 22 380 8 Q390 22 380 36 Z" fill="#a8532b"/>
+    <circle cx="380" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M420 36 Q410 22 420 8 Q430 22 420 36 Z" fill="#a8532b"/>
+    <circle cx="420" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M460 36 Q450 22 460 8 Q470 22 460 36 Z" fill="#a8532b"/>
+    <circle cx="460" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M500 36 Q490 22 500 8 Q510 22 500 36 Z" fill="#a8532b"/>
+    <circle cx="500" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M540 36 Q530 22 540 8 Q550 22 540 36 Z" fill="#a8532b"/>
+    <circle cx="540" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M580 36 Q570 22 580 8 Q590 22 580 36 Z" fill="#a8532b"/>
+    <circle cx="580" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M620 36 Q610 22 620 8 Q630 22 620 36 Z" fill="#a8532b"/>
+    <circle cx="620" cy="22" r="3" fill="#1f4e8c"/>
+  </g>
+</svg>
+</header>
+<nav><a href="../index.html">Home</a></nav>
+<main>
+<div class="narr" data-book="8" hidden></div><a class="back" href="../index.html">&larr; Back to all stories</a>
+<article class="paper">
+<div class="gl gl-top"><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span></div><div class="gl gl-bottom"><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span></div>
+<div class="gl gl-left"><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span></div><div class="gl gl-right"><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span><span>𓉹</span><span>𓇳</span><span>𓀀</span></div>
+<h1>The Road to the Pyramids: Book 8</h1>
+<div class="byline">The Workman Family</div>
+<h2>Part One: Water for the Barley</h2>
+<p class="dropcap" id="p-0">The barley had come up green across the north field in the weeks after the sowing, and Brayden walked out to see it every morning before the sun was over the eastern hills. He walked slowly now. His leg had never quite forgiven him for the reed-bed bull, and on cold mornings the knee would still lock if he stopped too long. But the walk was his, and he liked it. He liked the smell of wet earth at the edge of the canal, and the sound of the frogs going quiet one by one as the light came up, and the first green rows of the new crop pushing up through the black mud the flood had left behind.</p>
+<p id="p-1">It was the second month of Peret. The river had drawn back into its banks three months before, and the land had dried into a crust that cracked under the feet like old pottery. The farmers of the village called it the season of emergence, and it was the best time of the year to be a farmer, because the hard work was done. The seed was in the ground. The flood had done its work and gone home. Now the job was to keep the young plants alive until the harvest, and to keep them from being eaten, trampled, or washed away.</p>
+<p id="p-2">Brayden had not expected to love this season. He had spent most of his life on the water, and the farm had seemed to him a place for other people, slow and patient and a little dull. But this year he had sat on the bank every morning with his leg stretched out in front of him, and he had watched his father and his children work the earth, and he had come to see that the slowness was its own kind of skill.</p>
+<p id="p-3">Teal&#x27;c was already in the field when he arrived. The boy was seven now, thin and brown, with his grandfather&#x27;s jaw and his mother&#x27;s quick eyes. He had a hoe over his shoulder that was nearly as tall as he was, and he was walking up and down the rows with the careful, serious look he wore when he was trying to do something right.</p>
+<p id="p-4">&quot;Papa,&quot; he called, &quot;there are holes in the bank again. Grandfather says the water will come through if we don&#x27;t fix them.&quot;</p>
+<p id="p-5">Brayden limped down to the canal. The bank was cracked along a stretch of thirty paces, and a trickle of water was seeping through the mud at the bottom, dark and quiet, pooling in the furrows of the barley. It was not much. But if the trickle became a stream, the whole north field would lose its water, and the barley would wilt in the heat.</p>
+<p id="p-6">&quot;Good eyes,&quot; said Brayden. &quot;Go and tell your grandfather. And bring the reed mats and the baskets. We&#x27;ll need to pack the clay.&quot;</p>
+<p id="p-7">---</p>
+<p id="p-8">Bop was already coming down the bank with a basket of clay on his back and a spade in his hand. He was slower than he had been. The cough that had struck him in the autumn had never fully gone, and when he climbed the bank he stopped twice to catch his breath. But his hands were still strong, and his eyes still missed nothing.</p>
+<p id="p-9">&quot;The old bank is failing where the sycamore roots run under it,&quot; he said, dropping the basket beside the crack. &quot;Your grandfather planted that tree when he was a boy. Its roots have been wandering ever since.&quot;</p>
+<p id="p-10">&quot;Then we&#x27;ll cut the roots,&quot; said Teal&#x27;c.</p>
+<p id="p-11">&quot;We will not cut the sycamore,&quot; said Bop, with a look that made Teal&#x27;c grin. &quot;We will go around it. A tree that has stood that long has earned its place on the bank. We&#x27;ll work with its roots, not against them.&quot;</p>
+<p id="p-12">Brayden knelt beside his father and began to pack the clay into the crack, pressing it down with his palms and then tamping it with the flat of the spade. The work was hard on his leg, and he felt the sweat break out along his back. But it was steady, honest work, and there was a rhythm to it that he found he liked.</p>
+<p id="p-13">Connor came up the path from the village while they were working. He had a basket of stone chips slung over one shoulder and a mallet hanging from his belt, and he moved with the easy, quick grace of a man who had spent his whole life lifting heavy things and had never once been hurt by them. He was twenty-seven now, and he had grown into the thick, broad shoulders of the stoneyard. He had a quick grin and a quicker temper, and when he saw his brother kneeling in the mud he laughed out loud.</p>
+<p id="p-14">&quot;Look at the captain,&quot; Connor called. &quot;The great sea-captain, down on his knees with a basket of mud. Does the Red Sea know what it has lost?&quot;</p>
+<p id="p-15">&quot;The Red Sea can wait,&quot; said Brayden, without looking up. &quot;This bank cannot.&quot;</p>
+<p id="p-16">Connor dropped his basket and came down the slope, and for a while the two brothers worked side by side without speaking. Connor&#x27;s hands were quick and sure, shaping the clay the way he shaped stone, smoothing it with his thumbs until the surface was even and dense. Brayden watched him and was glad, in a quiet way, that his brother had come. It had been a long time since they had worked together like this.</p>
+<p id="p-17">&quot;The stoneyard is busy,&quot; Connor said at last. &quot;They&#x27;ve got a commission from the temple at Karnak for a new set of gateposts, and the foreman wants them ready before the festival. He&#x27;s shouting at everyone. He shouted at me this morning for breathing too loudly.&quot;</p>
+<p id="p-18">&quot;Did you breathe too loudly?&quot;</p>
+<p id="p-19">&quot;I may have.&quot; Connor smiled, and then the smile faded a little. &quot;Briana says I&#x27;ve been talking about the pyramid sites for a year. She says I need to decide one way or the other.&quot;</p>
+<p id="p-20">Brayden kept packing the clay. He had heard about it already, from Briana, in the courtyard the week before, and from his father, and from Munga, who had made a point of saying nothing and then saying everything with a single long look across the bread bowl. Connor wanted to move north, toward the great stone monuments near Memphis and Giza, where the masons of the realm were still working on the old tombs and temples and the royal stone workshops. He wanted the work, and the chance to see the greatest stonework in the world, and he wanted to be close to the men who could teach him more. Briana wanted to go, too. But she had not said so out loud yet, not in front of the family.</p>
+<p id="p-21">&quot;You&#x27;ll decide,&quot; said Brayden. &quot;You always do, eventually.&quot;</p>
+<p id="p-22">&quot;I&#x27;ll decide when I&#x27;m sure.&quot;</p>
+<p id="p-23">&quot;Then you&#x27;ll be sure when you&#x27;ve seen it,&quot; said Brayden. &quot;Go and look. Bring Briana. Take a month and see what the stone is like up there before you give up the house.&quot;</p>
+<p id="p-24">Connor looked at him for a long time. Then he picked up his spade and went back to the clay, and he did not say anything more about it, but Brayden saw the set of his shoulders change. He had been waiting for permission, Brayden realized. He had been waiting for someone in the family to tell him that he was allowed to want something different.</p>
+<p id="p-25">---</p>
+<p id="p-26">The bank was finished by midday, and the trickle had stopped. Teal&#x27;c had packed the last of the clay with his bare hands, very seriously, and when he stood up his arms were streaked to the elbows and he looked as proud as any sea-captain returning from a voyage.</p>
+<p id="p-27">Munga had come down to the field with bread and beer and a basket of dates, and she spread a reed mat in the shade of the sycamore and sat down with a grunt of satisfaction. She was sixty now, small and strong, with grey hair knotted tight at the back of her head and a face that had weathered every flood and drought the Theban fields could throw at it. Her hands were quick and dry, and when she gave a child a date she always pressed it into their palm rather than dropping it, so that they would remember it was given with care.</p>
+<p id="p-28">&quot;Sit,&quot; she said to Teal&#x27;c, patting the mat. &quot;You&#x27;ve earned it. Your grandfather has been telling everyone that the bank will hold for a hundred years, and I have been telling him that a bank with a sycamore in it will hold for two hundred, if the sycamore is willing.&quot;</p>
+<p id="p-29">&quot;Will it be willing?&quot; asked Teal&#x27;c.</p>
+<p id="p-30">&quot;That depends on whether we keep the water off its roots,&quot; said Munga. &quot;Trees are like children. They don&#x27;t mind being scolded, as long as they know they are still loved.&quot;</p>
+<p id="p-31">Asher came running up from the lower field with his shirt torn and a long scratch down one arm. He was five now, round-cheeked and fearless, and he flung himself onto the mat beside his grandmother without bothering to take off his sandals.</p>
+<p id="p-32">&quot;Grandmother, there was a goose,&quot; he said breathlessly. &quot;A huge one. It stole my bread.&quot;</p>
+<p id="p-33">&quot;Did you eat the goose?&quot;</p>
+<p id="p-34">&quot;No,&quot; said Asher, horrified. &quot;It was too big. It chased me into the reeds.&quot;</p>
+<p id="p-35">&quot;That is what geese are for,&quot; said Munga, and handed him a date. &quot;Now you know. A goose will steal your bread, but it will not steal your heart, if you keep your wits about you. Next time, put a stone in your pocket and let the goose take the bread. It will be happier with one thing than with two.&quot;</p>
+<p id="p-36">Brayden laughed, and so did Teal&#x27;c. Asher took the date, considered it for a long moment, and then ate it in two bites, looking pleased with himself.</p>
+<p id="p-37">---</p>
+<p id="p-38">Brooklyn came out in the afternoon with Hattie on her hip. The baby was walking now, or at least trying to, lurching from one grown-up&#x27;s knee to the next with the fierce determination of a child who has discovered that the world is large and mostly reachable. She had her grandfather&#x27;s dark eyes and her mother&#x27;s wide mouth, and when she saw Brayden she let out a squeal and reached for him with both arms.</p>
+<p id="p-39">He took her, and she grabbed his beard and pulled, hard, and he yelped, and everyone laughed.</p>
+<p id="p-40">Brooklyn sat down beside him on the mat. She had a small bundle of linen under her arm, freshly dyed in a deep blue, and she laid it across her knees and smoothed it with both hands.</p>
+<p id="p-41">&quot;Mesu wants a shawl for her daughter&#x27;s wedding,&quot; she said. &quot;She has paid half in advance, in grain. The rest comes at the harvest. I have three weeks to finish it.&quot;</p>
+<p id="p-42">&quot;Can you finish it in three weeks?&quot;</p>
+<p id="p-43">&quot;I can finish it in two, if the children stop pulling on the loom.&quot; Brooklyn glanced at Paisley, who was sitting cross-legged at the edge of the mat with a basket of shells in her lap, sorting them by size and colour with the seriousness of a scribe counting grain. &quot;Paisley is better at the loom than anyone I&#x27;ve ever taught, except my own mother. She has the patience for it.&quot;</p>
+<p id="p-44">Paisley looked up, and her face went pink with pleasure, and she went back to her shells without a word.</p>
+<p id="p-45">Brayden looked at his wife. She was thirty now, and she had grown into the strength of the household the way the barley grew into the field, slowly and then all at once. She had sat with the family through the fever, and the flood, and the long silence after the storm, and she had never once asked him to be less than he was. She had let him go to the sea. She had tied the new cord around his wrist. And she had not asked him to stay on the farm, not in so many words, but she had made it clear that she would be glad if he did.</p>
+<p id="p-46">&quot;We&#x27;re going to travel, you know,&quot; he said quietly.</p>
+<p id="p-47">&quot;I know.&quot; She did not look up from the shawl. &quot;Your father said so this morning. He said we should take the children north to see the monuments, and the festival at Abydos, and Connor and Briana&#x27;s new house, if they find one. He said it&#x27;s been years since any of us saw the world beyond the Theban fields.&quot;</p>
+<p id="p-48">&quot;Do you want to go?&quot;</p>
+<p id="p-49">Brooklyn was silent for a while. The shawl lay on her knees, blue as the river on a clear morning.</p>
+<p id="p-50">&quot;I want the children to see it,&quot; she said at last. &quot;I want them to know the names of the places their grandparents only heard about. And I want to stand in front of the stones at Abydos and say the names of the men who were lost.&quot; She paused. &quot;I think we all need that. Even Teal&#x27;c, though he would never say so.&quot;</p>
+<p id="p-51">---</p>
+<p id="p-52">The farm work that remained before the journey was long, and it took the whole household to finish it.</p>
+<p id="p-53">The barley needed water every few days, and Brayden and Bop worked the shaduf at the canal from dawn to dusk, lifting the water up the bank in leather buckets and tipping it into the channels that ran between the rows. The shaduf was an old machine, a long pole balanced on a post with a bucket on one end and a stone on the other, and it took two men to work it well. Brayden had never liked it. It required patience and a steady hand, and he had always been impatient. Now he found that he liked the rhythm of it, the way the bucket rose and fell, the sound of water splashing into the channel, the smell of wet earth rising in the heat.</p>
+<p id="p-54">The birds had to be driven away from the young shoots. Geese came in the morning, and quail in the evening, and the children were sent out with slings and sticks to chase them. Asher took the job with enormous seriousness and a stone in each pocket, as his grandmother had advised, and he managed to chase away more birds than anyone else, though he also managed to fall into the canal twice and emerge with a fish in his tunic.</p>
+<p id="p-55">The goats had to be moved to the far pasture, away from the new barley, and the donkey had to be fed. The granary had to be checked for rats, and its clay seal had to be repaired after the damp of the flood. And the tools had to be sharpened and oiled and hung back on the wall in their proper places, the hoes beside the sickles and the baskets beside the sacks, so that the harvest could begin the moment the barley was ripe.</p>
+<p id="p-56">It was too much work for one family to finish in a month, and Brayden knew it. His leg would not carry him through all of it. Bop&#x27;s cough would not let him work long in the heat. And the children, though willing, were still children. So they needed help.</p>
+<p id="p-57">---</p>
+<p id="p-58">The help came from the next village, in the person of a broad, quiet man named Khonsu, who had farmed the land on the far side of the canal for twenty years and had lost his own fields in the flood two years before. He stood at the edge of the north field on a grey morning, with his wife Tiy beside him and their son Mery peering from behind his mother&#x27;s skirt, and he looked at the barley with the expression of a man who had not seen growing things for a long time.</p>
+<p id="p-59">&quot;I can water,&quot; he said. &quot;I can weed and I can drive birds. My boy is quick with a sling. My wife can cook and mend nets and keep the goats out of trouble. We need a roof for the winter and a share of the harvest. That is all we ask.&quot;</p>
+<p id="p-60">Brayden looked at him for a long moment. He thought about the Sea-Hawk, and the crew who had trusted him, and the men who were still missing and had been lost to the sea on his watch. He thought about what it meant to hand over the work of a field to someone else, and to trust them to do it honestly.</p>
+<p id="p-61">&quot;You&#x27;ll have the south house,&quot; he said. &quot;The one by the granary. And a tenth of the harvest, and two bolts of linen for your wife at the end of the season, from my wife&#x27;s loom.&quot;</p>
+<p id="p-62">Khonsu&#x27;s eyes widened, and then he looked at the field again, and something in his face eased.</p>
+<p id="p-63">&quot;You are a generous master,&quot; he said.</p>
+<p id="p-64">&quot;I&#x27;m not a master,&quot; said Brayden. &quot;I&#x27;m a farmer who has been taught by the sea that he cannot do everything alone.&quot;</p>
+<p id="p-65">He had meant it as a joke. But Tiy looked at him sharply, and then nodded, as if she understood something that he had not yet said out loud.</p>
+<p id="p-66">---</p>
+<p id="p-67">That evening, when the children were in bed and the lamps were low, Brayden sat on the step of the house and watched the last light go out of the sky. The river was quiet. The frogs had started up again in the canal, and somewhere in the reeds a heron was calling, a long, lonely cry that carried across the water.</p>
+<p id="p-68">Munga came out and sat beside him. She had a cup of beer in each hand, and she gave him one and kept the other, and for a long time neither of them spoke.</p>
+<p id="p-69">&quot;You&#x27;re thinking about the sea,&quot; she said finally.</p>
+<p id="p-70">&quot;I&#x27;m thinking about the bank,&quot; said Brayden. &quot;The one we fixed today. It will hold, won&#x27;t it?&quot;</p>
+<p id="p-71">&quot;It will hold for as long as someone remembers to look at it,&quot; said Munga. &quot;That is the only thing that holds anything, my son. Remembering to look.&quot;</p>
+<p id="p-72">He smiled, and drank, and the beer was cool and sweet on his tongue. Across the courtyard he could hear Brooklyn singing softly to Hattie, a lullaby that he had heard a hundred times and never quite learned the words to.</p>
+<p id="p-73">&quot;The children are asking about the road north,&quot; said Munga. &quot;They want to know what they will see. Teal&#x27;c wants to see the pyramids. Asher wants to see a crocodile that is bigger than the boat. Paisley wants to find a shell that is bigger than the one you gave her.&quot;</p>
+<p id="p-74">&quot;And what do you want?&quot;</p>
+<p id="p-75">Munga was quiet for a while, looking out at the dark shape of the sycamore against the stars.</p>
+<p id="p-76">&quot;I want to see the stones,&quot; she said. &quot;The ones they put up for the dead. I want to stand in front of them and say the names of the people I have lost, and I want to hear my grandchildren say them after me.&quot; She paused, and her voice was very steady. &quot;There are more names than you know, Brayden. More than I have ever told you.&quot;</p>
+<p id="p-77">He turned to look at her. But she had already lifted her cup and was looking at the stars again, and her face in the lamplight was calm and unreadable, the way it always was when she was holding something heavy and did not intend to put it down yet.</p>
+<p id="p-78">&quot;We&#x27;ll go to Abydos,&quot; he said quietly. &quot;All of us.&quot;</p>
+<p id="p-79">&quot;Yes,&quot; said Munga. &quot;All of us.&quot;</p>
+<h2>Part Two: The Road North</h2>
+<p class="dropcap" id="p-80">They left on the fourth day of the second month of Peret, in the cool hour before the sun rose over the eastern hills, on a river barge that had been hired from a merchant in Thebes and that smelled of cedar, bitumen, and old fish. Its captain was a round, cheerful man named Nebwy, who had sailed the Nile between Thebes and the delta for thirty years and who greeted the family at the landing with a bow so deep that Asher giggled and tried to copy it, and fell over.</p>
+<p id="p-81">&quot;Mind the captain&#x27;s manners,&quot; said Munga, catching her grandson by the collar. &quot;He has promised to take us safely to Abydos, and I intend to hold him to it.&quot;</p>
+<p id="p-82">&quot;I always keep my promises, Mother Munga,&quot; said Nebwy, with a wink. &quot;The river keeps the rest.&quot;</p>
+<p id="p-83">The barge was long and flat, with a single square sail of patched linen and a cabin at the stern roofed with reed matting. There was room for the whole family, and for the goats they were taking as far as the first market town, and for the bags of grain and the baskets of linen and the clay jars of beer and oil that Munga insisted on packing, as though the journey would last a year instead of a month. Brayden stood at the rail and counted them all twice, the way he counted cargo, and then gave up and let his mother-in-law do as she pleased.</p>
+<p id="p-84">Connor and Briana came down the landing as the sun broke over the hills, their arms full of bundles and their faces flushed with sleep and excitement. Connor was carrying a leather tool case that he had clearly packed himself and would not let anyone else touch. Briana had a small woven basket on her hip, and when she saw Brooklyn at the rail she waved, and her smile was wide and bright, the way it had not been for a long time.</p>
+<p id="p-85">&quot;We&#x27;re coming,&quot; Connor shouted, before anyone had asked. &quot;We&#x27;ve decided. We&#x27;re going to see the stone.&quot;</p>
+<p id="p-86">&quot;You decided yesterday,&quot; said Brayden, laughing.</p>
+<p id="p-87">&quot;I decided on the walk home,&quot; said Connor. &quot;Briana made me say it out loud three times, to make sure I meant it.&quot;</p>
+<p id="p-88">&quot;I meant it the first time,&quot; said Briana, climbing aboard with a graceful jump and offering her hand to help her husband after her. &quot;He just likes to be asked twice.&quot;</p>
+<p id="p-89">---</p>
+<p id="p-90">The first days on the river were easy, and the children loved them.</p>
+<p id="p-91">The wind came up from the south in the morning, and Nebwy&#x27;s crew hoisted the sail and let the barge drift north with the current, and by midday the sky was a clear, endless blue and the banks were sliding past like a painted scroll. On the east side the fields were green and gold, the barley standing thick and tall and the first fields of flax blooming a soft, startling blue. On the west the desert edge rose pale and brown above the river, and far off, against the sky, the cliffs of the western valley caught the light like fire. Teal&#x27;c stood at the bow for hours, his hands on the rail, watching the river unroll in front of him. Brayden had never seen his son so still.</p>
+<p id="p-92">&quot;You&#x27;ll be a captain yet,&quot; Brayden said, coming up behind him.</p>
+<p id="p-93">&quot;I want to be a farmer,&quot; said Teal&#x27;c, without turning around. &quot;And I want to be a captain. And I want to see the pyramids.&quot;</p>
+<p id="p-94">&quot;You can do all three.&quot;</p>
+<p id="p-95">&quot;Can I?&quot; Teal&#x27;c looked up at him, and his face was serious. &quot;Grandfather said that a man can only do one thing well in his life. He said if you try to do three things, you do all of them badly.&quot;</p>
+<p id="p-96">&quot;Your grandfather is right, usually,&quot; said Brayden. &quot;But he&#x27;s wrong about this. Your grandfather was a farmer his whole life, and he still has the best boat on the Theban reach.&quot;</p>
+<p id="p-97">Teal&#x27;c considered this. &quot;Is his boat better than yours?&quot;</p>
+<p id="p-98">&quot;No,&quot; said Brayden. &quot;But he doesn&#x27;t have to sail it to the Red Sea.&quot;</p>
+<p id="p-99">---</p>
+<p id="p-100">Asher&#x27;s crocodile appeared on the second morning, just as Munga had predicted it would.</p>
+<p id="p-101">It was a fisherman&#x27;s boy who saw it first, a skinny lad of about twelve named Anhur, who was poling a reed skiff along the eastern bank and shouting at his brothers in the bushes. He saw the barge and waved, and then he saw Asher, who was standing at the rail with his mouth open and his eyes wide, and he laughed and pointed at the water.</p>
+<p id="p-102">&quot;You want to see a big one?&quot; he called. &quot;Look there!&quot;</p>
+<p id="p-103">Asher looked. And there, in the shallows below the bank, half-hidden among the reeds, lay a crocodile so long and so still that at first Brayden thought it was a log. Then it blinked, and the ridged back shifted slightly under the water, and the long jaws parted in a slow, deliberate yawn that showed rows of pale, ugly teeth.</p>
+<p id="p-104">&quot;Papa,&quot; whispered Asher, very quietly. &quot;It&#x27;s bigger than the boat.&quot;</p>
+<p id="p-105">It was not bigger than the boat. But it was big enough, and Brayden felt the old familiar chill run down his spine. He thought of the reed bed in the spring, and the bull hippopotamus that had torn his leg open, and the way the water had turned red around him while the men screamed.</p>
+<p id="p-106">&quot;Stand back from the rail,&quot; he said, and his voice was steady. &quot;Right back. Behind the mast. Now.&quot;</p>
+<p id="p-107">Asher did not argue. For once in his life he simply obeyed, and stood behind the mast with his arms wrapped around its base, staring at the crocodile with the enormous, quiet attention of a boy who has been told something important.</p>
+<p id="p-108">The crocodile sank slowly into the water and was gone.</p>
+<p id="p-109">&quot;Did you see it?&quot; Asher breathed. &quot;Did you see its eyes?&quot;</p>
+<p id="p-110">&quot;I saw them,&quot; said Brayden.</p>
+<p id="p-111">&quot;It was looking at me.&quot;</p>
+<p id="p-112">&quot;It was looking at the fish,&quot; said Brayden. &quot;You were just in the way.&quot;</p>
+<p id="p-113">Asher thought about this for a long time, and then he laughed, and then he looked at his father with an expression of enormous respect.</p>
+<p id="p-114">&quot;Can we tell Teal&#x27;c?&quot; he asked. &quot;He&#x27;ll be so jealous.&quot;</p>
+<p id="p-115">---</p>
+<p id="p-116">At the first market town, Paisley found her bigger shell.</p>
+<p id="p-117">It was a small place, with a crooked jetty and a row of mud-brick houses and a market that spread out along the riverbank under a line of tattered awnings. Fish were being sold from baskets, and dried dates from sacks, and a jeweller was selling bronze rings and tiny carved amulets from a table covered with a faded red cloth. Paisley walked through the market with her hand in her mother&#x27;s and her eyes on everything, and when she came to a stall that sold sea shells from the Red Sea coast, she stopped dead and stared.</p>
+<p id="p-118">The shells were lovely. Some were pink and smooth, and some were white and spiralled like the one her father had brought her from the headland. There was a whole basket of them, sorted by size and colour, and a girl of about her own age sat behind it with her chin in her hands, looking bored.</p>
+<p id="p-119">&quot;Where did you get these?&quot; Paisley asked.</p>
+<p id="p-120">&quot;From the coast,&quot; said the girl. &quot;My uncle trades them with the sailors at Saww. He says the best ones come from the reefs off the headland, where the big ships went down a long time ago.&quot;</p>
+<p id="p-121">Paisley&#x27;s eyes went wide, and she looked at her father. Brayden was standing a few paces back, watching. He felt something tighten in his chest, and he thought about the headland, and the reef, and the chamber in the cliff with its strange stone door. He had promised Paisley a shell from the sea, and he had brought her one, a small white spiral that she kept in her basket and would not let anyone touch.</p>
+<p id="p-122">&quot;Choose one,&quot; he said, and his voice was rough. &quot;Your best. You have the coin for it.&quot;</p>
+<p id="p-123">Paisley chose a shell the size of her palm, pale rose and smooth, with a lip that curled like a wave. She held it in both hands and looked up at her father with an expression of such pure happiness that he had to look away for a moment.</p>
+<p id="p-124">&quot;It&#x27;s a real one,&quot; she said. &quot;From the sea.&quot;</p>
+<p id="p-125">&quot;It&#x27;s from the sea,&quot; said Brayden. &quot;I hope you&#x27;ll take care of it.&quot;</p>
+<p id="p-126">&quot;I&#x27;ll put it with the other one,&quot; said Paisley, with dignity. &quot;They can be friends.&quot;</p>
+<p id="p-127">---</p>
+<p id="p-128">Connor and Briana were the quietest of the family on the river. They sat together at the stern most evenings, talking softly, sometimes laughing and sometimes falling silent, while the barge drifted through the dark and the lamps of the fishing villages glowed along the banks.</p>
+<p id="p-129">Brayden watched them from the cabin door on the fourth evening. Briana had her head on Connor&#x27;s shoulder, and he was stroking her hair with the absent gentleness of a man who had long ago stopped thinking about what he was doing and had simply begun to love the person in front of him.</p>
+<p id="p-130">They were still childless. Brayden knew that. Everyone knew that. Briana had lost two babies in the first years of their marriage, both before they were fully formed, and she had never talked about it to anyone but Munga. And Munga had never talked about it to anyone but Briana. Brayden had asked his mother-in-law once, years before, why the two women were so close, and Brooklyn had said only that Munga had lost a child too, long ago, and that some kinds of grief make a bond that nothing else can break.</p>
+<p id="p-131">&quot;You&#x27;re thinking about Briana,&quot; said Munga, who had come up quietly behind him with a basket of bread.</p>
+<p id="p-132">&quot;I&#x27;m thinking about the river,&quot; said Brayden.</p>
+<p id="p-133">&quot;Liar,&quot; said Munga, but she said it kindly, and she handed him a loaf and went to sit with her daughter-in-law at the stern.</p>
+<p id="p-134">---</p>
+<p id="p-135">The barge reached Abydos on the eleventh day of the journey, in the golden hour before sunset, when the western cliffs turned the colour of fire and the river ran bright and red between the banks.</p>
+<p id="p-136">Abydos was not a large town, but it was an old one, and it had a presence that Brayden felt the moment the barge came round the last bend. The temples of the god stood on the western edge of the town, their brick walls painted white and gold, and beyond them the desert rose into a long, low ridge of sand and stone. The ridge was crowded with small tombs and shrines, and stones of every size and shape, and as the sun went down their shadows stretched out across the sand like the fingers of a hand.</p>
+<p id="p-137">&quot;That&#x27;s the holy ground,&quot; said Nebwy, from the steering oar. &quot;The place where the god Osiris is buried. Or where the people believe he is, which is the same thing in the end.&quot;</p>
+<p id="p-138">Teal&#x27;c had come to stand beside his father, and he was staring at the ridge with an expression of quiet awe.</p>
+<p id="p-139">&quot;Is it true that he was killed?&quot; he asked.</p>
+<p id="p-140">&quot;It&#x27;s a story,&quot; said Brayden. &quot;A very old one. Your grandmother knows it better than I do.&quot;</p>
+<p id="p-141">&quot;It&#x27;s true,&quot; said Munga, from the stern, quietly. &quot;The story is true. The god was killed, and his wife found him, and she brought him back to life long enough to give him a son. That son avenged him. And the dead have been coming to this place ever since, to remember him, and to ask for their own lives to be remembered too.&quot;</p>
+<p id="p-142">Teal&#x27;c looked at the ridge for a long time.</p>
+<p id="p-143">&quot;Then we&#x27;ll remember them too,&quot; he said. &quot;Won&#x27;t we?&quot;</p>
+<p id="p-144">Munga did not answer at once. Then she said, very gently, &quot;Yes. That&#x27;s why we came.&quot;</p>
+<p id="p-145">---</p>
+<p id="p-146">They spent the first morning in the town, and the second morning at the holy ground, walking slowly between the stones.</p>
+<p id="p-147">There were thousands of them, large and small, limestone and sandstone and wood, some carved with fine raised reliefs and some scratched with a few rough words by a hand in a hurry. Most had names. Some had the names of the dead and the names of their parents and the names of their children, and a few had only a single word, *remember*, cut into the surface in faded paint. Pilgrims moved among them in small groups, speaking in low voices, sometimes weeping and sometimes laughing. A priest in white linen walked along the path with a bowl of water and a bunch of green leaves, sprinkling the stones as he passed, and wherever he went the air smelled sweetly of myrrh and dust.</p>
+<p id="p-148">Brooklyn had brought a stone of her own. It was small and smooth, a pale limestone from the Theban quarries, and she had carried it all the way from home in a linen bag tied to her belt. She knelt beside a clear space near the foot of the ridge and laid it on the sand, and then she looked up at her husband.</p>
+<p id="p-149">&quot;We need a scribe,&quot; she said. &quot;To write the names.&quot;</p>
+<p id="p-150">Brayden nodded. He had already seen the scribes at the edge of the holy ground, sitting in the shade of a tamarisk with their reed pens and their small wooden palettes. He went to find one, and came back with an old man named Hori, who had kind eyes and a voice like a warm bath, and who listened gravely while Brooklyn told him the names.</p>
+<p id="p-151">&quot;Khenti,&quot; she said. &quot;First mate of the Sea-Hawk. Userhat, sailor. Pepi, sailor, seventeen years old. Hetep, sailor. Ankh, sailor. Nebamun, sailor.&quot;</p>
+<p id="p-152">Hori wrote them down carefully, one by one, in the neat, clear hand of a man who had done this many times. When he had finished, he read them back, and the names rang out over the sand like a small bell.</p>
+<p id="p-153">&quot;And the ship,&quot; said Brooklyn. &quot;The Sea-Hawk.&quot;</p>
+<p id="p-154">Hori added it, and then he looked up.</p>
+<p id="p-155">&quot;Are they dead?&quot; he asked, very softly.</p>
+<p id="p-156">&quot;They are missing,&quot; said Brooklyn. &quot;We presume that they are dead. We have not found them. But we have not stopped looking, in our hearts, either.&quot;</p>
+<p id="p-157">Hori nodded slowly. He did not say anything else. He simply wrote, at the bottom of the stone, a single line in red ochre: *Lost on the sea. Remembered on the land.*</p>
+<p id="p-158">---</p>
+<p id="p-159">Munga stood with them by the stone that evening, when the sun was low and the ridge was dark, and the children were gathered around her in a half circle on the sand.</p>
+<p id="p-160">She had not said much on the journey. She had cooked, and mended, and told stories, and watched the children with the quiet attention of a woman who was keeping a careful count of everyone she loved. But now she stood very straight, with her hands folded in front of her and her grey hair loose around her shoulders, and when she spoke her voice was clear and steady and carried across the sand.</p>
+<p id="p-161">&quot;I have a child in this place,&quot; she said.</p>
+<p id="p-162">The children went very still. Even Asher, who had been fidgeting with a pebble, put it down.</p>
+<p id="p-163">&quot;Her name was Sati,&quot; said Munga. &quot;She was my first daughter. She came in the season of the harvest, when the barley was gold. She was small, smaller than Hattie, with a face like a little bird and a voice like a reed flute. She lived for nine days.&quot;</p>
+<p id="p-164">Brayden had known. He had heard it before, once, from his father, in a whisper late at night. But he had never heard his mother-in-law say it out loud. He saw Brooklyn put a hand on her mother&#x27;s arm, and he saw Connor and Briana take each other&#x27;s hands, and he saw Teal&#x27;c&#x27;s face crumple for a moment before he forced it straight again.</p>
+<p id="p-165">&quot;I was young,&quot; said Munga. &quot;Younger than your mother, Teal&#x27;c. And I was angry. I was so angry, at the gods and at the river and at the physician who could not save her. I wanted someone to blame, and there was no one, and so I blamed myself. For years I could not look at a baby without feeling the ground give way under my feet.&quot;</p>
+<p id="p-166">She paused, and the silence on the sand was complete. Somewhere behind them, a priest was singing a low, slow song, and the words came to them soft and far away.</p>
+<p id="p-167">&quot;Your grandfather brought me here,&quot; said Munga. &quot;To this stone. He had heard that the dead could be remembered here, and he thought that if I said her name out loud, the anger might go somewhere it could be put down. He was right. It did not go away, not all at once. But it went somewhere. And I could carry the rest.&quot;</p>
+<p id="p-168">She knelt, slowly, with a small grunt of effort, and put her hand flat on the sand in front of the stone.</p>
+<p id="p-169">&quot;Loss is the flood,&quot; she said quietly. &quot;It comes up over everything. It takes the fields, and the houses, and the paths we walked on the day before. It leaves us standing in the water, wondering how we will ever see the land again. I know that feeling. You will know it too. You have already known it, some of you, and you will know it again, because it is part of living on this river.&quot;</p>
+<p id="p-170">Teal&#x27;c&#x27;s eyes were wet. Paisley had moved closer to her grandmother, and was leaning against her knee.</p>
+<p id="p-171">&quot;But the flood does not stay,&quot; said Munga. &quot;It goes down. It always goes down. And when it goes, it leaves something behind. The black silt, the richest soil in the world. Every farmer on the Nile knows that the land is made new each year by the water that tried to drown it. That is hope. It is not the absence of loss. It is what grows in the place where the loss was.&quot;</p>
+<p id="p-172">She reached out and touched Hattie&#x27;s cheek, very gently, where the baby sat on Brooklyn&#x27;s hip, sleeping.</p>
+<p id="p-173">&quot;And faith,&quot; said Munga, &quot;is the field you keep planting, even when you do not know what the river will take. You plant the barley, and you water it, and you drive the birds away, and you check the bank, because you believe that something will come up green. You do not know that it will. You cannot know. But you plant anyway, because the alternative is to stop, and to stop is to give the water the last word.&quot;</p>
+<p id="p-174">She looked up at the children, one by one.</p>
+<p id="p-175">&quot;You will each lose something,&quot; said Munga. &quot;I cannot stop that. No one can. But you can choose what the loss grows into. You can let it make you cruel, or you can let it make you careful. You can let it make you hard, or you can let it make you kind. I chose the second, most of the time. Not because I was wise, but because I had people who would not let me stop.&quot;</p>
+<p id="p-176">She held out her hand, and Teal&#x27;c came forward and took it, very solemnly. Then Paisley, then Asher, who did not know what to do with his hands and ended up holding his grandmother&#x27;s sleeve. Brooklyn came next, and Connor, and Briana, and Brayden last. They all stood in a circle around the little stone, with the priest singing softly in the distance and the first stars coming out over the ridge.</p>
+<p id="p-177">&quot;Now say the names,&quot; said Munga. &quot;All of them. The living and the lost. Say them out loud, so the sand can hear.&quot;</p>
+<p id="p-178">And one by one, in small, clear voices, they did.</p>
+<p id="p-179">&quot;Sati,&quot; said Teal&#x27;c.</p>
+<p id="p-180">&quot;Khenti,&quot; said Paisley, very seriously. &quot;Userhat. Pepi. Hetep. Ankh. Nebamun.&quot;</p>
+<p id="p-181">&quot;Sati,&quot; said Asher, and then, a little louder, as if he had only just realised what he was doing, &quot;Sati!&quot;</p>
+<p id="p-182">Munga closed her eyes, and her face was calm, and when she opened them again they were bright with tears that she did not bother to hide.</p>
+<p id="p-183">&quot;Good,&quot; she said. &quot;That&#x27;s good. Now you&#x27;re carrying it too.&quot;</p>
+<h2>Part Three: The Stone and the House</h2>
+<p class="dropcap" id="p-184">The barge reached Memphis eight days after they left Abydos, on a hot, bright morning when the river was low and the sand banks shone white on either side of the channel. The city rose out of the fields like a dream, a sprawl of brick walls and palm groves and tall white temple gates, with the long shadow of the royal palace falling across the northern quarter. And beyond the city, on the western edge of the desert, the pyramids stood against the sky.</p>
+<p id="p-185">Teal&#x27;c saw them first. He had been standing at the bow since before dawn, and when the land opened out and he caught sight of the great triangles on the horizon, he gave a cry that made Asher come running from the stern and Paisley drop her shells.</p>
+<p id="p-186">&quot;They&#x27;re real,&quot; Teal&#x27;c said. He sounded almost angry about it. &quot;They&#x27;re really real.&quot;</p>
+<p id="p-187">&quot;They&#x27;re older than your grandfather&#x27;s grandfather,&quot; said Brayden, coming up beside him. &quot;Older than anyone you know. Older than the Thebes temple, older than the stone at Abydos. The people who built them were dead before the first temple in Karnak was finished.&quot;</p>
+<p id="p-188">Teal&#x27;c looked at the pyramids for a long time. He did not speak. But his hand crept into his father&#x27;s, and Brayden did not pull away.</p>
+<p id="p-189">---</p>
+<p id="p-190">Connor had found a house, or thought he had.</p>
+<p id="p-191">He had sent a letter to Memphis three months before the journey, to a cousin who worked in the stoneyard of the royal workshops, and the cousin had written back that there was a house available on the edge of the masons&#x27; village, close to the Giza road and within a short walk of the old monuments. It had two rooms, a small courtyard, and a roof that was in need of repair. The rent was modest, and the owner was a widow who wanted a family to take it, and who did not much care whether the family was a stonemason and his wife or a pair of goat-herds from the south.</p>
+<p id="p-192">They walked to see it on the second morning, the whole family in a long, noisy line along the dusty road, past the stoneyards and the sawing pits and the great stacks of limestone blocks that rose higher than any house. The stone was pale and clean-cut, and it caught the morning sun and threw it back in blinding sheets. Teal&#x27;c ran his hand along one block as he passed and came away with white dust on his palm and a look of enormous satisfaction.</p>
+<p id="p-193">&quot;It&#x27;s like the sea,&quot; he said. &quot;It goes on forever.&quot;</p>
+<p id="p-194">&quot;That is the stone,&quot; said Connor, from the front of the line. He was walking very fast, as if he could not wait to get to the house. &quot;It doesn&#x27;t care how many times you cut it. It just waits for you to come back.&quot;</p>
+<p id="p-195">The house was small and plain, built of sun-dried brick and whitewashed in a rough, cheerful way. It had a fig tree in the courtyard, dusty and half-dead, and a well at the back that still gave sweet water. And beyond the back wall, if you climbed onto the roof, you could see the three great pyramids standing on the desert edge, their faces catching the light like polished gold.</p>
+<p id="p-196">Briana stood in the courtyard for a long time, looking up at them. She did not say anything. Then she went to the fig tree and touched one of its dry branches, very gently, with the tips of her fingers.</p>
+<p id="p-197">&quot;It needs water,&quot; she said.</p>
+<p id="p-198">&quot;It needs a great deal of water,&quot; said Munga, who had come in behind her. &quot;And someone who will not give up on it.&quot;</p>
+<p id="p-199">Briana turned round, and there was something in her face that Brayden had not seen since the autumn, a kind of open, eager hope that she had been carefully keeping folded away.</p>
+<p id="p-200">&quot;Yes,&quot; she said softly. &quot;I think it does.&quot;</p>
+<p id="p-201">---</p>
+<p id="p-202">They spent three days in Memphis, and each day brought something new.</p>
+<p id="p-203">Connor went to the royal stoneyard with his cousin and came back covered in dust, grinning from ear to ear. The foreman there, a grizzled old overseer named Amenhotep, had remembered him from the pyramid work years before, and had offered him a place on a crew that was clearing sand from around one of the old monuments near the Sphinx. The monuments were ancient, and the sand had been drifting over them for centuries, and the work was slow and dusty and dangerous, because the blocks were loose and the old stone could crack under a careless hand.</p>
+<p id="p-204">&quot;He said I have a good eye,&quot; said Connor, sitting on the courtyard step with his tool case open on his knees. &quot;He said I&#x27;ve got the patience for old stone, which is the only kind I&#x27;d want to work on anyway.&quot;</p>
+<p id="p-205">&quot;Did you tell him you were the best stonemason in Thebes?&quot;</p>
+<p id="p-206">&quot;I told him I was the second best,&quot; said Connor, with a grin. &quot;He said that was the kind of honesty a foreman could trust.&quot;</p>
+<p id="p-207">Briana laughed, and leaned against his shoulder, and looked out at the pyramids over the back wall.</p>
+<p id="p-208">&quot;I think we&#x27;ll stay,&quot; she said.</p>
+<p id="p-209">Connor went very still.</p>
+<p id="p-210">&quot;Really?&quot;</p>
+<p id="p-211">&quot;Really,&quot; said Briana. &quot;I&#x27;ve been thinking about it since Abydos. Since Munga stood in front of that stone and talked about the flood.&quot; She stopped, and her eyes went bright. &quot;I want to see what grows here. I want to see what we can make, here, where the stone is older than anything we&#x27;ve ever known. And I want us to be somewhere that feels like a place we chose.&quot;</p>
+<p id="p-212">Connor did not say anything. He just put his arms around her, and held her, and the tool case slid off his knees and landed on the courtyard stones with a clatter that made Asher jump and Teal&#x27;c laugh.</p>
+<p id="p-213">---</p>
+<p id="p-214">Teal&#x27;c spent his mornings at the edge of the old monuments, with a stonemason&#x27;s apprentice named Ruma, a thin, sharp-eyed boy of about twelve who had grown up in the village and knew every block and crack along the road. Ruma taught him to read the marks the masons had cut into the stone, the small signs and tallies that showed which crew had cut which block, and how many days it had taken, and who had been paid for it.</p>
+<p id="p-215">&quot;This one is from the time of the old kings,&quot; said Ruma, touching a faint mark on a corner stone with his fingertip. &quot;And this one is newer. Someone came back and put their sign on it, a long time after.&quot;</p>
+<p id="p-216">&quot;Why?&quot;</p>
+<p id="p-217">&quot;To say they were here,&quot; said Ruma. &quot;To say that they helped. People want to be remembered too, even when they&#x27;re only moving sand.&quot;</p>
+<p id="p-218">Teal&#x27;c thought about this for the rest of the day. That evening, when they were back in the courtyard, he took a stick and drew a small mark on the dusty wall of the house, a simple sign of two strokes and a dot, and he looked at his father with the grave, careful look of a boy who has just done something important.</p>
+<p id="p-219">&quot;That&#x27;s my mark,&quot; he said. &quot;For the farm. So they know we were here.&quot;</p>
+<p id="p-220">Brayden looked at the mark for a long time. Then he took the stick from Teal&#x27;c&#x27;s hand and drew another mark beside it, a small wave, the sign for water.</p>
+<p id="p-221">&quot;And that one&#x27;s mine,&quot; he said. &quot;For the canal. So they know we were fixing the bank.&quot;</p>
+<p id="p-222">---</p>
+<p id="p-223">Paisley found a friend in the village, a girl named Nefret who sold bread at the corner of the square and who had a laugh like a goose. The two of them spent the afternoons on the steps of the bakery, sorting shells and beads and bits of coloured glass that Nefret&#x27;s father brought home from the glassworks. Nefret had never seen the sea, and Paisley had seen it only once, and they argued about which one was the more beautiful for hours.</p>
+<p id="p-224">&quot;The sea is bigger,&quot; Nefret said.</p>
+<p id="p-225">&quot;The sea is wetter,&quot; said Paisley, very firmly, and Nefret laughed so hard that she fell off the step.</p>
+<p id="p-226">Brooklyn watched them from the doorway with her arms folded and a faint smile on her face.</p>
+<p id="p-227">&quot;She&#x27;ll be a good friend to that girl,&quot; said Munga, coming to stand beside her. &quot;Paisley always finds the ones who need a friend. She got it from me.&quot;</p>
+<p id="p-228">&quot;Did you find friends like that?&quot;</p>
+<p id="p-229">&quot;I found a whole village of them,&quot; said Munga. &quot;After the fever year. They came and sat with me at the well, and they never once asked me to tell them how I felt. They just brought bread.&quot;</p>
+<p id="p-230">Brooklyn was quiet for a moment. Then she said, carefully, &quot;Mother, have you ever thought about going back? To the place where you grew up?&quot;</p>
+<p id="p-231">Munga&#x27;s face did not change, but Brayden, watching from the courtyard, saw her shoulders tighten very slightly.</p>
+<p id="p-232">&quot;Every day,&quot; she said. &quot;But my home is where the children are. That is the only place I will ever be homesick for, because it is the only place I&#x27;ve ever been able to see clearly.&quot;</p>
+<p id="p-233">---</p>
+<p id="p-234">Asher had a crocodile story of his own to tell by the time they left Memphis, and he told it to everyone who would listen, and then to a few people who would not.</p>
+<p id="p-235">It was a good story, and it grew a little in the telling. By the third day, the crocodile was as long as a barge and had eyes like lamps, and Asher had single-handedly driven it off with a stick and a shout. Nefret listened to it with her mouth open. Ruma listened with the polite attention of a boy who had heard fishermen&#x27;s stories all his life. And Amenhotep, who came to the courtyard on the last evening to sit with Connor and Briana and drink a cup of beer, laughed so hard that he nearly choked.</p>
+<p id="p-236">&quot;That&#x27;s the best story I&#x27;ve heard since I was a boy,&quot; he said, wiping his eyes. &quot;And I&#x27;ve heard a lot of stories from crocodile-hunters.&quot;</p>
+<p id="p-237">&quot;It really happened,&quot; said Asher.</p>
+<p id="p-238">&quot;I&#x27;m sure it did,&quot; said Amenhotep. &quot;And I&#x27;m sure you were very brave. But mind this, young man. The crocodile was not trying to hurt you. It was just hungry, and you were in the way. The river doesn&#x27;t care about heroes. It only cares about where the water goes.&quot;</p>
+<p id="p-239">Asher considered this with great seriousness.</p>
+<p id="p-240">&quot;Then I&#x27;ll be careful next time,&quot; he said. &quot;I&#x27;ll wear a stone in my pocket.&quot;</p>
+<p id="p-241">---</p>
+<p id="p-242">Brayden walked out to the desert edge on the last evening, alone, with his leg aching and his breath coming short in the dry air.</p>
+<p id="p-243">The pyramids were quiet. The sun had gone down behind them, and their faces had turned from gold to rose to a deep, velvety grey, and the first stars were coming out above their peaks. There were no workers now, only the wind moving across the sand, and the long, thin cries of the birds circling over the fields below.</p>
+<p id="p-244">He had not expected to feel what he felt. He had thought, when they set out from Thebes, that he would be the one holding the family together, the captain of the caravan, the one who had to keep everyone safe. But the family had held itself together. Munga had spoken her piece at the stone. Connor and Briana had found their own road. Teal&#x27;c and Paisley and Asher had each found something that was theirs. And Brayden had found, somewhere along the river, that he did not need to be the captain of anything for the family to be whole.</p>
+<p id="p-245">He sat down on a block of old stone and looked at the pyramids. He thought of the Sea-Hawk, and the six men who were still missing, and the chamber in the cliff with its balance door and its riddle about fairness. He thought of the sea, which had taken so much from him, and which had given him back his son and his family and a new kind of life on the land.</p>
+<p id="p-246">He did not want to go back to sea, not as the captain. He knew that now. He would go back, one day, perhaps. He would sail to the mines, and he would bring home the copper, and he would tell his children about the storm and the stone door. But he would do it because he wanted to, not because he had something to prove. And he would take a backup, and a crew he trusted, and a family on the bank who would keep looking at the bank long after he had gone.</p>
+<p id="p-247">&quot;Papa!&quot;</p>
+<p id="p-248">He turned. Teal&#x27;c was running across the sand toward him, his tunic flapping and his face bright in the last of the light.</p>
+<p id="p-249">&quot;Grandmother says it&#x27;s time for supper,&quot; the boy called, breathless. &quot;And Mama says Hattie has learned a new word. She said *boat*, and she pointed at the river, and then she said *Papa*, and then she laughed.&quot;</p>
+<p id="p-250">Brayden laughed too, and got slowly to his feet, and held out his hand. Teal&#x27;c took it, and the two of them walked back across the sand toward the lights of the village, while behind them the pyramids stood quiet and patient in the dark, as they had stood for a thousand years and would stand for a thousand more.</p>
+<p id="p-251">---</p>
+<p id="p-252">They stayed one more night in the courtyard of the rented house, while Connor and Briana cleaned the fig tree and carried water from the well and laid the first new bricks in the broken corner of the roof. In the morning they stood on the step, the two of them, and waved as the rest of the family climbed back aboard the barge.</p>
+<p id="p-253">Briana was crying, and laughing, and waving with both hands.</p>
+<p id="p-254">&quot;Come home soon!&quot; she shouted. &quot;Bring the children! Bring the baby! Bring my mother-in-law&#x27;s cooking, I&#x27;ll starve without it!&quot;</p>
+<p id="p-255">&quot;We&#x27;ll come,&quot; called Munga, from the bow. &quot;Plant your figs. We&#x27;ll be back for the harvest.&quot;</p>
+<p id="p-256">&quot;You&#x27;ll be back for the harvest,&quot; said Connor, and his voice carried clear across the water. &quot;I&#x27;ll hold you to that!&quot;</p>
+<p id="p-257">The barge pulled away from the landing, and the current took it, and the house with its white walls and its dusty fig tree slid slowly out of sight behind the reeds.</p>
+<p id="p-258">Brooklyn stood beside Brayden at the rail, with Hattie on her hip. The baby was babbling happily and pointing at the river, and every few moments she shouted her new word, which was still *boat*, though it sounded very much like *bow*.</p>
+<p id="p-259">&quot;They&#x27;ll be all right,&quot; Brayden said quietly.</p>
+<p id="p-260">&quot;I know,&quot; said Brooklyn. She was quiet for a long time, watching the reeds. Then she said, almost to herself, &quot;I think they might have a child someday. I think Briana is going to make the fig tree grow.&quot;</p>
+<p id="p-261">Brayden looked at her.</p>
+<p id="p-262">&quot;Did she tell you that?&quot;</p>
+<p id="p-263">&quot;No,&quot; said Brooklyn. &quot;But Mother did. Last night. She said the two of them talked at the well for an hour, and when Briana came back, her face was different.&quot; She paused. &quot;Mother said it&#x27;s not for us to know yet. But she hopes.&quot;</p>
+<p id="p-264">Brayden put his arm around his wife&#x27;s shoulders and pulled her close, and Hattie shouted *boat* again, very loudly, and the barge turned into the current and began the long, slow journey home.</p>
+<h2>Part Four: The Harvest Is Coming</h2>
+<p class="dropcap" id="p-265">The journey home was slower than the journey north.</p>
+<p id="p-266">The river had not changed, but the wind had. It had turned against them in the second week, a stiff, steady breeze that blew straight down the channel from the north and would not let the sail fill, however Nebwy cursed or the crew hauled on the lines. So the men took to the oars and the poles, and the barge crawled up the Nile against the current, a few hundred paces a day, while the banks slid past so slowly that Asher said he could count the reeds if he wanted to.</p>
+<p id="p-267">&quot;This is what the river is like for people who have to go back,&quot; Munga said, leaning on the rail beside her grandson. &quot;It is much harder than going out.&quot;</p>
+<p id="p-268">&quot;Why?&quot;</p>
+<p id="p-269">&quot;Because you already know what you are leaving,&quot; said Munga. &quot;And you&#x27;re not sure what you will find when you get there.&quot;</p>
+<p id="p-270">Asher thought about that for a while. &quot;I want to find the goose,&quot; he said at last. &quot;The one that stole my bread.&quot;</p>
+<p id="p-271">&quot;You may find him,&quot; said Munga, with a faint smile. &quot;He&#x27;s probably waiting for you.&quot;</p>
+<p id="p-272">---</p>
+<p id="p-273">Khonsu had kept the farm in order while they were gone.</p>
+<p id="p-274">Brayden saw it the moment they came round the last bend of the canal, a little before sunset in the last days of the third month of Peret. The barley in the north field stood tall and dense, a rich deep green with the heads just beginning to swell, and the rows ran straight and clean between the channels. The bank was whole. There was no trickle of water at the bottom, no crack in the clay, and the sycamore&#x27;s roots had been mulched with straw and reed to keep the soil from drying out in the heat. The geese had been driven to the far pond, and the goats were grazing peacefully on the stubble of the old lower field. And in the courtyard of the south house, a small cooking fire was burning, and a thin plume of smoke was rising straight up into the still evening air.</p>
+<p id="p-275">Tiy was at the fire, stirring a clay pot. Her son Mery was sitting on the step beside her, sorting seeds into a basket with the grave concentration of a boy doing a task he has been trusted with. When he saw the barge he leapt up with a shout and came running down to the landing, and Asher, who had been waiting at the rail for an hour, leapt off the barge before it had even touched the mud.</p>
+<p id="p-276">The two boys met on the bank and stood looking at each other for a moment, as if they were sizing up a rival. Then Asher stuck out his hand.</p>
+<p id="p-277">&quot;I saw a crocodile,&quot; he said.</p>
+<p id="p-278">&quot;I saw a hippopotamus,&quot; said Mery, shaking hands solemnly. &quot;In the marsh, by the old wall. It was bigger than the granary.&quot;</p>
+<p id="p-279">&quot;Was it bigger than a crocodile?&quot;</p>
+<p id="p-280">&quot;Much bigger,&quot; said Mery. &quot;But it didn&#x27;t chase me. It was too busy eating reeds.&quot;</p>
+<p id="p-281">Asher considered this with great seriousness.</p>
+<p id="p-282">&quot;That&#x27;s not as good as a crocodile,&quot; he said finally.</p>
+<p id="p-283">&quot;No,&quot; agreed Mery, and the two boys sat down together on the bank and began, at once, to compare the sizes of every animal they had ever seen.</p>
+<p id="p-284">---</p>
+<p id="p-285">Brayden walked the fields that evening, slowly, with his leg aching and his staff in his hand, while the sun went down behind the western hills.</p>
+<p id="p-286">Khonsu walked beside him. He did not talk much, and Brayden did not mind. He had learned in the past month that the quiet man was thorough, and honest, and that he knew more about barley than any farmer in the village. He showed Brayden the places where the young plants had struggled and the places where they had grown strong, and he explained why. The south corner had too much shade from the wall, so it had grown slower. The channel by the sycamore had carried more water than the others, so the barley there was taller. And the birds had come in greater numbers on the third evening, when the wind had been from the east, so Mery had taken his sling to the far end of the field and driven them off until his arm ached.</p>
+<p id="p-287">&quot;He has a good arm,&quot; said Khonsu quietly. &quot;He&#x27;ll be a fine farmer, if the river lets him.&quot;</p>
+<p id="p-288">&quot;And if it doesn&#x27;t?&quot;</p>
+<p id="p-289">Khonsu paused, and looked out across the rows of deep green.</p>
+<p id="p-290">&quot;Then he&#x27;ll be a fine sailor,&quot; he said. &quot;Or a fine potter. Or a fine father. A good man is good wherever the water takes him.&quot;</p>
+<p id="p-291">Brayden thought about the Sea-Hawk, and Khenti&#x27;s wife, and the six names that Hori had written in red ochre on the stone at Abydos. He thought about Munga, kneeling in the sand with her hand flat against the earth.</p>
+<p id="p-292">&quot;That&#x27;s true,&quot; he said.</p>
+<p id="p-293">---</p>
+<p id="p-294">The barley was not ready. It would be months before the heads turned gold and the sickles came out. But Brayden could already feel the change coming. He pinched one of the swelling heads and the grain inside was soft and milky, sweet on the tongue, and a faint warm smell rose off the field in the afternoon sun. The stalks had begun to lean under their weight.</p>
+<p id="p-295">Harvest was coming. It was the season of Shemu, the time of low water, when the river fell back into its channel and the land lay bare and dry under a hot white sky. There would be long days in the field, and sweat, and stiff backs, and the sickles would ring against the stalks until the sun went down. There would be sheaves to carry and threshing floors to sweep and granaries to fill. And then the farmers would sit in the shade and count what they had, and wonder whether it would be enough to last until the flood came again.</p>
+<p id="p-296">Brayden had dreaded this season for most of his life. It had always seemed to him like a burden, a time when the work was endless and the rewards were slow. But now, standing in the golden field with a fistful of grain in his hand and his family coming down the path toward him, he found that he was looking forward to it.</p>
+<p id="p-297">&quot;We&#x27;ll need more hands,&quot; said Teal&#x27;c, running up through the rows with his sickle over his shoulder. He was thin and sunburnt and he had a streak of dust across his nose, and he looked more like his grandfather than he ever had before. &quot;Grandfather says the sickle is harder than it looks.&quot;</p>
+<p id="p-298">&quot;Your grandfather is right,&quot; said Brayden. &quot;He&#x27;s been right about most things.&quot;</p>
+<p id="p-299">&quot;Except the sea,&quot; said Teal&#x27;c, with a grin.</p>
+<p id="p-300">&quot;Except the sea,&quot; Brayden agreed. &quot;And maybe the goose.&quot;</p>
+<p id="p-301">---</p>
+<p id="p-302">Brooklyn finished Mesu&#x27;s shawl in the last week of the third month. It was a deep blue, the colour of the river on a clear morning, and she folded it carefully and tied it with a thread of white linen and a single knot at each corner. Paisley had done the last corner herself, with her tongue poking out of the side of her mouth and her face screwed up with concentration, and when she tied it she looked up at her mother with an expression of enormous pride.</p>
+<p id="p-303">&quot;It&#x27;s perfect,&quot; said Brooklyn, running her hand over the cloth. &quot;You did it perfectly.&quot;</p>
+<p id="p-304">&quot;Can I make one for Grandmother?&quot; asked Paisley.</p>
+<p id="p-305">&quot;You can make one for anyone you like,&quot; said Brooklyn. &quot;But it takes a long time, and you have to be patient, and you have to be willing to start again when you make a mistake.&quot;</p>
+<p id="p-306">&quot;I&#x27;ll start again,&quot; said Paisley, without hesitation. &quot;I&#x27;ll start again ten times.&quot;</p>
+<p id="p-307">Munga, who had been sitting in the doorway watching, got up and came over and put her hand on her granddaughter&#x27;s head.</p>
+<p id="p-308">&quot;That is faith, my girl,&quot; she said softly. &quot;The willingness to start again. You will need it more than you know.&quot;</p>
+<p id="p-309">Paisley looked up at her, frowning. &quot;Is it the same as hope?&quot;</p>
+<p id="p-310">Munga considered this, the way she considered everything, with her head slightly to one side.</p>
+<p id="p-311">&quot;Hope is what you feel when you look at the field,&quot; she said. &quot;Faith is what you do when you pick up the hoe. They are close cousins. But you can&#x27;t have one without the other, and it&#x27;s the hoe that feeds the family.&quot;</p>
+<p id="p-312">---</p>
+<p id="p-313">Brayden gathered the children on the last evening before they went back to the fields, in the courtyard of the house, under the old sycamore that had stood at the corner of the north field since before his grandfather was born.</p>
+<p id="p-314">It was not a formal thing. He had not planned it, and he did not give a speech. He simply sat down on the bench beneath the tree, with his leg stretched out in front of him and his back against the trunk, and he waited until they came and sat around him in a loose circle on the packed earth. Teal&#x27;c, Paisley, Asher. Hattie, who had fallen asleep in Brooklyn&#x27;s lap and had to be carried over, and who woke up long enough to shout *boat* and then drifted off again. Mery, who had been sent home but had come back with his mother&#x27;s permission and sat very still at the edge of the circle, as though he were trying not to be noticed.</p>
+<p id="p-315">&quot;I want to tell you about the sea,&quot; said Brayden.</p>
+<p id="p-316">They all looked at him. Asher&#x27;s mouth was open, and Paisley had her shell in her hand, and Teal&#x27;c was watching his father with the intent, serious look that Brayden had come to recognise as his son&#x27;s way of listening.</p>
+<p id="p-317">&quot;The sea took my boat,&quot; said Brayden. &quot;It took six good men. I don&#x27;t know where they are. I think they&#x27;re dead. And I&#x27;ve carried that for a long time, longer than you know.&quot;</p>
+<p id="p-318">He stopped. The sycamore rustled above them. Somewhere over the wall, the geese were calling to each other in the dusk.</p>
+<p id="p-319">&quot;But your grandmother told me something at the stone in Abydos,&quot; he said. &quot;She said that loss is the flood, and that the flood goes down, and that it leaves the land richer than before. And she said that faith is the field you keep planting, even when you don&#x27;t know what the river will take.&quot;</p>
+<p id="p-320">He looked at each of them in turn.</p>
+<p id="p-321">&quot;I didn&#x27;t understand it, then. I think I do now. The sea took those men, and I&#x27;ve been trying to hold on to them ever since, like a man trying to hold water in his hands. I can&#x27;t do it. Nobody can. But I can plant the field. I can fix the bank. I can teach Teal&#x27;c how to lift the shaduf and Paisley how to tie a knot and Asher how to drive the geese without falling in the canal. And I can teach you what your grandmother taught me, which is that the people you love are the thing that keeps you standing when the water comes.&quot;</p>
+<p id="p-322">Asher had tears on his face, though he did not seem to know it.</p>
+<p id="p-323">&quot;Will we see the sea again?&quot; he asked, in a very small voice.</p>
+<p id="p-324">&quot;Maybe,&quot; said Brayden. &quot;One day. When you&#x27;re older, and you know how to swim, and you have a crew you trust. Maybe then we&#x27;ll go back to the headland, and see if the reef still has a secret or two.&quot; He smiled. &quot;But not without a backup. And not without someone on the bank who knows the way home.&quot;</p>
+<p id="p-325">Teal&#x27;c leaned against his father&#x27;s shoulder, very quietly, the way he had when he was small.</p>
+<p id="p-326">&quot;I&#x27;ll be on the bank,&quot; he said.</p>
+<p id="p-327">&quot;I know you will,&quot; said Brayden, and put his arm around his son.</p>
+<p id="p-328">---</p>
+<p id="p-329">They had a feast that night, the whole household together, in the courtyard under the stars. Khonsu and Tiy came with a basket of their best bread, and Brooklyn had baked a honey cake, and Munga had brewed a pot of beer that was sweeter than any Brayden could remember tasting. There was roast goose, which Asher insisted on eating in honour of the bird that had stolen his bread, and dried fish from the river, and figs from the fig tree behind the granary that had finally, after many seasons, set a crop of small hard green fruit.</p>
+<p id="p-330">The children ate until they could barely move, and then they lay on the mats in the courtyard, sleepy and happy, while the adults talked quietly around them.</p>
+<p id="p-331">Connor&#x27;s letter arrived in the last week of the third month, brought by a runner from Memphis who had walked the whole way with the letter tied to his belt. It was short and crooked, written in the careful hand of a man who did not often write letters, and it said only that the fig tree in the courtyard had put out new leaves, and that Briana had been sick for two mornings in a row, and that the physician in Memphis had said it might be a good sickness, the kind that comes before a child.</p>
+<p id="p-332">Brooklyn read it aloud, twice. Then she put the letter down and looked out across the fields, where the barley stood tall and green in the wind.</p>
+<p id="p-333">&quot;I told you,&quot; said Munga, from the doorway. She was smiling, and her eyes were wet. &quot;I told you the fig tree would grow.&quot;</p>
+<p id="p-334">&quot;You said it would grow,&quot; said Brooklyn. &quot;You didn&#x27;t say it would grow fruit.&quot;</p>
+<p id="p-335">&quot;I&#x27;m very old,&quot; said Munga. &quot;I can&#x27;t be expected to remember everything.&quot;</p>
+<p id="p-336">She laughed, and Brooklyn laughed, and the sound drifted out across the fields in the warm afternoon air, mixing with the rustle of the barley and the calls of the geese.</p>
+<p id="p-337">Brayden stood at the edge of the north field with a hoe in his hand and his family behind him, and he looked out over the land that the river had given and the river had taken and given back again, the way it always did, the way it always would. The bank was whole. The barley was green and growing. The sycamore&#x27;s roots ran deep and quiet beneath the clay, and the water moved steadily in its channels, bringing life to every row.</p>
+<p id="p-338">It was not the sea. It was not the stone door in the cliff, or the crew he had lost, or the fortune he had once thought he needed. But it was home, and it was his, and he had learned, at last, that a man could be a captain and a farmer, a father and a sailor, a husband who was sometimes lost and a son who always came home.</p>
+<p id="p-339">He bent down, pulled a stray weed from the nearest row, and tossed it onto the path.</p>
+<p id="p-340">Behind him, his son and daughter were already in the field, and his youngest son was chasing a goose through the rows with a stone in each hand, shouting with delight. And somewhere far off, past the reeds and the canal and the western hills, a fig tree was putting out new leaves beside a house at the foot of the pyramids, waiting for the rain.</p>
+<p id="p-341">The harvest was still months away, but the work had already begun.</p>
+<div class="end">&#10086; &#10086; &#10086;</div>
+</article>
+<script>(function(){var G=['𓀀', '𓉹', '𓇳'];function fill(el,n){el.textContent='';for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=G[i%3];el.appendChild(s);}}function run(){document.querySelectorAll('.gl-top,.gl-bottom').forEach(function(e){fill(e,Math.max(4,Math.floor(e.clientWidth/24)))});document.querySelectorAll('.gl-left,.gl-right').forEach(function(e){fill(e,Math.max(4,Math.floor(e.clientHeight/24)))});}run();window.addEventListener('resize',run);})();</script>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="card read" href="07-the-balance-of-the-red-sea-book-7.html">&larr; The Balance of the Red Sea: Book 7</a></div>
+</main>
+<footer>&#9775; The Workman Family Chronicles &#9775;</footer>
+
+<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script><script src="../narrator.js" defer></script>
+</body></html>
