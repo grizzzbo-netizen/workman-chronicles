@@ -7,7 +7,7 @@ import re, html, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STORY_BG = {'the-trappers-son': 'bg-trappers-son-dusk.jpg'}
+STORY_BG = {'the-trappers-son': 'bg-trappers-son-dusk.jpg', 'home-again': 'bg-home-again-night.jpg'}
 
 def build(src_path, slug):
     raw = Path(src_path).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
