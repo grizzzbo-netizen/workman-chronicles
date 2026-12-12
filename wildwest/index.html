@@ -11,9 +11,8 @@
   :root { --gold:#c99a2e; --lapis:#1f4e8c; --terracotta:#a8532b; --turquoise:#2a8c8a; --ink:#3b2412; }
   * { box-sizing:border-box; }
   body::before {
-    content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
-    aspect-ratio:1584 / 672; z-index:-1; pointer-events:none;
-    background:url("images/bg-home-new.jpg") center / 100% 100% no-repeat;
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:url("images/bg-home-new.jpg") center / cover no-repeat;
   }
   body {
     margin:0; min-height:100vh; color:#f6ead0; font-family:Marcellus, Georgia, serif;
