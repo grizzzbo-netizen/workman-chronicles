@@ -137,10 +137,10 @@
   var PAN_GOAL = 1000000;          // total dust to buy the Dawson claim
   var PAN_SAVE = "wwPanSave";
   var PAN_STAGES = [
-    { at: 0,      name: "Bonanza Creek" },
-    { at: 25000,  name: "Eldorado Creek" },
-    { at: 150000, name: "Dominion Creek" },
-    { at: 500000, name: "Dawson City" }
+    { at: 0,      name: "Bonanza Creek", bg: "bg-pan-bonanza.jpg" },
+    { at: 25000,  name: "Eldorado Creek", bg: "bg-pan-eldorado.jpg" },
+    { at: 150000, name: "Dominion Creek", bg: "bg-pan-dominion.jpg" },
+    { at: 500000, name: "Dawson City", bg: "bg-pan-dawson.jpg" }
   ];
   var PAN_UPGRADES = [
     { id: "pan",    name: "Better pan",       kind: "click", val: 1,     base: 15,     growth: 1.22, note: "+1 dust per wash" },
@@ -150,7 +150,7 @@
     { id: "hydro",  name: "Hydraulic sluice", kind: "auto",  val: 120,   base: 40000,  growth: 1.20, note: "+120 dust per second" },
     { id: "wheel",  name: "Water wheel",      kind: "auto",  val: 600,   base: 250000, growth: 1.20, note: "+600 dust per second" }
   ];
-  var pan = { running: true, dust: 0, total: 0, washes: 0, lv: {}, won: false,
+  var pan = { running: true, bgName: null, dust: 0, total: 0, washes: 0, lv: {}, won: false,
               floaters: [], sparks: [], saveT: 0, textT: 0, shopBuilt: false };
 
   function panLevel(u) { return pan.lv[u.id] || 0; }
@@ -225,6 +225,13 @@
     if (!pan.shopBuilt) panBuildShop();
     var st = panStage();
     $("pan-stage").textContent = "Location: " + st.name;
+    if (pan.bgName !== st.bg) {
+      pan.bgName = st.bg;
+      $("game-pan").style.backgroundImage =
+        "linear-gradient(rgba(20,13,6,.35),rgba(20,13,6,.6)), url(\"images/games/" + st.bg + "\")";
+      $("game-pan").style.backgroundSize = "cover";
+      $("game-pan").style.backgroundPosition = "center";
+    }
     $("pan-stats").textContent = "Dust: " + fmt(pan.dust) + "   |   Per wash: " + panWashValue() +
       "   |   Per second: " + panAutoRate() + "   |   Washes: " + fmt(pan.washes);
     var pct = Math.min(100, (pan.total / PAN_GOAL) * 100);
