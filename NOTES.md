@@ -60,3 +60,11 @@
 
 ### Megan (user correction)
 - Megan is Munga and Bop's eldest daughter (Brayden's sister), age 35. She lives in a city not far from Thebes and does not come on the Book 8 trip. She sends a letter in Book 8, Part Two.
+
+## Book 5 consistency review (not yet fixed; awaiting user decision)
+- Hattie's age: Book 5 Part One says "eleven months old." Book 4 ends with her at eight months, and Book 5 is about five months later, so she should be about thirteen months. Suggest changing to "thirteen months old."
+- Bop's spectacles (Book 5, Part Two): spectacles are anachronistic for New Kingdom Egypt. Suggest replacing with squinting or holding the papyrus close to the light.
+- Name clash: the scribe Mery (Book 5, the copper map) shares a name with Khonsu and Tiy's son Mery (Book 8). Also Meryre is a crew member in Book 6. Suggest renaming the Book 5 scribe or the Book 8 son.
+- Book 7 Asher age: Book 7 calls Asher "four years old." Books 5 and 6 say he is five. Suggest changing Book 7 to five.
+- Book 4 Part 34 calls Teal'c "six-year-old." Book 5 says he turned seven in the spring, which can fit if the birthday came after Book 4. No change needed unless the user wants one.
+- Otherwise Book 5 agrees with Books 1 to 4 on Asher's age, the guinea fowl and River, Brooklyn's coop, Bop's cough, and Brayden's copper trips.
