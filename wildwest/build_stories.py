@@ -43,6 +43,14 @@ def build(src_path, slug):
         else:
             para.append(l)
     flush()
+    n = 0
+    numbered = []
+    for x in body:
+        if x.startswith('<p>'):
+            x = f'<p id="p-{n}">' + x[3:]
+            n += 1
+        numbered.append(x)
+    body = numbered
     story_bg = STORY_BG.get(slug, 'bg-midday.jpg')
     cover_file = HERE / 'images' / f'cover-{slug.replace("the-", "")}.jpg'
     cover_html = f'<img class="story-cover" src="../images/{cover_file.name}" alt="">' if cover_file.exists() else ''
@@ -68,20 +76,27 @@ def build(src_path, slug):
   p {{ font-size:1.05rem; line-height:1.75; margin:0 0 16px; }}
   p.end {{ text-align:center; font-family:Rye,Georgia,serif; font-size:1.4rem; color:#5a2e16; margin-top:40px; }}
   @media (max-width:520px) {{ p {{ font-size:1rem; line-height:1.65; }} }}
+  .bm-btn {{ position:fixed; right:18px; bottom:18px; z-index:50; font-family:Rye,Georgia,serif; font-size:.95rem; color:#f3d78a; background:linear-gradient(180deg,#6b4a1f,#2b1a0a); border:2px solid #b8893b; border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(0,0,0,.45); cursor:pointer; }}
+  .bm-btn:hover {{ filter:brightness(1.1); }}
+  .bm-resume {{ display:inline-block; margin:0 0 18px 14px; font-family:Rye,Georgia,serif; color:#5a2e16; background:#f4e6c4; border:2px solid #b8893b; border-radius:999px; padding:8px 16px; cursor:pointer; }}
+  .bm-toast {{ position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:#2b1a0a; color:#f3d78a; padding:10px 18px; border-radius:10px; border:2px solid #b8893b; transition:opacity .5s; }}
+  .bm-toast.bm-hide {{ opacity:0; }}
+  @media (max-width:600px) {{ .bm-btn {{ right:10px; bottom:10px; font-size:.85rem; }} }}
 </style>
 </head>
 <body>
   <img id="bg-layer" src="../images/{story_bg}" alt="" aria-hidden="true">
   <div class="bar">
-    <a href="../index.html">&larr; The Wild West Series</a>
+    <a class="back" href="../index.html">&larr; The Wild West Series</a>
     <a href="../../index.html">&larr; Front Page</a>
   </div>
-  <main class="page">
+  <main class="page"><article>
     {cover_html}
     <h1>{html.escape(title)}</h1>
     {('<p class="sub">' + html.escape(sub) + '</p>') if sub else ''}
 {chr(10).join('    ' + x for x in body)}
-  </main>
+  </article></main>
+<script src="../bookmarks.js" defer></script>
 <script>
 (function () {{
   var img = document.getElementById("bg-layer");
