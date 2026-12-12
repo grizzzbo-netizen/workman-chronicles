@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long White Winter | The Wild West Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Marcellus&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:#2a1a0c; font-family:"Libre Baskerville",Georgia,serif;
+         background:#2b2116; padding:16px 16px 42vh; }
+  #bg-layer { position:fixed; left:0; top:0; z-index:-1; pointer-events:none; max-width:none; }
+  html { overflow-x:hidden; }
+  .story-cover { display:block; width:min(100%,240px); height:auto; margin:0 auto 18px; border-radius:6px; box-shadow:0 6px 14px rgba(0,0,0,.35); }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:6px 0 18px; }
+  .bar a { text-decoration:none; font-size:1rem; letter-spacing:.06em; padding:10px 18px; background:linear-gradient(rgba(24,15,7,.55),rgba(24,15,7,.55)), url("../images/barnwood.jpg") center / cover no-repeat; border:2px solid #6b4a1f; border-radius:8px; color:#f3d78a; font-family:Rye, Georgia, serif; text-shadow:0 2px 3px rgba(0,0,0,.85); box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}
+  .page { max-width:760px; margin:0 auto; background:rgba(244,230,196,.9); border:3px solid #b8893b; border-radius:12px;
+          padding:clamp(22px,5vw,48px); box-shadow:0 14px 40px rgba(0,0,0,.5); }
+  h1 { font-family:Rye,Georgia,serif; font-weight:400; color:#5a2e16; text-align:center; font-size:clamp(1.7rem,5vw,2.5rem); margin:0 0 6px; }
+  .sub { text-align:center; font-style:italic; color:#1f4f7a; margin:0 0 30px; }
+  h2 { font-family:Rye,Georgia,serif; font-weight:400; color:#8a3e1c; font-size:1.35rem; text-align:center; margin:44px 0 18px; }
+  p { font-size:1.05rem; line-height:1.75; margin:0 0 16px; }
+  p.end { text-align:center; font-family:Rye,Georgia,serif; font-size:1.4rem; color:#5a2e16; margin-top:40px; }
+  @media (max-width:520px) { p { font-size:1rem; line-height:1.65; } }
+  .bm-btn { position:fixed; right:18px; bottom:18px; z-index:50; font-family:Rye,Georgia,serif; font-size:.95rem; color:#f3d78a; background:linear-gradient(180deg,#6b4a1f,#2b1a0a); border:2px solid #b8893b; border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(0,0,0,.45); cursor:pointer; }
+  .bm-btn:hover { filter:brightness(1.1); }
+  .bm-resume { display:inline-block; margin:0 0 18px 14px; font-family:Rye,Georgia,serif; color:#5a2e16; background:#f4e6c4; border:2px solid #b8893b; border-radius:999px; padding:8px 16px; cursor:pointer; }
+  .bm-toast { position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:#2b1a0a; color:#f3d78a; padding:10px 18px; border-radius:10px; border:2px solid #b8893b; transition:opacity .5s; }
+  .bm-toast.bm-hide { opacity:0; }
+  @media (max-width:600px) { .bm-btn { right:10px; bottom:10px; font-size:.85rem; } }
+</style>
+</head>
+<body>
+  <img id="bg-layer" src="../images/bg-long-white-winter.jpg" alt="" aria-hidden="true">
+  <div class="bar">
+    <a class="back" href="../index.html">&larr; The Wild West Series</a>
+  </div>
+  <main class="page"><article>
+    <img class="story-cover" src="../images/cover-long-white-winter.jpg" alt="">
+    <h1>The Long White Winter</h1>
+    <p class="sub">Montana Territory, January 1887. Told by Paisley Workman.</p>
+    <h2>Chapter One: The Yellow Sky</h2>
+    <p id="p-0">The sky turned the color of old butter on a Tuesday morning, and Papa said that meant trouble.</p>
+    <p id="p-1">&quot;Snow&#x27;s coming,&quot; he said. He stood at the kitchen window with his coffee and looked west over the fence. &quot;A big one, I think.&quot;</p>
+    <p id="p-2">I was twelve years old. I knew what a big snow looked like. We had snow every winter here on Cottonwood Creek, and I had learned that it came in three kinds. We lived in Montana Territory, which means it was not a state yet. It could send a delegate to Congress, but the delegate could not vote. There was the little snow that dusted the ground and melted by noon. There was the middle snow that piled up to the bottom of the windows and kept us home from school. And then there was the kind that made grown men go quiet.</p>
+    <p id="p-3">I had never seen the quiet kind. But I had heard about it all fall. Folks later gave a name to a winter like this. They called it the Die-Up, because that is what happens to cattle when the grass is buried under the snow and they cannot find anything to eat.</p>
+    <p id="p-4">It had been a bad year for grass. The summer had been so dry that Cottonwood Creek shrank to a thread, and the grass grew short and yellow and thin. The cattle had gone into winter skinny. Mr. Dobbs down the road said the cows looked like coat hangers with hides on them. Papa did not say much about it, but I noticed that he counted the hay in the stack every single morning.</p>
+    <p id="p-5">&quot;Teal&#x27;c,&quot; Papa said, &quot;saddle the bay. Asher, fill the woodbox. Paisley, you and your mother are going to fill every bucket we own with water, because the creek will freeze before this storm is through.&quot;</p>
+    <p id="p-6">My twin brother Teal&#x27;c grinned at me from the doorway. He always grinned when there was work to do, because he liked to pretend it was a game. The bay is our saddle horse. He is reddish-brown with black legs. The woodbox is the wooden bin beside the stove where we keep our firewood. &quot;Race you to the creek,&quot; he said.</p>
+    <p id="p-7">&quot;Walk,&quot; said Mama, without turning around from the stove. &quot;Everybody walks.&quot;</p>
+    <p id="p-8">Nell, who was six years old, clapped her hands. She thought every storm was a party. She had made a fort out of the kitchen chairs, and she was not going to come out of it until somebody asked her very nicely.</p>
+    <p id="p-9">&quot;Nell,&quot; Mama said, &quot;I need you to help me with the bread. Bring the flour sack, please.&quot;</p>
+    <p id="p-10">Nell came out of her fort, because Mama asked her very nicely.</p>
+    <h2>Chapter Two: Three Days of White</h2>
+    <p id="p-11">Papa rode out before noon. He wanted to bring the cattle down into the cottonwoods along the creek, where the trees would break some of the wind. Mr. Dobbs rode with him. I watched them go over the hill with their collars turned up and their hats pulled low, and then they were just two dark dots, and then they were gone.</p>
+    <p id="p-12">By two o&#x27;clock the wind came.</p>
+    <p id="p-13">It did not sound like wind at first. It sounded like a train, far away, and then the train came closer, and then it was in the yard. The snow came sideways. It hissed against the windows like sand. The sky went from yellow to gray to something nearly black, and then the whole world outside was white.</p>
+    <p id="p-14">Mama lit the coal oil lamps at three o&#x27;clock in the afternoon. Coal oil is what we called kerosene, the fuel for our lamps. I had never seen the lamps lit so early.</p>
+    <p id="p-15">&quot;We are going to be inside for a while,&quot; Mama said. &quot;So we are going to make it nice in here.&quot;</p>
+    <p id="p-16">She was right about that. Mama has a way of making a log cabin feel like a house with a fancy parlor. A parlor is the nicest room in a house, the one kept for guests. She put the quilt on the table and the good tin cups out. She set the checkerboard in the middle. We did not have a real checkerboard. Teal&#x27;c had drawn one with a burnt stick on the back of a feed sack, which is a heavy cloth bag that once held grain for the animals, and we used dried beans for the pieces. White beans were mine. Brown beans were his.</p>
+    <p id="p-17">&quot;I am going to win,&quot; Teal&#x27;c said.</p>
+    <p id="p-18">&quot;You are going to lose,&quot; I said. &quot;You always lose when it&#x27;s dark.&quot;</p>
+    <p id="p-19">&quot;Only when you cheat.&quot;</p>
+    <p id="p-20">&quot;I never cheat.&quot;</p>
+    <p id="p-21">&quot;Children,&quot; said Mama, but she was smiling.</p>
+    <p id="p-22">Asher, who was ten and very serious about everything, had found the jackstones. They were not really stones. They were small knucklebones from a cow we had butchered in the fall, scrubbed white and smooth. He sat on the floor and tossed them into the air and caught as many as he could on the back of his hand.</p>
+    <p id="p-23">&quot;Eleven,&quot; he said. &quot;Twelve. Twelve!&quot; He was very proud.</p>
+    <p id="p-24">Nell wanted to play too. She wanted to be the one who caught the most. But she was six, and her hands were small, and she kept dropping the bones on the floorboards. So Mama found her a different game.</p>
+    <p id="p-25">Mama took a piece of string and tied it in a loop. She held it up in front of Nell&#x27;s face. &quot;Can you see a cradle?&quot; she asked.</p>
+    <p id="p-26">Nell squinted. &quot;No.&quot;</p>
+    <p id="p-27">Mama dropped the string over her fingers in a new shape. &quot;How about now?&quot;</p>
+    <p id="p-28">&quot;A star!&quot; Nell said.</p>
+    <p id="p-29">For the next half hour, Mama made the string into a fish, a bird, a chair, and a windmill that looked to me like a scribble. This game is called cat&#x27;s cradle, or string figures. You loop string over your fingers and pass it back and forth to make shapes. Nell was so delighted she forgot about the wind for almost ten whole minutes.</p>
+    <p id="p-30">Then came the paper dolls. Mama found the old Montgomery Ward catalog that had come on the freight wagon last spring. Montgomery Ward was a company that sold nearly everything by mail, and its catalog was like a store you could hold in your hands. The freight wagon carries supplies from the railroad town out to ranches like ours. It was full of pictures of ladies in long dresses and gentlemen in tall collars and little boys in sailor suits. Mama cut out the people and gave them to Nell with a pair of scissors that had a blue handle.</p>
+    <p id="p-31">&quot;Be careful with those,&quot; Mama said. &quot;I want to see every one of them back in the catalog when we are done.&quot;</p>
+    <p id="p-32">Nell cut very slowly, with her tongue poking out of the corner of her mouth. She named every doll after someone she knew. There was Mrs. Dobbs, and there was Papa, and there was a lady with a feathered hat that she named &quot;Miss Nobody.&quot;</p>
+    <p id="p-33">I kept a tally. A tally is a count, and I always keep one. In my little brown notebook I wrote down each day, and what the weather did, and how many cups of coffee Papa drank, and how many times the wind knocked on the door.</p>
+    <p id="p-34">On the first day, I wrote: <em>Wind 14 hours. Papa not home. Four buckets of snow melted for water. Mama says we have enough flour for three weeks.</em></p>
+    <p id="p-35">On the second day, I wrote: <em>Wind 19 hours. Papa not home. Snow up to the sill. Teal&#x27;c beat me at checkers three times. I beat him once.</em></p>
+    <p id="p-36">I did not write down what I was really thinking. I was thinking about Papa out in the storm, and about Mr. Dobbs, and about the cattle in the cottonwoods. But I did not want to write that down. It seemed like it might make it true.</p>
+    <h2>Chapter Three: The Rope</h2>
+    <p id="p-37">On the third morning, the milk cow had nothing to eat but the last of our hay, and her bag was swelling and hard. Mama said we had to milk her.</p>
+    <p id="p-38">&quot;But the barn is at least forty steps,&quot; Teal&#x27;c said.</p>
+    <p id="p-39">&quot;Forty-two,&quot; I said. &quot;I counted them the first day.&quot;</p>
+    <p id="p-40">Mama knelt down and put her hands on my shoulders. She looked very serious. &quot;There is a rope,&quot; she said. &quot;Your papa tied it from the back door to the barn door before he left. It is the life line. You hold it, and you never let go, not even for a second. You understand?&quot;</p>
+    <p id="p-41">&quot;We understand,&quot; I said.</p>
+    <p id="p-42">A life line is a rope that keeps you from getting lost. In a whiteout, when you cannot see your own hand, the only way to find the house or the barn is to hold the rope and follow it.</p>
+    <p id="p-43">Papa had been careful about that rope. He had tied it low on the porch post and walked it all the way to the barn, and then he had tied it again to the barn door. Every few steps there was a knot. The rope was stiff with frost and rough as a horse&#x27;s mane.</p>
+    <p id="p-44">Mama wrapped me in her wool coat, which hung to my ankles, and tied a scarf over my nose and mouth so only my eyes showed. Teal&#x27;c and Asher did the same. Nell stayed inside with Mama and the paper dolls. She was not happy about it, but she understood that somebody had to keep the fire going.</p>
+    <p id="p-45">The door opened, and the cold hit me like a bucket of ice water.</p>
+    <p id="p-46">I could not see the barn. I could not see the house behind me. I could see nothing but a wall of white that moved and roared and pushed. My eyes watered and then the tears froze on my lashes. My breath turned into a little cloud that the wind tore away.</p>
+    <p id="p-47">I held the rope. My hands were inside my mittens, and the rope was inside my hands, and I did not let go.</p>
+    <p id="p-48">We walked. One step. Two. Knot. Three. Four. Knot.</p>
+    <p id="p-49">&quot;Forty-two,&quot; Teal&#x27;c shouted from behind me, but the wind carried the number away. I counted anyway, in my head.</p>
+    <p id="p-50">At forty-two, my boot hit wood. The barn door! I almost cried with relief.</p>
+    <p id="p-51">Inside the barn, the air was still and warm and smelled of hay and cow. It was the most wonderful smell I had ever smelled in my whole life. Our milk cow, Dolly, turned her head and looked at us as if to say, &quot;What took you so long?&quot;</p>
+    <p id="p-52">Asher milked her. He was not very good at it, but he was determined. Teal&#x27;c held the lantern. I sat on an overturned bucket and looked at the one small window in the barn wall.</p>
+    <p id="p-53">It was not frosted over, the way the house windows were. It was clear enough that I could see a little patch of gray sky. And in the patch of gray sky I saw something I did not expect.</p>
+    <p id="p-54">A cow.</p>
+    <p id="p-55">It was standing in the snow near the fence, all by itself. Its head hung low. Its ribs stuck out like the slats of a basket. It did not move, even when the wind blew its hair flat.</p>
+    <p id="p-56">&quot;Teal&#x27;c,&quot; I said, &quot;there&#x27;s a cow out there.&quot;</p>
+    <p id="p-57">He came and looked. He was quiet for a long time.</p>
+    <p id="p-58">&quot;It&#x27;s Mr. Dobbs&#x27;s roan,&quot; he said finally. &quot;Papa said he would bring it in.&quot; A roan is an animal whose coat has red and white hairs mixed together. In the snow, this one looked pinkish-gray.</p>
+    <p id="p-59">&quot;Why didn&#x27;t he?&quot;</p>
+    <p id="p-60">Teal&#x27;c shrugged. &quot;Maybe he couldn&#x27;t reach it.&quot;</p>
+    <p id="p-61">We stood at the window and watched the cow. It did not lie down. It did not walk. It just stood there, the way the grass had stood all fall, waiting.</p>
+    <p id="p-62">Then Asher said, &quot;We should take her some hay.&quot;</p>
+    <p id="p-63">We did. We made three trips with the wheelbarrow, pushing it along the rope, and Teal&#x27;c went out on his own to the fence. He came back covered in snow and grinning, because the roan had eaten the hay right out of his hands.</p>
+    <p id="p-64">It was not much. But it was something.</p>
+    <h2>Chapter Four: The Story by the Fire</h2>
+    <p id="p-65">Papa came home on the fifth night. The wind had dropped to a low moan for an hour, just long enough for him to make it through.</p>
+    <p id="p-66">I heard the horses before I saw him. The sound came through the wind, a clop and a snort, and then Teal&#x27;c yelled, &quot;It&#x27;s Papa!&quot; and we all ran to the door.</p>
+    <p id="p-67">Papa&#x27;s beard was white with frost. His eyebrows were white. His coat was stiff with ice, and he walked like an old man. But he was smiling. He grabbed each of us in turn and held us so tight I could feel his heart going.</p>
+    <p id="p-68">&quot;Are the cattle all right?&quot; I asked, before I could stop myself.</p>
+    <p id="p-69">Papa was quiet. He set me down. He looked at Mama.</p>
+    <p id="p-70">&quot;Some of them,&quot; he said softly. &quot;Some of them are.&quot;</p>
+    <p id="p-71">That night, we did not play games. We sat close to the stove, all of us, with blankets around our shoulders and our feet almost in the oven. Papa drank hot coffee with his hands wrapped around the cup, and every so often he shivered, and I knew he was thinking about the cattle in the coulee, the ones that would not get up again. A coulee is a deep, narrow dip in the land, where cattle go to hide from the wind.</p>
+    <p id="p-72">Nell crawled into Papa&#x27;s lap. &quot;Tell a story,&quot; she said.</p>
+    <p id="p-73">Papa looked at Mama. Mama smiled.</p>
+    <p id="p-74">&quot;I have a story,&quot; Papa said slowly. &quot;Would you like to hear about a cow who walked home?&quot;</p>
+    <p id="p-75">Nell nodded so hard her curls bounced.</p>
+    <p id="p-76">&quot;A long time ago,&quot; said Papa, &quot;when I was about your age, Nell, I lived on a farm back east, where the winters were not so bad. But one winter a big snow came, and the snow was so deep that it covered the fence posts. My father had a red heifer named Clover. A heifer is a young female cow. and she was the very first calf I ever helped deliver. She was mine, you see, in a way. I used to feed her apples from the tree.&quot;</p>
+    <p id="p-77">&quot;Apples!&quot; said Nell.</p>
+    <p id="p-78">&quot;Apples,&quot; Papa agreed. &quot;One morning, Clover was gone. The gate was open, and her tracks went out into the field and then they just stopped, because the snow had covered them. My father said she was lost, and he was sad, and I was sad, and we did not go looking for her, because the snow was too deep and we did not want to get lost ourselves.&quot;</p>
+    <p id="p-79">&quot;Oh no,&quot; said Nell.</p>
+    <p id="p-80">&quot;But I did not give up,&quot; Papa said. &quot;I went to the barn every morning and I said, &#x27;Come home, Clover.&#x27; I said it every single day. And on the fourth morning, when I opened the barn door, there she was, standing right in the doorway, with snow on her back and frost on her eyelashes. She had walked all the way home by herself, following the smell of the hay, and the sound of the bell that my father had hung on the barn for the horses.&quot;</p>
+    <p id="p-81">&quot;She walked home?&quot; said Teal&#x27;c, who had heard the story before but still wanted to hear it again.</p>
+    <p id="p-82">&quot;She walked home,&quot; said Papa. &quot;Cows are braver than they look. And so are children.&quot;</p>
+    <p id="p-83">Nell was quiet for a moment. Then she said, &quot;Is that why we have a rope?&quot;</p>
+    <p id="p-84">Papa smiled. &quot;That&#x27;s part of why.&quot;</p>
+    <p id="p-85">Then Mama told a story too. It was about when she was a little girl in Ohio, and she had a doll made from a flour sack. A flour sack is the cloth bag that flour came in, and it can be sewn into all kinds of things. The doll was lumpy and had a button for one eye, and she called it Mrs. Button. Mama had carried Mrs. Button everywhere. When her family moved west in a wagon, Mrs. Button rode in the back, wrapped in a tablecloth, and the cow that pulled the wagon was named Bess.</p>
+    <p id="p-86">&quot;Is Mrs. Button still alive?&quot; Nell asked.</p>
+    <p id="p-87">&quot;She is,&quot; said Mama. &quot;She is in the trunk in the loft. She is very old and very tired. But she still has her button.&quot;</p>
+    <p id="p-88">&quot;Can I see her?&quot;</p>
+    <p id="p-89">&quot;In the morning,&quot; said Mama. &quot;When the lamps are out and everybody is asleep, Mrs. Button likes to rest.&quot;</p>
+    <p id="p-90">Asher said that a story was not really a story unless somebody got into trouble. So Teal&#x27;c told a story about a bear that stole a pie, and it was not very good, but everybody laughed anyway. Then Asher told a story about a jackrabbit that could count to a hundred. He got stuck at fifty-three and had to start over, and that made us laugh even harder.</p>
+    <p id="p-91">At last, Nell fell asleep on Papa&#x27;s shoulder with her paper doll in one hand and the catalog in the other. Papa carried her to bed and tucked her in, and then he came back and sat down by the stove, and he did not say anything for a long time.</p>
+    <p id="p-92">I sat beside him. I did not know what to say. So I took out my tally book and wrote, very carefully: <em>Papa home. Some cattle are alive. Clover walked home. Mrs. Button still has her button.</em></p>
+    <p id="p-93">Papa leaned over and read it. He did not say anything. But he put his hand on top of my head, the way he used to when I was small, and he left it there.</p>
+    <h2>Chapter Five: The Long White Winter</h2>
+    <p id="p-94">The wind stopped on the seventh day.</p>
+    <p id="p-95">It stopped so suddenly that the silence woke me up. I lay in bed and listened, and there was nothing. No hissing at the windows. No knocking at the door. No train in the yard. Just a small quiet, like the whole world was holding its breath.</p>
+    <p id="p-96">I got up and went to the window. I scraped the frost off the glass with my fingernail, and I peeked out.</p>
+    <p id="p-97">The sun was rising over the snow. It was the palest, coldest, most beautiful light I had ever seen. The snow stretched out in every direction, smooth and white and sparkling, except where the drifts had made waves and ridges like the sea. Two bright spots of light hung on either side of the sun, like little suns of their own. Mama called them sun dogs. Sun dogs are bright spots of light that appear beside the sun when the air is full of tiny ice crystals. Papa said they meant more cold was coming.</p>
+    <p id="p-98">The cottonwoods were black against the sky, every branch coated in ice. The creek was a long white line. And down by the fence, I could see the cattle.</p>
+    <p id="p-99">Not all of them. Not even most of them.</p>
+    <p id="p-100">I counted, the way I count everything. I counted the cattle we could see from the window, and then I counted again, and then I got the same number twice, which meant I was sure.</p>
+    <p id="p-101">Forty-one.</p>
+    <p id="p-102">Papa and Mr. Dobbs rode out that morning with shovels and ropes, and with the last of the hay in the wagon. They brought in the cattle that could still walk. They did not bring in the ones that could not. It took them all day.</p>
+    <p id="p-103">When they came back, I was waiting at the door with my tally book. Papa looked tired and sad and older than he had seven days before.</p>
+    <p id="p-104">&quot;How many?&quot; I asked.</p>
+    <p id="p-105">Papa took off his hat. He held it in both hands.</p>
+    <p id="p-106">&quot;We lost a lot of cattle this winter, Paisley,&quot; he said. &quot;Mr. Dobbs lost even more. Up and down this valley, I think a lot of folks lost most of what they had. Folks are calling it the Die-Up, the name I told you about.&quot; He looked out at the white hills. &quot;It&#x27;s a hard thing to say.&quot;</p>
+    <p id="p-107">I wrote it down. <em>The Die-Up. Winter 1887.</em> I did not know how to write anything else.</p>
+    <p id="p-108">&quot;But we are alive,&quot; Papa said. &quot;All of us. And we still have Dolly, and we still have the bay, and we still have the roan, who turns out to be the stubbornest animal in Montana. Do you know what that means?&quot;</p>
+    <p id="p-109">&quot;That we can start again?&quot; I asked.</p>
+    <p id="p-110">&quot;That we can start again,&quot; said Papa. &quot;In the spring, when the grass comes up green, we will go out and find what is left, and we will build it back. That is what ranchers do. It takes a long time. But it can be done.&quot;</p>
+    <p id="p-111">Mama came and stood beside him. She put her arm around my shoulders and squeezed. Teal&#x27;c came and stood on my other side. Then Asher. Then Nell, who came running in her nightgown and wrapped herself around my legs.</p>
+    <p id="p-112">&quot;Can we go outside now?&quot; she asked.</p>
+    <p id="p-113">&quot;Put your boots on,&quot; said Mama. &quot;And your coat. And then you may go out, but you must hold the rope.&quot;</p>
+    <p id="p-114">Nell held the rope. Asher held Nell. Teal&#x27;c held Asher&#x27;s coat, and I held Teal&#x27;c&#x27;s sleeve, and we all walked out into the bright cold morning, past the porch, past the knots, all the way to the fence where the roan stood waiting, its breath steaming in the sun.</p>
+    <p id="p-115">The snow squeaked under our boots. The air was so clear it made my nose hurt. And somewhere out in the cottonwoods, a bird was singing, as if it had heard the wind go quiet and decided to celebrate.</p>
+    <p id="p-116">Nell laughed out loud. &quot;Look!&quot; she cried. &quot;It&#x27;s a sunny day!&quot;</p>
+    <p id="p-117">I looked. It was.</p>
+    <p id="p-118">That night, I wrote the last entry in my tally book. I wrote it slowly, because I wanted to get every word right:</p>
+    <p id="p-119"><em>Wind stopped on the seventh day. Forty-one cattle still standing. Papa home. Clover walked home. Mrs. Button still has her button. Nell held the rope.</em></p>
+    <p id="p-120">And then, underneath, very small: <em>We made it.</em></p>
+    <p class="end">The End</p>
+  </article></main>
+<script src="../bookmarks.js" defer></script>
+<script>
+(function () {
+  var img = document.getElementById("bg-layer");
+  function move() {
+    var vh = window.innerHeight, h = img.offsetHeight;
+    var max = Math.max(1, document.documentElement.scrollHeight - vh);
+    var p = Math.min(1, window.scrollY / max);
+    img.style.transform = "translateY(" + (-(p * Math.max(0, h - vh))) + "px)";
+  }
+  function size() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var ar = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1.778;
+    var w = Math.max(vw, vh * 1.5 * ar), h = w / ar;
+    img.style.width = w + "px"; img.style.height = h + "px";
+    img.style.marginLeft = (-(w - vw) / 2) + "px";
+    move();
+  }
+  if (img.complete) size(); else img.addEventListener("load", size);
+  window.addEventListener("resize", size);
+  window.addEventListener("scroll", function () { requestAnimationFrame(move); }, { passive: true });
+})();
+</script>
+</body>
+</html>
