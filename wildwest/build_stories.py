@@ -13,8 +13,10 @@ def build(src_path, slug):
     lines = [l.strip() for l in raw.split('\n')]
     lines = [l for l in lines if l != '---']
     nonempty = [l for l in lines if l]
-    title = nonempty[0]
-    sub = nonempty[1] if len(nonempty) > 1 and not nonempty[1].lower().startswith('chapter') and not nonempty[1].startswith('#') else ''
+    raw_title = nonempty[0]
+    title = raw_title.title() if raw_title.isupper() else raw_title
+    raw_sub = nonempty[1] if len(nonempty) > 1 and not nonempty[1].lower().startswith('chapter') and not nonempty[1].startswith('#') else ''
+    sub = raw_sub
     body = []
     para = []
     def flush():
@@ -28,11 +30,15 @@ def build(src_path, slug):
     for l in lines:
         if not l:
             flush(); continue
-        if skip and l in (title, sub):
+        if skip and l in (raw_title, raw_sub):
             skip -= 1; continue
-        m = re.match(r'^#*\s*(Chapter [^\n]+)$', l)
-        if m:
-            flush(); body.append(f'<h2>{html.escape(m.group(1))}</h2>')
+        if re.sub(r'[*_]', '', l).strip().upper() == 'THE END':
+            flush(); body.append('<p class="end">The End</p>'); continue
+        if l.lower() == 'contents' or re.match(r'^-\s*\*\*Part', l):
+            flush(); continue
+        m = re.match(r'^#*\s*(Chapter [^\n]+|Part [IVXLC]+:[^\n]*)$', l)
+        if m or (l.isupper() and len(l) < 70 and any(c.isalpha() for c in l)):
+            flush(); body.append(f'<h2>{html.escape(m.group(1) if m else l.title())}</h2>')
         else:
             para.append(l)
     flush()
@@ -56,6 +62,7 @@ def build(src_path, slug):
   .sub {{ text-align:center; font-style:italic; color:#1f4f7a; margin:0 0 30px; }}
   h2 {{ font-family:Rye,Georgia,serif; font-weight:400; color:#8a3e1c; font-size:1.35rem; text-align:center; margin:44px 0 18px; }}
   p {{ font-size:1.05rem; line-height:1.75; margin:0 0 16px; }}
+  p.end {{ text-align:center; font-family:Rye,Georgia,serif; font-size:1.4rem; color:#5a2e16; margin-top:40px; }}
   @media (max-width:520px) {{ p {{ font-size:1rem; line-height:1.65; }} }}
 </style>
 </head>
