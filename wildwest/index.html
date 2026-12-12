@@ -51,6 +51,13 @@
   .game-box h3 { font-family:Rye, Georgia, serif; font-weight:400; color:#e9c46a; font-size:1.6rem; margin:4px 0 8px; }
   .game-help { margin:0 0 12px; line-height:1.5; }
   .game-meta { margin:8px 0; color:#f3d78a; min-height:1.4em; }
+  .pan-progress { height:14px; background:#2b1a0a; border:1px solid #6b4a1f; border-radius:7px; overflow:hidden; margin:6px 0 4px; }
+  #pan-bar { height:100%; width:0; background:linear-gradient(90deg,#b9801f,#ffe39a); transition:width .3s; }
+  .pan-shop { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:12px 0; }
+  .pan-buy { font-family:Marcellus,Georgia,serif; font-size:.9rem; text-align:left; line-height:1.35; color:#f3d78a; background:rgba(43,26,10,.9); border:2px solid #6b4a1f; border-radius:8px; padding:8px 10px; cursor:pointer; }
+  .pan-buy span { color:#c9b68a; font-size:.82rem; }
+  .pan-buy:disabled { opacity:.45; cursor:not-allowed; }
+  .pan-buy:not(:disabled):hover { border-color:#c99a2e; }
   .game-box canvas { display:block; max-width:100%; height:auto; margin:10px auto; background:#1d1408; border-radius:8px; border:1px solid #6b4a1f; touch-action:none; }
   .sign-clue { font-style:italic; font-size:1.1rem; line-height:1.55; min-height:4.5em; margin:10px 0; }
   .sign-photo { display:block; margin:0 auto; max-width:100%; max-height:300px; height:auto; border:2px solid #c9a24a; border-radius:6px; }
@@ -168,7 +175,7 @@
   <section class="panel" id="panel-games" hidden>
     <div class="game-previews">
       <button class="game-card" type="button" data-game-card="sign"><img src="images/games/preview-sign.jpg" alt="Screenshot of Read the Sign, with a track photo and four animal choices"><span class="gc-title">Read the Sign</span><span class="gc-desc">Look at a track photo and name the animal that made it.</span></button>
-      <button class="game-card" type="button" data-game-card="pan"><img src="images/games/preview-pan.jpg" alt="Screenshot of Gold Pan, with gold grains in the pan"><span class="gc-title">Gold Pan</span><span class="gc-desc">Hold to shake out the dirt. Let the gold settle, but not for too long.</span></button>
+      <button class="game-card" type="button" data-game-card="pan"><img src="images/games/preview-pan.jpg" alt="Screenshot of Gold Pan, with gold grains in the pan"><span class="gc-title">Gold Pan</span><span class="gc-desc">Tap to wash gold dust, buy tools, and work your claim up to Dawson.</span></button>
       <button class="game-card" type="button" data-game-card="run"><img src="images/games/preview-run.jpg" alt="Screenshot of Trapline Run, with the trapper running past rocks and logs"><span class="gc-title">Trapline Run</span><span class="gc-desc">Run the trapline. Jump rocks and logs and catch the pelts.</span></button>
     </div>
     <div class="game-menu">
@@ -187,11 +194,14 @@
     </div>
     <div class="game-box" id="game-pan" hidden>
       <h3>Gold Pan</h3>
-      <p class="game-help">Hold the pan to shake out the dirt. Gold is heavy and settles in the centre. Shake too long and the gold flies out over the rim.</p>
-      <p id="pan-meta" class="game-meta">Press Start round to begin.</p>
+      <p class="game-help">Tap the pan to wash dust from the creek gravel. Buy tools to wash more gold for you, and work your claim up the Klondike. Save enough dust to buy the claim at Dawson.</p>
+      <p id="pan-stage" class="game-meta"></p>
       <canvas id="pan-canvas" width="320" height="320"></canvas>
-      <button class="wood game-start" id="pan-start" type="button">Start round</button>
-      <p id="pan-best" class="game-meta"></p>
+      <p id="pan-stats" class="game-meta"></p>
+      <div class="pan-progress"><div id="pan-bar"></div></div>
+      <p id="pan-goal" class="game-meta"></p>
+      <div id="pan-shop" class="pan-shop"></div>
+      <button class="wood game-start" id="pan-reset" type="button">Start over</button>
     </div>
     <div class="game-box" id="game-run" hidden>
       <h3>Trapline Run</h3>

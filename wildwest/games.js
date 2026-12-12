@@ -129,100 +129,161 @@
     refreshActive();
   }
 
-  /* ---------- 2. Gold Pan ---------- */
-  var PAN = { cx: 160, cy: 160, R: 140, settleY: 188, roundTime: 20, goldCount: 8 };
-  var pan = { running: false, grains: [], holding: false, holdTime: 0, timeLeft: 0 };
+  /* ---------- 2. Gold Pan (incremental) ----------
+     Tap the pan to wash dust. Buy tools for more dust per wash and for
+     automatic gold. Reach Dawson to buy the claim. Costs are tuned so a
+     steady player finishes in about 45 minutes. */
+  var PAN_K = 0.6;                 // cost scale (tuned for ~45 minutes)
+  var PAN_GOAL = 1000000;          // total dust to buy the Dawson claim
+  var PAN_SAVE = "wwPanSave";
+  var PAN_STAGES = [
+    { at: 0,      name: "Bonanza Creek" },
+    { at: 25000,  name: "Eldorado Creek" },
+    { at: 150000, name: "Dominion Creek" },
+    { at: 500000, name: "Dawson City" }
+  ];
+  var PAN_UPGRADES = [
+    { id: "pan",    name: "Better pan",       kind: "click", val: 1,     base: 15,     growth: 1.22, note: "+1 dust per wash" },
+    { id: "sluice", name: "Sluice box",       kind: "auto",  val: 1,     base: 120,    growth: 1.20, note: "+1 dust per second" },
+    { id: "rocker", name: "Rocker box",       kind: "auto",  val: 5,     base: 900,    growth: 1.19, note: "+5 dust per second" },
+    { id: "hand",   name: "Hired hand",       kind: "auto",  val: 25,    base: 6000,   growth: 1.20, note: "+25 dust per second" },
+    { id: "hydro",  name: "Hydraulic sluice", kind: "auto",  val: 120,   base: 40000,  growth: 1.20, note: "+120 dust per second" },
+    { id: "wheel",  name: "Water wheel",      kind: "auto",  val: 600,   base: 250000, growth: 1.20, note: "+600 dust per second" }
+  ];
+  var pan = { running: true, dust: 0, total: 0, washes: 0, lv: {}, won: false,
+              floaters: [], sparks: [], saveT: 0, textT: 0, shopBuilt: false };
 
-  function panNewRound() {
-    pan.grains = [];
-    function place(gold) {
-      var a = rnd(0, Math.PI * 2), d = Math.sqrt(Math.random()) * (PAN.R - 16);
-      pan.grains.push({
-        x: PAN.cx + Math.cos(a) * d, y: PAN.cy + Math.sin(a) * d,
-        vx: 0, vy: 0, gold: gold, r: gold ? 3.4 : rnd(2, 4.2)
-      });
+  function panLevel(u) { return pan.lv[u.id] || 0; }
+  function panCost(u) { return Math.ceil(u.base * PAN_K * Math.pow(u.growth, panLevel(u))); }
+  function panWashValue() {
+    var v = 1;
+    PAN_UPGRADES.forEach(function (u) { if (u.kind === "click") v += panLevel(u) * u.val; });
+    return v;
+  }
+  function panAutoRate() {
+    var r = 0;
+    PAN_UPGRADES.forEach(function (u) { if (u.kind === "auto") r += panLevel(u) * u.val; });
+    return r;
+  }
+  function panStage() {
+    var s = PAN_STAGES[0];
+    PAN_STAGES.forEach(function (st) { if (pan.total >= st.at) s = st; });
+    return s;
+  }
+  function fmt(n) {
+    n = Math.floor(n);
+    if (n >= 1000000) return String(Number((n / 1000000).toFixed(2))) + " million";
+    return n.toLocaleString("en-US");
+  }
+  function panSave() {
+    try { localStorage.setItem(PAN_SAVE, JSON.stringify({ dust: pan.dust, total: pan.total, washes: pan.washes, lv: pan.lv, won: pan.won })); } catch (e) { /* private mode */ }
+  }
+  function panLoad() {
+    try {
+      var d = JSON.parse(localStorage.getItem(PAN_SAVE) || "null");
+      if (d) { pan.dust = d.dust || 0; pan.total = d.total || 0; pan.washes = d.washes || 0; pan.lv = d.lv || {}; pan.won = !!d.won; }
+    } catch (e) { /* ignore bad save */ }
+  }
+  function panWash(e) {
+    var c = $("pan-canvas"), r = c.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (c.width / r.width), y = (e.clientY - r.top) * (c.height / r.height);
+    var v = panWashValue();
+    pan.dust += v; pan.total += v; pan.washes++;
+    pan.floaters.push({ x: x, y: y, t: 0, text: "+" + v });
+    for (var i = 0; i < 8; i++) {
+      pan.sparks.push({ x: x, y: y, vx: rnd(-90, 90), vy: rnd(-140, -40), t: 0 });
     }
-    for (var i = 0; i < 110; i++) place(false);
-    for (var j = 0; j < PAN.goldCount; j++) place(true);
+    checkWin();
   }
-  function panStep(dt) {
-    var cx = PAN.cx, cy = PAN.cy, sy = PAN.settleY;
-    var shake = pan.holdTime > 2.5 ? 6 : 2.4;   // shaking too long flings the gold out
-    pan.grains.forEach(function (g) {
-      if (pan.holding) {
-        g.vx += (Math.random() - 0.5) * shake;
-        g.vy += (Math.random() - 0.5) * shake;
-        if (g.gold) { g.vx += (cx - g.x) * 0.004; g.vy += (sy - g.y) * 0.004; }
-        else { g.vx += (g.x - cx) * 0.012; g.vy += (g.y - cy) * 0.012; }
-      } else {
-        if (g.gold) { g.vx += (cx - g.x) * 0.002; g.vy += (sy - g.y) * 0.002; }
-        else { g.vy += 0.03; }
-      }
-      g.vx *= 0.9; g.vy *= 0.9;
-      g.x += g.vx; g.y += g.vy;
-    });
-    pan.grains = pan.grains.filter(function (g) {
-      return Math.hypot(g.x - cx, g.y - cy) < PAN.R - 5;
-    });
-    if (pan.holding) pan.holdTime += dt; else pan.holdTime = 0;
-  }
-  function panGoldLeft() {
-    return pan.grains.filter(function (g) { return g.gold; }).length;
-  }
-  function panMeta() {
-    var m = $("pan-meta");
-    if (pan.running) {
-      m.textContent = "Gold in pan: " + panGoldLeft() + " of " + PAN.goldCount +
-        "   |   Time left: " + Math.max(0, Math.ceil(pan.timeLeft)) + "s" +
-        (pan.holding ? "   |   Shaking..." : "   |   Hold the pan to shake");
+  function checkWin() {
+    if (!pan.won && pan.total >= PAN_GOAL) {
+      pan.won = true;
+      pan.floaters.push({ x: 160, y: 60, t: 0, text: "Claim bought!", big: true });
+      panSave();
     }
   }
-  function panEnd() {
-    pan.running = false;
-    var kept = panGoldLeft();
-    var best = getBest("wwPanBest");
-    if (kept > best) { best = kept; setBest("wwPanBest", best); }
-    $("pan-meta").textContent = "Round over. You kept " + kept + " of " + PAN.goldCount + " gold grains.";
-    $("pan-best").textContent = "Best: " + best + " of " + PAN.goldCount;
-    $("pan-start").textContent = "New round";
-    panDraw();
-    refreshActive();
+  function panBuy(u) {
+    var c = panCost(u);
+    if (pan.dust < c) return;
+    pan.dust -= c;
+    pan.lv[u.id] = panLevel(u) + 1;
+    panSave();
+    panUpdateText();
   }
-  function panStart() {
-    panNewRound();
-    pan.timeLeft = PAN.roundTime;
-    pan.holding = false; pan.holdTime = 0;
-    pan.running = true;
-    $("pan-start").textContent = "Restart";
-    $("pan-best").textContent = "Best: " + getBest("wwPanBest") + " of " + PAN.goldCount;
-    panMeta();
-    refreshActive();
+  function panBuildShop() {
+    var shop = $("pan-shop");
+    shop.innerHTML = "";
+    PAN_UPGRADES.forEach(function (u) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pan-buy"; b.dataset.id = u.id;
+      b.addEventListener("click", function () { panBuy(u); });
+      shop.appendChild(b);
+    });
+    pan.shopBuilt = true;
+  }
+  function panUpdateText() {
+    if (!pan.shopBuilt) panBuildShop();
+    var st = panStage();
+    $("pan-stage").textContent = "Location: " + st.name;
+    $("pan-stats").textContent = "Dust: " + fmt(pan.dust) + "   |   Per wash: " + panWashValue() +
+      "   |   Per second: " + panAutoRate() + "   |   Washes: " + fmt(pan.washes);
+    var pct = Math.min(100, (pan.total / PAN_GOAL) * 100);
+    $("pan-bar").style.width = pct.toFixed(2) + "%";
+    $("pan-goal").textContent = pan.won
+      ? "You bought the claim at Dawson. Keep building your fortune."
+      : "Goal: buy the Dawson claim for " + fmt(PAN_GOAL) + " dust earned. " + fmt(pan.total) + " so far.";
+    document.querySelectorAll(".pan-buy").forEach(function (b) {
+      var u = PAN_UPGRADES.filter(function (x) { return x.id === b.dataset.id; })[0];
+      var c = panCost(u);
+      b.innerHTML = "<strong>" + u.name + "</strong> (" + panLevel(u) + ")<br><span>" + u.note + "</span><br>Cost: " + fmt(c);
+      b.disabled = pan.dust < c;
+    });
   }
   function panDraw() {
     var c = $("pan-canvas"), ctx = c.getContext("2d");
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.beginPath(); ctx.arc(PAN.cx, PAN.cy, PAN.R, 0, Math.PI * 2);
-    var grad = ctx.createRadialGradient(PAN.cx, PAN.cy - 40, 20, PAN.cx, PAN.cy, PAN.R);
-    grad.addColorStop(0, "#4a4742"); grad.addColorStop(1, "#1a1816");
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.lineWidth = 7; ctx.strokeStyle = "#8a7a62"; ctx.stroke();
-    pan.grains.forEach(function (g) {
-      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-      if (g.gold) {
-        ctx.shadowColor = "rgba(255,210,90,.9)"; ctx.shadowBlur = 8;
-        ctx.fillStyle = "#f2c14e"; ctx.fill();
-        ctx.shadowBlur = 0;
-      } else {
-        ctx.fillStyle = "rgba(128,100,72,.95)"; ctx.fill();
-      }
+    ctx.fillStyle = "#1d1408"; ctx.fillRect(0, 0, c.width, c.height);
+    // the pan
+    ctx.beginPath(); ctx.arc(160, 160, 140, 0, Math.PI * 2);
+    ctx.fillStyle = "#3a3a3a"; ctx.fill();
+    ctx.beginPath(); ctx.arc(160, 160, 128, 0, Math.PI * 2);
+    ctx.fillStyle = "#2a2622"; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = "#8a8a8a"; ctx.stroke();
+    // gravel (fixed pattern from the stage name length, so it stays put)
+    var seed = 7;
+    function rr() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 90; i++) {
+      var a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 118;
+      ctx.beginPath(); ctx.arc(160 + Math.cos(a) * d, 160 + Math.sin(a) * d, 1.5 + rr() * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(120,110,100," + (0.4 + rr() * 0.4) + ")"; ctx.fill();
+    }
+    // sparks and floating numbers
+    pan.sparks.forEach(function (s) {
+      ctx.beginPath(); ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,215,90," + Math.max(0, 1 - s.t) + ")"; ctx.fill();
+    });
+    pan.floaters.forEach(function (f) {
+      ctx.globalAlpha = Math.max(0, 1 - f.t);
+      ctx.font = (f.big ? "bold 26px" : "bold 18px") + " Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffe39a"; ctx.strokeStyle = "#2a1a0c"; ctx.lineWidth = 3;
+      ctx.strokeText(f.text, f.x, f.y - f.t * 40); ctx.fillText(f.text, f.x, f.y - f.t * 40);
+      ctx.globalAlpha = 1;
     });
   }
   pan.frame = function (dt) {
-    pan.timeLeft -= dt;
-    panStep(dt);
+    var auto = panAutoRate() * dt;
+    pan.dust += auto; pan.total += auto;
+    pan.sparks.forEach(function (s) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt; });
+    pan.sparks = pan.sparks.filter(function (s) { return s.t < 0.8; });
+    pan.floaters.forEach(function (f) { f.t += dt; });
+    pan.floaters = pan.floaters.filter(function (f) { return f.t < 1.0; });
+    checkWin();
     panDraw();
-    panMeta();
-    if (pan.timeLeft <= 0) panEnd();
+    pan.textT += dt;
+    if (pan.textT >= 0.2) { pan.textT = 0; panUpdateText(); }
+    pan.saveT += dt;
+    if (pan.saveT >= 5) { pan.saveT = 0; panSave(); }
   };
 
   /* ---------- 3. Trapline Run ---------- */
@@ -399,16 +460,14 @@
       b.addEventListener("click", function () { selectGame(b.dataset.game); });
     });
     $("sign-start").addEventListener("click", signStart);
-    $("pan-start").addEventListener("click", panStart);
-    $("run-start").addEventListener("click", runStart);
-
-    var pc = $("pan-canvas");
-    pc.addEventListener("pointerdown", function (e) {
-      if (!pan.running) return;
-      pan.holding = true; pc.setPointerCapture && pc.setPointerCapture(e.pointerId);
+    $("pan-canvas").addEventListener("pointerdown", function (e) { e.preventDefault(); panWash(e); });
+    $("pan-reset").addEventListener("click", function () {
+      if (!window.confirm("Start the claim over from Bonanza Creek? Your dust and tools will be lost.")) return;
+      pan.dust = 0; pan.total = 0; pan.washes = 0; pan.lv = {}; pan.won = false;
+      pan.floaters = []; pan.sparks = []; panSave(); panUpdateText();
     });
-    window.addEventListener("pointerup", function () { pan.holding = false; });
-    window.addEventListener("pointercancel", function () { pan.holding = false; });
+    panLoad();
+    panUpdateText();
 
     var rc = $("run-canvas");
     rc.addEventListener("pointerdown", function (e) { e.preventDefault(); runJump(); });
@@ -423,7 +482,7 @@
 
   window.wwGames = {
     show: function () { panelShown = true; refreshActive(); },
-    hide: function () { panelShown = false; refreshActive(); }
+    hide: function () { panelShown = false; refreshActive(); panSave(); }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
