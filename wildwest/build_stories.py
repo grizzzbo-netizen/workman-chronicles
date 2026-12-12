@@ -88,7 +88,6 @@ def build(src_path, slug):
   <img id="bg-layer" src="../images/{story_bg}" alt="" aria-hidden="true">
   <div class="bar">
     <a class="back" href="../index.html">&larr; The Wild West Series</a>
-    <a href="../../index.html">&larr; Front Page</a>
   </div>
   <main class="page"><article>
     {cover_html}
