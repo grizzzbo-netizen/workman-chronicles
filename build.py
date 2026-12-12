@@ -45,11 +45,14 @@ body{
 }
 header{
   text-align:center; padding:48px 20px 24px; position:relative;
-  background:linear-gradient(180deg,var(--deep),var(--terracotta));
-  color:var(--sand-light); border-bottom:6px solid var(--gold);
+  background-color:#d9a46c;
+  background-image:url(images/sandstone-header.svg);
+  background-size:cover; background-position:center;
+  color:#fff6e0; border-bottom:6px solid var(--gold);
+  box-shadow:inset 0 -10px 18px rgba(59,24,8,.35);
 }
-header h1{margin:0; font-size:2.6rem; letter-spacing:.06em; text-transform:uppercase}
-header p{margin:8px 0 0; font-style:italic; color:var(--sand)}
+header h1{margin:0; font-size:2.6rem; letter-spacing:.06em; text-transform:uppercase; text-shadow:0 2px 3px rgba(40,18,6,.85), 0 0 10px rgba(40,18,6,.45)}
+header p{margin:8px 0 0; font-style:italic; color:#fbe9c8; text-shadow:0 1px 3px rgba(40,18,6,.85)}
 .frieze{display:block; margin:0 auto; width:min(640px,90%); height:44px}
 nav{text-align:center; padding:12px}
 nav a{color:var(--deep); margin:0 12px; text-decoration:none; font-weight:bold}
@@ -654,7 +657,8 @@ def story_html(title, byline, blocks, prev_link, next_link):
             cls = "dropcap" if first_para else ""
             pid = f' id="p-{para_no}"'
             para_no += 1
-            out.append(f'<p class="{cls}"{pid}>{html.escape(text)}</p>' if cls else f"<p{pid}>{html.escape(text)}</p>")
+            body_html = re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", html.escape(text))
+            out.append(f'<p class="{cls}"{pid}>{body_html}</p>' if cls else f"<p{pid}>{body_html}</p>")
             first_para = False
     out.append('<div class="end">&#10086; &#10086; &#10086;</div>')
     out.append("</article>")
