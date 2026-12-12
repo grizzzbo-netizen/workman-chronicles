@@ -441,6 +441,22 @@ BOOK_CSS = """
 .book-cap{margin:14px auto 0; max-width:250px; font-size:.92rem; color:#6b4a2b; line-height:1.45}
 .book-read{display:inline-block; margin-top:8px; color:var(--turquoise); font-weight:bold; text-decoration:none}
 @media (prefers-reduced-motion: reduce){ .book .cover{transition:none} }
+/* 3D books with visible page edges; the first covers peek open on load */
+.book-grid{perspective:1600px}
+.book{transform-style:preserve-3d; transform:rotateY(-14deg) rotateX(3deg); transition:transform .6s ease, box-shadow .6s ease}
+.book:hover, .book:focus-visible, .book.is-open{transform:rotateY(-4deg) rotateX(1deg)}
+.book .pages{inset:6px 0 6px 6px; box-shadow:2px 2px 0 #f7eed6, 3px 3px 0 #d8bd8b, 4px 4px 0 #f7eed6, 5px 5px 0 #d1ae74, 6px 6px 0 #f5e8c8, 7px 7px 0 #c9a06a, 8px 9px 0 #ead9b0, 12px 16px 22px rgba(60,30,12,.45)}
+.book .cover{box-shadow:-4px 0 0 #3d1c0c, 10px 12px 20px rgba(60,30,12,.45)}
+.book .cover::after{content:""; position:absolute; right:0; top:0; bottom:0; width:10px; background:linear-gradient(90deg,rgba(0,0,0,0),rgba(255,236,190,.35) 60%,rgba(0,0,0,.18)); z-index:2; pointer-events:none}
+.book .cover .band{left:16px}
+@keyframes bookPeek{0%,100%{transform:rotateY(0deg)} 22%,50%{transform:rotateY(-38deg)} 70%{transform:rotateY(-12deg)}}
+.book-item:nth-child(1) .cover{animation:bookPeek 3.2s ease-in-out .5s 1}
+.book-item:nth-child(2) .cover{animation:bookPeek 3.2s ease-in-out .9s 1}
+.book-item:nth-child(3) .cover{animation:bookPeek 3.2s ease-in-out 1.3s 1}
+.book-item:nth-child(4) .cover{animation:bookPeek 3.2s ease-in-out 1.7s 1}
+.book-item:nth-child(5) .cover{animation:bookPeek 3.2s ease-in-out 2.1s 1}
+.book-item:nth-child(6) .cover{animation:bookPeek 3.2s ease-in-out 2.5s 1}
+@media (prefers-reduced-motion: reduce){ .book, .book .cover{animation:none !important; transition:none !important} .book{transform:none} }
 """
 
 BANNER_HTML = """<div class="home-banner" aria-hidden="true">

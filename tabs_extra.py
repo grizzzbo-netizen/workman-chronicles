@@ -300,7 +300,7 @@ EXTRA_CSS = """
 .god-modal-panel{position:relative; width:min(640px,100%); max-height:92vh; overflow-y:auto; box-sizing:border-box; padding:22px 24px;
   background:linear-gradient(180deg,#f7ead0,#ead2a0); border:4px double var(--gold); border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .god-close{position:absolute; top:8px; right:12px; font-size:1.8rem; line-height:1; background:none; border:none; color:var(--deep); cursor:pointer}
-.god-big{display:block; width:100%; max-height:300px; object-fit:cover; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px}
+.god-big{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:#c79a5a; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px}
 .god-modal h3{margin:0; font-family:Georgia,serif; color:var(--deep); font-size:1.6rem}
 .god-epithet{margin:2px 0 10px; font-style:italic; color:var(--terracotta)}
 .god-facts{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0 0 10px; font-size:.95rem; color:var(--ink)}
