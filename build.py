@@ -465,37 +465,7 @@ BANNER_HTML = """<div class="home-banner" aria-hidden="true">
   </video>
 </div>"""
 
-SHELF_CSS = """
-.shelves{max-width:980px; margin:14px auto 0; padding:0 4px}
-.shelf-row{position:relative; aspect-ratio:2/1; background:url(images/shelf-row.jpg) center/100% 100% no-repeat; display:flex; align-items:flex-end; justify-content:center; gap:clamp(8px,2.2vw,22px); padding:0 9% 17.5% 9%; box-sizing:border-box}
-.shelf-base{height:74px; background:linear-gradient(rgba(20,10,4,.35),rgba(20,10,4,.5)), url(__SANDSTONE__) center/cover; border-top:3px solid #3b1d0b; border-bottom:3px solid #3b1d0b; box-shadow:0 10px 18px rgba(40,18,6,.45)}
-.spine{position:relative; flex:0 1 128px; max-width:128px; min-width:62px; height:80%; border:none; border-radius:4px 4px 2px 2px; background:linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,240,200,.12) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35)), var(--spine); box-shadow:inset 0 0 0 2px #b8891f, inset 0 0 0 3px rgba(0,0,0,.4), 0 6px 10px rgba(0,0,0,.45); cursor:pointer; padding:14px 6px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; color:#f3d78a; transition:transform .35s ease, box-shadow .35s ease}
-.spine:hover, .spine:focus-visible{transform:translateY(-8px); box-shadow:inset 0 0 0 2px #e2b24a, 0 14px 18px rgba(0,0,0,.5); outline:none}
-.spine::before, .spine::after{content:""; position:absolute; left:0; right:0; height:10px; background:linear-gradient(#e7c26a,#8a5a14); opacity:.9}
-.spine::before{top:12px} .spine::after{bottom:12px}
-.spine-num{margin-top:26px; font-family:"Cinzel",Georgia,serif; font-weight:600; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:#f3d78a; text-shadow:0 1px 0 #2a0f04}
-.spine-title{margin:auto 0; max-height:70%; writing-mode:vertical-rl; transform:rotate(180deg); font-family:"Cinzel Decorative","Cinzel",Georgia,serif; font-weight:700; font-size:.92rem; line-height:1.15; letter-spacing:.05em; text-align:center; color:#f6d67a; text-shadow:0 1px 0 #2a0f04, 0 0 4px rgba(20,8,2,.8)}
-@media (max-width:640px){ .shelf-row{aspect-ratio:auto; min-height:300px; background-size:cover; background-position:center bottom; padding:0 4% 16px} .spine{height:250px; flex:0 1 84px; min-width:56px} .spine-title{font-size:.78rem} }
-.bk-stage{position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; overflow:hidden}
-.bk-stage.open{display:flex}
-.bk-backdrop{position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(60,28,10,.9), rgba(12,6,2,.97))}
-.bk-close{position:absolute; top:14px; left:16px; z-index:4; font-family:"Cinzel Decorative","Cinzel",Georgia,serif; font-weight:700; font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; color:#e2b24a; background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:8px 14px; cursor:pointer; text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
-.bk-book{position:absolute; width:min(330px,74vw); aspect-ratio:2/3; perspective:1400px; transform:translateY(110vh) rotate(-8deg) scale(.7); opacity:0; transition:transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s ease; z-index:2}
-.bk-stage.pulled .bk-book{transform:none; opacity:1}
-.bk-stage.opened .bk-book{opacity:0; transform:translateX(-30vw) scale(.9); transition:transform .8s ease .55s, opacity .6s ease .55s}
-.bk-cover{position:absolute; inset:0; transform-origin:left center; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.45,.05,.25,1); cursor:pointer; border-radius:4px 8px 8px 4px; box-shadow:-6px 0 0 #3d1c0c, 12px 14px 28px rgba(0,0,0,.6); overflow:hidden; backface-visibility:hidden; outline:none}
-.bk-cover::before{content:""; position:absolute; left:0; top:0; bottom:0; width:10px; background:linear-gradient(90deg,#4a2212,#8a4b26); z-index:2}
-.bk-cover img{display:block; width:100%; height:100%; object-fit:cover}
-.bk-band{position:absolute; left:16px; right:10px; top:0; padding:22px 10px 16px; text-align:center; background:linear-gradient(180deg,rgba(40,15,5,.62),rgba(40,15,5,.22) 70%,rgba(40,15,5,0))}
-.bk-num{display:block; font-family:"Cinzel",Georgia,serif; font-weight:600; font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:#f3d78a; text-shadow:0 1px 0 #2a0f04}
-.bk-title{margin:4px 0 0; font-family:"Cinzel Decorative","Cinzel",Georgia,serif; font-weight:700; font-size:1.25rem; line-height:1.22; letter-spacing:.02em; color:#e9b84e; background:linear-gradient(180deg,#fff1b8 0%,#f0c35a 45%,#b9801f 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 0 #2a0f04) drop-shadow(0 0 3px rgba(20,8,2,.85))}
-.bk-stage.opened .bk-cover{transform:rotateY(-165deg)}
-.bk-reader{position:absolute; inset:0; overflow:auto; padding:70px 16px 28px; box-sizing:border-box; opacity:0; transform:translateY(30px); transition:opacity .7s ease .7s, transform .7s ease .7s; pointer-events:none; z-index:3}
-.bk-stage.opened .bk-reader{opacity:1; transform:none; pointer-events:auto}
-.bk-reader .paper{max-width:820px; margin:0 auto}
-"""
-
-HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_CSS + SHELF_CSS + """
+HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_CSS + """
 .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px auto 22px; max-width:900px}
 .stone-intro{background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:16px 22px; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); font-family:\"Marcellus\",\"Cinzel\",Georgia,serif; font-weight:400; font-size:1.12rem; line-height:1.7; letter-spacing:.03em; text-transform:lowercase; color:#e2b24a; text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
 .tab-btn{font-family:\"Cinzel Decorative\",\"Cinzel\",Georgia,serif; font-weight:700; font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; color:#e2b24a; background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:9px 18px; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9)}
@@ -698,18 +668,6 @@ def story_html(title, byline, blocks, prev_link, next_link):
     return "\n".join(out)
 
 
-BK_OVERLAY = """<div class="bk-stage" id="bk-stage" role="dialog" aria-modal="true" aria-label="Book">
-  <div class="bk-backdrop" data-close="1"></div>
-  <button class="bk-close" id="bk-close" type="button">&larr; Back to the shelf</button>
-  <div class="bk-book" id="bk-book">
-    <div class="bk-cover" id="bk-cover" role="button" tabindex="0" aria-label="Open the book">
-      <img id="bk-img" alt="">
-      <div class="bk-band"><span class="bk-num" id="bk-num"></span><h2 class="bk-title" id="bk-title"></h2></div>
-    </div>
-  </div>
-  <div class="bk-reader" id="bk-reader"><div id="bk-reader-body"></div></div>
-</div>"""
-
 def build():
     UPLOADS.mkdir(exist_ok=True)
     OUT_STORIES.mkdir(exist_ok=True)
@@ -740,31 +698,38 @@ def build():
         (OUT_STORIES / f"{s['slug']}.html").write_text(page(s["title"], body, active="story", scene=scene_url, **extra), encoding="utf-8")
 
     # Home page
-    spines = []
-    colors = ["#1f4e8c", "#7a3418", "#2f5a3a", "#5a2e16", "#8a6419", "#1d3b5c", "#6b2c1d", "#3b5c2a"]
+    cards = []
     for i, s in enumerate(stories, 1):
+        words = sum(len(t.split()) for k, t in s["blocks"])
+        mins = max(1, round(words / 220))
+        excerpt = next((t for k, t in s["blocks"] if k == "p"), "")
+        excerpt = (excerpt[:150] + "...") if len(excerpt) > 150 else excerpt
+        subtitle = next((t for k, t in s["blocks"] if k == "h2"), "")
+        sub_html = f'<p class="tp-sub">{html.escape(subtitle)}</p>' if subtitle else ""
         if (ROOT / "images" / f"cover-book{i}.jpg").exists():
             cover_src = f"images/cover-book{i}.jpg"
         else:
             cover_src = "images/" + (BOOK_SCENES[i - 1] if i - 1 < len(BOOK_SCENES) else "home-nile.jpg")
         t = html.escape(re.sub(r"[:\s]*Book \d+$", "", s["title"]).strip())
-        spines.append(
-            f'<button class="spine" type="button" style="--spine:{colors[(i - 1) % len(colors)]}" '
-            f'data-src="stories/{s["slug"]}.html" data-cover="{cover_src}" data-title="{t}" data-num="Book {i}" '
-            f'aria-label="Pull out {t}">'
-            f'<span class="spine-num">Book {i}</span><span class="spine-title">{t}</span></button>'
+        cards.append(
+            '<div class="book-item">'
+            f'<a class="book" href="stories/{s["slug"]}.html" aria-label="Open {t}">'
+            f'<div class="pages"><span class="tp-num">Book {i}</span><h3>{t}</h3>'
+            f'<div class="tp-line"></div>{sub_html}<p class="tp-by">The Workman Family</p></div>'
+            f'<div class="cover"><img src="{cover_src}" alt=""><div class="band"><span>Book {i}</span><h2>{t}</h2></div></div>'
+            '</a>'
+            f'<p class="book-cap">{html.escape(excerpt)}</p>'
+            f'<a class="book-read" href="stories/{s["slug"]}.html">Read &rarr; ({mins} min)</a>'
+            '</div>'
         )
-    if not spines:
+    if not cards:
         cards_html = '<p class="intro">No stories yet. Add .docx, .txt or .md files to the uploads folder and run build.py.</p>'
     else:
-        rows = []
-        for r in range(0, len(spines), 4):
-            rows.append('<div class="shelf-row">' + "".join(spines[r:r + 4]) + '</div>')
-        cards_html = '<div class="shelves">' + "".join(rows) + '<div class="shelf-base"></div></div>'
+        cards_html = f'<div class="book-grid">{"".join(cards)}</div>'
     home_body = HOME_TABS + (
         '<section class="tab-panel" id="tab-stories">'
         f'<p class="intro stone-intro">Follow the Workman family as they journey through the land of the pharaohs. '
-        f'Choose a story below and read at your own pace.</p>{cards_html}{BK_OVERLAY}</section>'
+        f'Choose a story below and read at your own pace.</p>{cards_html}</section>'
         + HOME_NAMES + HOME_EGYPT + gods_tab_html() + HOME_GAME + coloring_tab_html() + animals_tab_html() + more_tabs_html() + HOME_LEARN + HOME_OPTIONS
     )
     (ROOT / "index.html").write_text(page("Home", home_body), encoding="utf-8")
