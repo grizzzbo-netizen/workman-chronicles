@@ -7,6 +7,7 @@ import re, html, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+STORY_BG = {'the-trappers-son': 'bg-trappers-son-dusk.jpg'}
 
 def build(src_path, slug):
     raw = Path(src_path).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
@@ -42,6 +43,7 @@ def build(src_path, slug):
         else:
             para.append(l)
     flush()
+    story_bg = STORY_BG.get(slug, 'bg-midday.jpg')
     cover_file = HERE / 'images' / f'cover-{slug.replace("the-", "")}.jpg'
     cover_html = f'<img class="story-cover" src="../images/{cover_file.name}" alt="">' if cover_file.exists() else ''
     page = f'''<!doctype html>
@@ -54,7 +56,7 @@ def build(src_path, slug):
 <style>
   * {{ box-sizing:border-box; }}
   body {{ margin:0; min-height:100vh; color:#2a1a0c; font-family:"Libre Baskerville",Georgia,serif;
-         background:#2b2116 url("../images/bg-midday.jpg") 0% 50% / cover no-repeat fixed; padding:16px; }}
+         background:#2b2116 url("../images/{story_bg}") center / cover no-repeat fixed; padding:16px; }}
   .bar {{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:6px 0 18px; }}
   .bar a {{ color:#e9c46a; text-decoration:none; font-family:Marcellus,Georgia,serif; letter-spacing:.1em;
            background:rgba(20,13,6,.88); border:2px solid #b8893b; border-radius:10px; padding:9px 16px; }}
