@@ -27,7 +27,7 @@ UPLOADS = ROOT / "uploads"
 OUT_STORIES = ROOT / "stories"
 SITE_TITLE = "The Workman Family Chronicles"
 # Scene image for each book, in reading order
-BOOK_SCENES = ["book1-nile-journey.jpg", "book2-tomb.jpg", "book3-medicine.jpg", "book4-coop.jpg", "book5-sycamore.jpg", "book6-bend.jpg"]
+BOOK_SCENES = ["book1-nile-journey.jpg", "book2-tomb.jpg", "book3-medicine.jpg", "book4-coop.jpg", "book5-sycamore.jpg", "book6-bend.jpg", "book7-treasure.jpg"]
 SITE_TAGLINE = "Adventures along the Nile in ancient Egypt"
 
 CSS = """
