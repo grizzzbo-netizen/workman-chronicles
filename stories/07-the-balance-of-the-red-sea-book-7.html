@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Balance of the Red Sea: Book 7 | The Workman Family Chronicles</title>
+<style>
+:root{
+  --sand:#e9d3a6; --sand-light:#f6ead0; --terracotta:#a8532b; --deep:#5a2e16;
+  --gold:#c99a2e; --lapis:#1f4e8c; --ink:#3b2412; --turquoise:#2a8c8a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Georgia,"Times New Roman",serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,240,200,.5), transparent 40%),
+    linear-gradient(180deg,#f3e2b8 0%,#e6c98f 100%);
+  min-height:100vh; line-height:1.8;
+}
+header{
+  text-align:center; padding:48px 20px 24px; position:relative;
+  background:linear-gradient(180deg,var(--deep),var(--terracotta));
+  color:var(--sand-light); border-bottom:6px solid var(--gold);
+}
+header h1{margin:0; font-size:2.6rem; letter-spacing:.06em; text-transform:uppercase}
+header p{margin:8px 0 0; font-style:italic; color:var(--sand)}
+.frieze{display:block; margin:0 auto; width:min(640px,90%); height:44px}
+nav{text-align:center; padding:12px}
+nav a{color:var(--deep); margin:0 12px; text-decoration:none; font-weight:bold}
+nav a:hover{color:var(--terracotta); text-decoration:underline}
+main{max-width:860px; margin:0 auto; padding:24px 22px 60px}
+.card-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; margin-top:20px}
+.card{
+  background:var(--sand-light); border:3px double var(--gold); border-radius:14px;
+  padding:22px; text-decoration:none; color:var(--ink);
+  box-shadow:0 6px 14px rgba(90,46,22,.25); transition:transform .15s;
+}
+.card:hover{transform:translateY(-4px)}
+.card .num{color:var(--lapis); font-size:.85rem; letter-spacing:.15em; text-transform:uppercase}
+.card h2{margin:6px 0 8px; font-size:1.4rem; color:var(--deep)}
+.card p{margin:0; font-size:.95rem; color:#6b4a2b}
+.card .read{display:inline-block; margin-top:12px; color:var(--turquoise); font-weight:bold}
+.intro{text-align:center; font-size:1.1rem; max-width:620px; margin:0 auto}
+article{background:var(--sand-light); border:3px double var(--gold); border-radius:14px;
+  padding:40px 46px; box-shadow:0 8px 20px rgba(90,46,22,.2)}
+article h1{font-size:2.2rem; color:var(--deep); text-align:center; margin:0 0 6px}
+article .byline{text-align:center; color:var(--lapis); font-style:italic; margin-bottom:28px}
+article h2{color:var(--terracotta); padding-top:0; margin-top:40px; font-size:calc(1.5rem * var(--text-scale,1)); text-align:center}
+article h2::before{content:"\13002 \132F9 \131F3 \132F9 \13002"; display:block; font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; color:var(--lapis); font-size:1.4rem; letter-spacing:.35em; margin-bottom:8px}
+article p{font-size:calc(1.1rem * var(--text-scale,1)); text-indent:1.6em; margin:0 0 1em; text-align:justify}
+article p.noindent{text-indent:0}
+.dropcap::first-letter{float:left; font-size:3.8rem; line-height:.9; padding:6px 10px 0 0; color:var(--lapis); font-weight:bold}
+.back{display:inline-block; margin:0 0 18px; color:var(--deep); font-weight:bold; text-decoration:none}
+.end{text-align:center; color:var(--gold); font-size:1.6rem; margin-top:30px}
+footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; border-top:4px solid var(--gold)}
+
+.scene{position:fixed; inset:0; z-index:-3; background-size:cover; background-position:center; background-repeat:no-repeat}
+.scene::after{content:""; position:absolute; inset:0; background:linear-gradient(rgba(246,234,208,.10),rgba(90,46,22,.35))}
+.scene.home::after{background:linear-gradient(rgba(255,240,200,.05),rgba(59,36,18,.15))}
+.shimmer{position:fixed; left:0; right:0; bottom:0; height:38%; z-index:-2; pointer-events:none;
+  background:repeating-linear-gradient(100deg, rgba(255,250,225,0) 0 40px, rgba(255,250,225,.22) 60px, rgba(255,250,225,0) 90px);
+  background-size:300px 100%; mix-blend-mode:soft-light; animation:shimmer 14s linear infinite}
+@keyframes shimmer{from{background-position:0 0} to{background-position:600px 0}}
+.haze{position:fixed; top:-10%; left:-40%; width:180%; height:45%; z-index:-2; pointer-events:none; opacity:.35;
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,245,215,.8), rgba(255,245,215,0) 60%); animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)} to{transform:translateX(8%)}}
+.reeds{position:fixed; left:0; bottom:0; width:min(240px,40vw); height:60vh; z-index:-1; pointer-events:none}
+.reeds path{transform-box:view-box; animation:sway 5s ease-in-out infinite alternate}
+.reeds path:nth-child(2){animation-duration:6.5s; animation-delay:-2s}
+.reeds path:nth-child(3){animation-duration:4.2s; animation-delay:-1s}
+@keyframes sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
+.panel{background:rgba(246,234,208,.94); border:3px double var(--gold); border-radius:14px; padding:22px 26px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.intro{background:rgba(246,234,208,.92); border:3px double var(--gold); border-radius:14px; padding:18px 22px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
+.story-top{background:rgba(246,234,208,.0)}
+
+article.paper{position:relative; margin-top:12px}
+article.paper{
+  background-color:#f3e3bd;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    repeating-linear-gradient(92deg, rgba(120,80,40,0.05) 0px, rgba(120,80,40,0.05) 2px, rgba(255,255,255,0) 2px, rgba(255,255,255,0) 11px),
+    repeating-linear-gradient(3deg, rgba(160,110,50,0.035) 0px, rgba(160,110,50,0.035) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 17px),
+    radial-gradient(ellipse at 30% 20%, rgba(255,250,230,0.5), rgba(255,250,230,0) 60%);
+  box-shadow:inset 0 0 40px rgba(120,70,30,0.18), 0 8px 20px rgba(59,36,18,0.25);
+}
+
+.back{margin-bottom:44px !important}
+.gl{position:absolute; color:var(--lapis); font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Aegyptus","Egyptian Text",serif; overflow:hidden; white-space:nowrap; pointer-events:none; background:var(--sand); border:2px solid var(--gold)}
+.gl-top,.gl-bottom{left:-8px; right:-8px; height:30px; line-height:30px; font-size:17px; letter-spacing:.25em; display:flex; justify-content:center}
+.gl-top{top:-40px} .gl-bottom{bottom:-40px}
+.gl-left,.gl-right{top:-8px; bottom:-8px; width:30px; font-size:17px; line-height:1.5; writing-mode:vertical-rl; text-align:center; letter-spacing:.25em}
+.gl-left{left:-40px} .gl-right{right:-40px}
+@media (max-width:600px){ .gl-left{left:-14px} .gl-right{right:-14px} .gl-top,.gl-bottom{left:0; right:0} }
+
+
+html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 25 L11 19.5 L16 29 L20 27 L15 18 L23 18 Z' fill='%23c99a2e' stroke='%233b2412' stroke-width='1.6' stroke-linejoin='round'/><circle cx='5' cy='3' r='2' fill='%231f4e8c'/></svg>") 4 3, auto}
+a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
+body.home, body.home *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, auto}
+body.home a, body.home button, body.home .card{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, pointer}
+body.reeds-off .reeds{display:none}
+.bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
+.bm-btn:hover{filter:brightness(1.1)}
+.bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
+.bm-toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:var(--deep); color:var(--sand-light); padding:10px 18px; border-radius:10px; border:2px solid var(--gold); transition:opacity .5s}
+.bm-toast.bm-hide{opacity:0}
+@media (max-width:600px){ .bm-btn{right:10px; bottom:10px; font-size:.85rem} }
+@media (max-width:600px){ .game-card{padding:10px 12px; max-width:100%} .game-card h3{font-size:1.1rem; margin-bottom:4px} .game-card p{font-size:.9rem; margin-bottom:8px; line-height:1.35} .game-card button{padding:8px 18px; font-size:1rem} }
+
+
+.rd-panel{position:fixed; left:14px; bottom:14px; z-index:55; display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--sand-light); border:2px solid var(--gold); border-radius:14px; padding:8px 12px; box-shadow:0 6px 14px rgba(59,36,18,.3); font-family:Georgia,serif; color:var(--deep); max-width:calc(100vw - 150px)}
+.rd-panel .rd-title{font-weight:bold; letter-spacing:.08em; text-transform:uppercase; font-size:.75rem}
+.rd-panel button{font-family:Georgia,serif; font-weight:bold; background:var(--terracotta); color:var(--sand-light); border:none; border-radius:8px; padding:4px 10px; font-size:1rem}
+.rd-panel .rd-size{min-width:44px; text-align:center; font-size:.9rem}
+.rd-panel .rd-label{font-size:.85rem; display:flex; align-items:center; gap:6px}
+.rd-panel select{font-family:Georgia,serif; padding:3px 6px; border-radius:6px; border:1px solid var(--gold); background:#fff8e6; color:var(--ink)}
+html[data-theme=contrast] article.paper{background:#ffffff !important; background-image:none !important; color:#000 !important; box-shadow:0 0 0 3px #000 inset, 0 8px 20px rgba(0,0,0,.2)}
+html[data-theme=contrast] article p, html[data-theme=contrast] article h1, html[data-theme=contrast] article h2, html[data-theme=contrast] article .byline{color:#000 !important; text-shadow:none}
+html[data-theme=contrast] article p{font-weight:500}
+html[data-theme=contrast] article h2{color:#5a0000 !important}
+html[data-theme=contrast] .gl{background:#ffffff !important; color:#000 !important; border-color:#000 !important}
+html[data-theme=sepia] article.paper{background:#efdcaa !important; background-image:none !important; color:#3b2412 !important}
+html[data-theme=sepia] article p{color:#3b2412 !important}
+html[data-theme=sepia] .gl{background:#efdcaa !important}
+html[data-theme=dark] article.paper{background:#2a1d12 !important; background-image:none !important; color:#f3e6c8 !important; box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html[data-theme=dark] article p{color:#f3e6c8 !important}
+html[data-theme=dark] article h1{color:#f3e6c8 !important}
+html[data-theme=dark] article h2{color:#e9b860 !important}
+html[data-theme=dark] article .byline{color:#c9b38a !important}
+html[data-theme=dark] .gl{background:#2a1d12 !important; color:#e9b860 !important; border-color:#c99a2e !important}
+html[data-theme=dark] .back{color:#e9b860 !important}
+@media (max-width:600px){ .rd-panel{left:8px; bottom:auto; top:auto; bottom:70px; max-width:calc(100vw - 16px)} }
+
+
+.rd-panel{transition:transform .35s ease}
+.rd-panel.rd-closed{transform:translateX(calc(-100% - 40px))}
+.rd-tab{position:fixed; left:0; bottom:14px; z-index:56; font-family:Georgia,serif; font-weight:bold; font-size:1rem; color:var(--sand-light); background:linear-gradient(180deg,var(--lapis),#15365f); border:2px solid var(--gold); border-left:none; border-radius:0 12px 12px 0; padding:8px 12px; box-shadow:0 4px 10px rgba(59,36,18,.3)}
+.rd-tab:hover{filter:brightness(1.12)}
+@media (prefers-reduced-motion: reduce){ .rd-panel{transition:none} }
+
+@media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
+
+@media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
+main{padding-bottom:75vh}.narr{margin:0 0 18px} .narr-box{background:var(--sand-light); border:2px solid var(--gold); border-radius:12px; padding:12px 16px; text-align:center; max-width:560px; margin:0 auto 18px} .narr-title{font-weight:bold; color:var(--deep); margin-bottom:8px} .narr-box audio{width:100%; max-width:520px} .narr-dl{display:inline-block; margin-top:8px; color:var(--terracotta); font-weight:bold} .narr-msg{color:#8a2a1a; font-style:italic; margin:8px 0 0} .narr-opt{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; align-items:center; margin-top:14px} .narr-opt label{font-family:Georgia,serif; color:var(--deep); font-weight:bold}</style>
+</head><body class="">
+<div class="scene home" style="background-image:url('images/home-nile.jpg')"></div>
+<div class="haze"></div>
+<div class="shimmer"></div>
+<svg class="reeds" viewBox="0 0 240 360" aria-hidden="true">
+  <g fill="none" stroke="#3f6b2e" stroke-width="3" stroke-linecap="round">
+    <path style="transform-origin:40px 360px" d="M40 360 Q30 200 55 60"/>
+    <path style="transform-origin:90px 360px" d="M90 360 Q80 190 110 30"/>
+    <path style="transform-origin:150px 360px" d="M150 360 Q160 200 135 90"/>
+  </g>
+  <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
+</svg>
+
+
+<header>
+  <h1>The Workman Family Chronicles</h1>
+  <p>Adventures along the Nile in ancient Egypt</p>
+  <svg class="frieze" viewBox="0 0 640 44" aria-hidden="true">
+  <rect x="0" y="0" width="640" height="44" fill="none"/>
+  <g fill="none" stroke="#c99a2e" stroke-width="2">
+    <path d="M0 6 H640 M0 38 H640"/>
+  </g>
+  <g fill="#f6ead0" stroke="#c99a2e" stroke-width="1.5">
+    <path d="M20 36 Q10 22 20 8 Q30 22 20 36 Z" fill="#a8532b"/>
+    <circle cx="20" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M60 36 Q50 22 60 8 Q70 22 60 36 Z" fill="#a8532b"/>
+    <circle cx="60" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M100 36 Q90 22 100 8 Q110 22 100 36 Z" fill="#a8532b"/>
+    <circle cx="100" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M140 36 Q130 22 140 8 Q150 22 140 36 Z" fill="#a8532b"/>
+    <circle cx="140" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M180 36 Q170 22 180 8 Q190 22 180 36 Z" fill="#a8532b"/>
+    <circle cx="180" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M220 36 Q210 22 220 8 Q230 22 220 36 Z" fill="#a8532b"/>
+    <circle cx="220" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M260 36 Q250 22 260 8 Q270 22 260 36 Z" fill="#a8532b"/>
+    <circle cx="260" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M300 36 Q290 22 300 8 Q310 22 300 36 Z" fill="#a8532b"/>
+    <circle cx="300" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M340 36 Q330 22 340 8 Q350 22 340 36 Z" fill="#a8532b"/>
+    <circle cx="340" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M380 36 Q370 22 380 8 Q390 22 380 36 Z" fill="#a8532b"/>
+    <circle cx="380" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M420 36 Q410 22 420 8 Q430 22 420 36 Z" fill="#a8532b"/>
+    <circle cx="420" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M460 36 Q450 22 460 8 Q470 22 460 36 Z" fill="#a8532b"/>
+    <circle cx="460" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M500 36 Q490 22 500 8 Q510 22 500 36 Z" fill="#a8532b"/>
+    <circle cx="500" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M540 36 Q530 22 540 8 Q550 22 540 36 Z" fill="#a8532b"/>
+    <circle cx="540" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M580 36 Q570 22 580 8 Q590 22 580 36 Z" fill="#a8532b"/>
+    <circle cx="580" cy="22" r="3" fill="#1f4e8c"/>
+    <path d="M620 36 Q610 22 620 8 Q630 22 620 36 Z" fill="#a8532b"/>
+    <circle cx="620" cy="22" r="3" fill="#1f4e8c"/>
+  </g>
+</svg>
+</header>
+<nav><a href="../index.html">Home</a></nav>
+<main>
+<div class="narr" data-book="7" hidden></div><a class="back" href="../index.html">&larr; Back to all stories</a>
+<article class="paper">
+<div class="gl gl-top">𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 </div><div class="gl gl-bottom">𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 </div>
+<div class="gl gl-left">𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 </div><div class="gl gl-right">𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 𓂀 𓋹 𓇳 𓋹 𓂀 </div>
+<h1>The Balance of the Red Sea: Book 7</h1>
+<div class="byline">The Workman Family</div>
+<h2>Part One: The Storm</h2>
+<p class="dropcap" id="p-0">The copper had been promised for the feast of the new year, and Brayden meant to deliver it.</p>
+<p id="p-1">He stood on the wooden wharf at the harbor of Saww in the grey hour before dawn, watching the tide pull at the mooring ropes of the Sea-Hawk. The boat rode low in the water, deeper than he liked, because the cargo that was supposed to go out in her holds had not yet come aboard. Three of the sailors were already in the bow, checking the coils of rope and the water jars. Connor, who had sailed beside him since the voyage to the island of the Cretans, was on his knees at the stern, lashing a spare oar to the rail with the careful, patient knots he had learned from Khenti.</p>
+<p id="p-2">Khenti himself was standing on the wharf beside Brayden, leaning on his staff, his white hair tied back against the wind. He had been sailing the Red Sea for forty years, and his face had the weathered, squinting look of a man who had spent most of his life looking at horizons.</p>
+<p id="p-3">&quot;The wind is wrong,&quot; Khenti said.</p>
+<p id="p-4">&quot;The wind is northerly,&quot; Brayden said. &quot;It&#x27;s the wind we always get in this season. It will carry us north to the mines and back south with the current.&quot;</p>
+<p id="p-5">&quot;Northerly is one thing. Northerly that is building before we have sailed is another.&quot; The old man turned his head, slowly, and looked at the sky above the eastern hills. It was clear, pale blue going to gold at the edges, with a single long streak of cloud lying flat across the top of the sky like a line drawn with a finger. &quot;That cloud has been there since midnight. It has not moved.&quot;</p>
+<p id="p-6">Brayden looked at it too. He had seen a hundred such clouds, and most of them had meant nothing. He had also seen a few that had meant everything.</p>
+<p id="p-7">&quot;We have a contract,&quot; he said. &quot;The copper must reach the port at Saww by the end of the month, or the overseer will sell the delivery rights to someone else, and we will have no income for the next half year. My family is depending on this voyage. Brooklyn is depending on it. I cannot go home and tell Teal&#x27;c that the Sea-Hawk stayed at the dock because the clouds looked strange.&quot;</p>
+<p id="p-8">Khenti was quiet for a moment. Then he nodded, once, the way he did when he had decided not to argue.</p>
+<p id="p-9">&quot;Then we go carefully,&quot; he said. &quot;And we turn back at the first sign of trouble. Agreed?&quot;</p>
+<p id="p-10">&quot;Agreed,&quot; Brayden said.</p>
+<p id="p-11">He had not yet been aboard the Sea-Hawk for the whole of the day, because he had spent the previous three days at the copper store and the scribes&#x27; office, arguing about weights and fees. The scribes had insisted on a full count of the ingots, each one weighed on the great balance beam in the customs house, and then a second weighing when the first one came out a fraction different from the figures in the contract. Brayden had not minded the counting. It was the kind of work that he understood, because a balance was a balance, whether it was weighing copper for a temple or weighing a load of barley against a boat&#x27;s trim. What he had minded was the delay. Every day of delay was another day that his crew had to wait in the taverns of Saww, spending their pay before the voyage had begun.</p>
+<p id="p-12">Now, at last, the copper was waiting in the warehouse, and the warehouse was emptying onto the wharf in a line of porters who carried the ingots two at a time on wooden poles, grunting under the weight. Brayden walked along the line and watched each ingot go up the gangplank. Each one was the size of a loaf of bread and nearly as heavy as a sack of grain. He counted them without meaning to, the way Teal&#x27;c counted everything, and when the last one was aboard he checked the tally against the scribe&#x27;s list.</p>
+<p id="p-13">Fourteen ingots for the temple of Hathor at the mines, twenty-two for the foundry at Saww, and the rest for the families who had paid their share in advance. Brayden knew every name on the list. He had spent a whole evening memorizing them after the first delay, so that he could look at each family&#x27;s copper with the same respect he would have given his own.</p>
+<p id="p-14">&quot;Ready, Captain?&quot; Connor called from the stern.</p>
+<p id="p-15">&quot;Ready,&quot; Brayden said.</p>
+<p id="p-16">He went up the gangplank with his good leg first. The other leg, the one that had been torn open by the reed-bed bull in the marshes near home and then stitched and splinted by the physician Khaemwaset, still ached when he climbed. It had been four months since the wound had closed, and the scar was pink and tight across his shin, but the knee would still lock if he stood too long in one place. He had made peace with that. He had also made a promise to Brooklyn, in the quiet of their bedroom the night before he left home, that he would not climb rigging for her sake until the physician said he could. He had kept that promise. He had given the rigging work to the younger men, and he had stayed at the tiller and the bow.</p>
+<p id="p-17">The Sea-Hawk was not his boat, not in the way that she had been his before the summer of the reed beds. Brooklyn had taken her over while he recovered, and she had run her well, making two short coastal voyages and bringing home a good profit each time. When Brayden had announced that he would take the copper voyage himself, she had been quiet for a long time. Then she had said, &quot;The boat knows your hands. Take her, and bring her back.&quot; She had handed him the captain&#x27;s cord, a braided strip of red linen that the captain wore around her wrist, and he had tied it on in front of the whole family.</p>
+<p id="p-18">He touched it now, where it lay against his skin under his tunic.</p>
+<p id="p-19">&quot;Lines in,&quot; he called. &quot;Let us go.&quot;</p>
+<p id="p-20">The sailors cast off the mooring ropes, and the Sea-Hawk slid away from the wharf. The sail went up with a rattle of wooden rings on the mast, and the wind caught it at once. For a moment the boat leaned, and the copper shifted in the hold with a dull, heavy sound that Brayden felt in the soles of his feet. Then the hull settled, the sail filled, and the Sea-Hawk began to move out into the open water of the bay.</p>
+<p id="p-21">Khenti came to stand beside him at the tiller. He did not say anything. He only looked at the sky, and then at the water, and then at the long grey line of the coast, where the mountains came down to meet the sea in dark, broken ridges.</p>
+<p id="p-22">&quot;Watch the north,&quot; the old man said at last.</p>
+<p id="p-23">Brayden nodded. He was watching.</p>
+<p id="p-24">---</p>
+<p id="p-25">By the middle of the morning the wind had freshened, and the sea had lengthened into steep, short waves that slapped the bow and threw spray over the rail. The sailors had settled into their work. Two of them were at the sail, easing the sheet as the gusts came. Connor and the youngest of the crew, a lanky boy named Pepi who had joined them at Saww, were repairing a split in the forward oar port. Khenti sat on the stern bench with his eyes half closed, his hand resting on the tiller beside Brayden&#x27;s. Every few moments he murmured a direction, and Brayden made the adjustment without thinking, the way a dancer moves without counting.</p>
+<p id="p-26">The coast receded behind them. The mountains went from brown to blue to a thin grey line on the horizon, and then they were gone, and there was only the sea and the sky and the dark shape of the cloud bank that had been lying across the north since dawn.</p>
+<p id="p-27">It was moving now. Brayden could see it lifting and spreading, its edges curling like the lip of a wave.</p>
+<p id="p-28">&quot;Khenti,&quot; he said quietly.</p>
+<p id="p-29">&quot;I see it.&quot;</p>
+<p id="p-30">&quot;Do we turn?&quot;</p>
+<p id="p-31">The old man was silent for a long time. Then he opened his eyes, and they were very clear and very grey.</p>
+<p id="p-32">&quot;We are twelve hours from the shore by the mouth of the wadi,&quot; he said. &quot;We are perhaps eight hours from the mining coast. If we turn now, we will have the wind on our quarter and the sea behind us, and we will reach Saww again by dark. If we go on, we will reach the coast by evening and the anchorage will be sheltered, but we will be out in the open for another half day with that cloud behind us.&quot;</p>
+<p id="p-33">&quot;And if we turn?&quot;</p>
+<p id="p-34">&quot;Then the overseer will sell the delivery rights and you will have lost the year.&quot;</p>
+<p id="p-35">Brayden looked at the cloud. He thought of Teal&#x27;c, who had stood on the bank of the Nile during the flood and asked him why the water had come so high, and whether the crocodiles had come with it. He thought of Paisley, who could weave a basket in her sleep and who had begun, that spring, to ask what the sea was like. He thought of Asher, four years old, who believed his father could do anything, and of little Hattie, who had only just learned to say his name. He thought of Brooklyn, sitting by the fire in the house by the river with her hands in her lap and the captain&#x27;s cord in her mind.</p>
+<p id="p-36">&quot;We keep going,&quot; he said. &quot;We reach the anchorage. We wait out the storm in the shelter of the headland. We do not take a single risk we do not have to.&quot;</p>
+<p id="p-37">Khenti studied him. Then he nodded slowly, and something like respect passed over his face.</p>
+<p id="p-38">&quot;You will be a good captain one day,&quot; he said. &quot;Perhaps today.&quot;</p>
+<p id="p-39">&quot;Perhaps,&quot; Brayden said.</p>
+<p id="p-40">He called the crew to the rigging. They lowered the sail partway and took in the sheet, and the Sea-Hawk slowed, heeling into the wind with her bow lifting over the waves. The copper groaned in the hold. The sailors looked at each other and then at Brayden, and he saw the fear in their faces, quickly hidden, the way men hide things they do not want their captain to see.</p>
+<p id="p-41">&quot;We are a good crew,&quot; Brayden said loudly, so that all of them could hear. &quot;We have sailed through worse than this. Connor, Pepi, Hetep, Ankh, Nebamun. Each of you, check your lines. Check your knots. We bring this copper to the mines and we bring it back, and then we drink the best beer in Saww together and we tell the story to our grandchildren.&quot;</p>
+<p id="p-42">A ragged laugh went around the boat. It was not much, but it helped.</p>
+<p id="p-43">By noon the wind had risen to a howl, and the first real wave came over the side.</p>
+<p id="p-44">---</p>
+<p id="p-45">The storm did not arrive all at once. It came the way a flood comes up a valley, in a slow and terrible rising, each wave a little taller than the one before, each gust a little stronger, until there was no longer any way to tell where the sea ended and the air began. The sky turned the colour of old bronze. The light went green and then yellow and then a dull, brownish dark, and the rain came down in grey sheets that stung the skin and drowned out every voice.</p>
+<p id="p-46">Brayden stayed at the tiller. He had not decided to. He had simply found that his hands would not let go of it, and that the boat answered him when he held it, and that if he let go the Sea-Hawk would turn broadside to the waves and roll over in a single breath. Khenti was beside him, lashed to the stern post with a rope around his waist, his grey face pressed to the wood and his eyes shut, murmuring prayers to Hathor and to the goddess of the sea whose name Brayden could not quite catch through the roar of the water.</p>
+<p id="p-47">&quot;Hold her head to it!&quot; Khenti shouted in his ear. &quot;Keep her nose into the swell, or she will broach!&quot;</p>
+<p id="p-48">Brayden leaned his whole weight against the tiller and felt the boat fight him. Her bow rose, climbed, hung for an instant against the sky, and then dropped with a crash that drove the breath from his chest. Water poured over the stern. The sail snapped like a whip, and one of the sheets parted with a sound like a bowstring breaking. Somewhere forward a man was screaming, and the screaming went on and on until it was cut off by a wave.</p>
+<p id="p-49">&quot;Connor!&quot; Brayden shouted. &quot;Pepi! Get the boy and the sail!&quot;</p>
+<p id="p-50">He could not see them. He could not see anything but the grey wall of the next wave coming towards him, higher than the mast, its crest curling and white.</p>
+<p id="p-51">&quot;Brace!&quot; Khenti screamed.</p>
+<p id="p-52">Brayden braced. He wrapped his arm around the tiller and set his feet against the ribs of the stern, and the wave hit them.</p>
+<p id="p-53">For a moment there was nothing but cold, and then there was nothing at all.</p>
+<p id="p-54">---</p>
+<p id="p-55">When Brayden came back to himself, he was under the water.</p>
+<p id="p-56">He did not know how long he had been there. He only knew that his lungs were burning, that the sea was all around him, dark and roaring, that something heavy was pressing down on his shoulders, and that his left leg, the leg that had been torn open by the bull, was tangled in a rope that was pulling him deeper. He kicked. The rope held. He kicked again, harder, and felt the wood of the boat shift above him, and then the rope went slack and he was rising.</p>
+<p id="p-57">His head broke the surface. He gulped air and seawater, coughed, gulped again. The rain was falling into his face. The waves were still rolling, but they were lower now, and he could see the sky through the cloud, a dim, sickly yellow light far above him.</p>
+<p id="p-58">The Sea-Hawk was gone.</p>
+<p id="p-59">He turned in the water, searching. There was a long, splintered shape rolling in the troughs a little way off, the stern of the boat or perhaps the hull, pale and half-submerged with its planks spread open like the ribs of a dead animal. There was a tangle of rope and sailcloth, bobbing and sinking. There was a jar, floating upside down. There was a man&#x27;s sandal.</p>
+<p id="p-60">&quot;Khenti!&quot; Brayden shouted, though his voice was hoarse and the wind took it away. &quot;Connor! Pepi!&quot;</p>
+<p id="p-61">Nothing answered him but the wind.</p>
+<p id="p-62">He swam towards the splintered hull. The cold had got into his muscles, and each stroke was a fight. The leg dragged at him, and the rope still trailed from his ankle, and he had to stop twice to force his breath into a steady rhythm. When he reached the wreck, he found a length of the stern planking still held together by a few lashed cross-timbers, and he pulled himself onto it with his arms and hung there, shaking, while the sea lifted and dropped him.</p>
+<p id="p-63">There was no one else on the timber. He looked for a long time, and there was no one.</p>
+<p id="p-64">At last he understood. The waves had taken them. The storm had taken them. Khenti, who had sailed the Red Sea for forty years and had seen the sky lie to him only once before, was gone, and so were Connor and Pepi, and Hetep and Ankh and Nebamun, and all the young men who had laughed with him that morning when he had called them a good crew. The copper was gone, every ingot of it, lying on the seabed in the dark. The boat was gone. The captain&#x27;s cord, red linen braided by Brooklyn&#x27;s own hands, was gone from his wrist.</p>
+<p id="p-65">Brayden put his face down on the wet wood and wept until the waves took the sound.</p>
+<p id="p-66">When he lifted his head again, the rain had thinned, and the light was fading. The wind was still high, but the worst of the storm had moved on south, a grey wall of cloud dragging its tail across the water. The sea had begun to flatten, and the waves were no longer breaking over the timber. Brayden lay flat on the wood with his cheek against the grain and listened to the creaking of the broken hull under his body and the slap of water against its planks.</p>
+<p id="p-67">*Stay on the wood,* he told himself. *Keep your head above the water. Keep your breath steady. The sea gives back what it takes sometimes. Stay alive, and the sea may give you a chance.*</p>
+<p id="p-68">He had been taught that by his father, who had been taught it by Grandfather Ankhu, who had sailed the coast when there was not yet a harbor at Saww. He had been taught that by the Red Sea itself.</p>
+<p id="p-69">He took a deep breath, and then another, and then he began, slowly, to work out where the land must be.</p>
+<p id="p-70">The sun was going down behind the cloud. The stars were not yet out. Brayden lay on his broken raft in the warm, heavy darkness and watched the last of the light sink into the sea, and thought of the river at home, wide and brown and generous, and of the fields where the barley would be standing golden at harvest time, and of the house by the water where a woman with a captain&#x27;s heart was waiting for him to come home.</p>
+<p id="p-71">He did not sleep. He had no idea how long the night would last. But when the stars came out at last, one by one, sharp and cold over the water, he lifted his head and found the Great Bear wheeling slowly around the still point of the sky. The Egyptians called those stars the imperishable ones, because they never sank into the western sea. Brayden fixed his eyes on them and held on as if they were a rope.</p>
+<h2>Part Two: The Sail on the Water</h2>
+<p class="dropcap" id="p-72">The sun came up over the eastern mountains the colour of a copper bowl, and Brayden was still alive to see it.</p>
+<p id="p-73">He had not slept much. Each time he had drifted towards sleep, the timber had shifted under him, or a wave had slapped against his face, and he had jerked awake with his heart pounding and his hands clutching at nothing. His lips were cracked and his throat was raw from the salt. His left leg had gone stiff in the cold and would not bend properly, and the rope that had dragged him down in the night had left a raw band of skin around his ankle that stung every time the water washed over it.</p>
+<p id="p-74">But he was alive. The sea was calm. The sky was clear and very pale, and the wind had dropped to a soft breeze from the north that smelled of salt and dust. Somewhere far behind him, beyond the curve of the water, the coast of the Red Sea lay hidden under the morning haze. Somewhere in front of him, if he had reckoned right, was the mouth of the wadi where the caravan road came down from the mountains.</p>
+<p id="p-75">Brayden sat up slowly, testing his body. His head swam. He pressed his palms against the planks and waited for the dizziness to pass, and when it did he looked around.</p>
+<p id="p-76">There was nothing on the water but scattered wreckage. A length of mast, lashed to a broken spar with a tangle of rope. A scrap of sail, sodden and grey. A plank with a rope handle still tied to it. A jar, floating on its side, its stopper gone and its contents long since drained. There was no sign of a living thing, not even a gull. Only a single dark shape, a long way off, that might have been the hull of a larger boat, or a rock, or nothing at all.</p>
+<p id="p-77">He called out, first softly and then louder, until his throat burned. No one answered.</p>
+<p id="p-78">He ate nothing, because there was nothing to eat. He drank nothing, because the sea was salt. He sat on the timber with his back against the splintered stern and his bad leg stretched out in front of him, and he watched the sun climb, and he counted the hours by the shadow of the broken mast.</p>
+<p id="p-79">At midday the breeze stirred and the sea began to lift again, very gently, the long slow swell of a sea that had nearly finished its quarrel with the sky. Brayden lay down flat on the timber, pressing his face to the wood, and let the water wash over his arms and shoulders. The cold was almost a comfort. It reminded him that he was still a body and not a ghost.</p>
+<p id="p-80">*You are the captain,* he told himself. *You brought this boat out. You brought these men out. You do not get to fall apart while you are still breathing.*</p>
+<p id="p-81">He thought of Khenti&#x27;s face at the tiller, grey and calm and certain. He thought of Connor&#x27;s hands on the oar lashing. He thought of Pepi, the lanky boy who had laughed when they had drunk their first beer together at Saww, and who had promised his mother that he would bring her a bolt of fine linen from the coast. He had not been able to save any of them. He had only been able to hold the tiller while the sea took them away.</p>
+<p id="p-82">Brayden closed his eyes and said their names, one by one, into the wood. He said them until his voice would not come any more.</p>
+<p id="p-83">---</p>
+<p id="p-84">The second night was colder than the first, and darker, because the moon had not yet risen. Brayden lay on the timber and listened to the water and watched the stars come out over the sea. They were the same stars he had watched from the roof of his house at home, the ones that never set. He found the Great Bear, turning its slow, patient circle around the still point of the sky, and he lay with his cheek against the wood and let his eyes trace its shape until he could no longer tell whether he was awake or dreaming.</p>
+<p id="p-85">Sometime in that long dark he began to hear voices.</p>
+<p id="p-86">They were not the voices of the storm. They were quieter than that, and nearer, and they came from a direction he could not see. He lifted his head and listened, and for a long moment there was nothing but the slap of the water and his own heartbeat. Then he heard it again. A man&#x27;s voice, deep and rough, saying something that was lost in the wind. Then a second voice answered, higher, and the two of them laughed together.</p>
+<p id="p-87">Brayden tried to call out. His throat made a sound like a wet rasp, and nothing more.</p>
+<p id="p-88">He lay still and listened, and the voices came closer, and then the bow of a boat slid out of the darkness and nudged gently against the end of his timber.</p>
+<p id="p-89">It was a small boat, narrow and low in the water, with a single mast and a sail that had been mended many times. It was painted dark blue along the hull, and a band of white lotus flowers ran along the top of the rail. Brayden saw all of this in the light of the stars and a single lantern held up at the stern. He saw the lantern&#x27;s flame reflected in the water, and the faces of two men leaning over the side. And he saw, in the middle of them, a face he knew very well.</p>
+<p id="p-90">&quot;Brayden!&quot; the man said, his voice cracking with astonishment. &quot;By Amun, is that you? Brayden, son of Bop, sitting on a pile of driftwood like a heron on a log!&quot;</p>
+<p id="p-91">It was Nathan.</p>
+<p id="p-92">He was thirty years old and looked older, because the sea had burned him dark and given him a permanent squint from years of looking into the sun. His hair was cropped short and his beard was new and patchy, and there was a fresh scar across his left cheek that had not been there when Brayden last saw him at the wedding feast of Kenadee&#x27;s family. He wore nothing but a loincloth and a leather belt with a dagger in its sheath, and his shoulders were wide and muscled from years of hauling ropes and diving into cold water after treasure.</p>
+<p id="p-93">&quot;Nathan,&quot; Brayden croaked. &quot;Help me.&quot;</p>
+<p id="p-94">&quot;I am helping you, idiot.&quot; Nathan was already leaning over the rail, reaching down with both arms. &quot;Grab my wrist. Don&#x27;t be stubborn. Wenennefer, bring the other rope. Ipi, hold the lantern steady, or I&#x27;ll drop us both into the sea.&quot;</p>
+<p id="p-95">The big man beside him, a silent, heavy-shouldered sailor with a shaved head and a tattoo of a crocodile on his forearm, passed a rope down without a word. Brayden grabbed for it, missed, grabbed again. The rope went tight around his chest, and the two men hauled him up, grunting and swearing, until he tumbled over the rail and landed on the deck in a heap of wet cloth and stiff limbs.</p>
+<p id="p-96">For a long moment he lay there, staring up at the stars, and let the planks of the deck press against his back.</p>
+<p id="p-97">&quot;You&#x27;re alive,&quot; Nathan said. He was kneeling beside Brayden now, peering into his face with the lantern held close. &quot;You&#x27;re alive, and you smell like a dead fish, and you&#x27;ve got a leg that looks like a plate of cold meat. Ipi! Water. Quickly.&quot;</p>
+<p id="p-98">A jar was pressed into Brayden&#x27;s hands. He drank, and choked, and drank again, and the water was fresh and cool and tasted better than anything he had ever eaten.</p>
+<p id="p-99">&quot;Slowly,&quot; Nathan said, taking the jar away. &quot;You&#x27;ll make yourself sick. Here, sit up. Let me look at that leg.&quot;</p>
+<p id="p-100">Brayden sat up, and Nathan knelt beside him and peeled back the torn cloth around his shin. The scar from the reed-bed bull had opened a little, and the flesh around it was red and swollen. Nathan clicked his tongue.</p>
+<p id="p-101">&quot;Khaemwaset&#x27;s work?&quot;</p>
+<p id="p-102">&quot;Yes.&quot;</p>
+<p id="p-103">&quot;He&#x27;s a good physician. Better than he is a cook.&quot; Nathan pressed his thumb gently against the edge of the wound, and Brayden hissed through his teeth. &quot;Good. It&#x27;s still clean. We&#x27;ll wash it with fresh water and bind it with a strip of linen soaked in wine. Ipi, the wine jar, the one with the red seal. Wenennefer, get me a blanket from the locker.&quot;</p>
+<p id="p-104">The big man went without a word.</p>
+<p id="p-105">Brayden looked at his brother-in-law, and the relief in his chest was so great that for a moment he could not speak.</p>
+<p id="p-106">&quot;Nathan,&quot; he said at last, very softly. &quot;The Sea-Hawk. The crew. Khenti, Connor, Pepi. Hetep, Ankh, Nebamun. They are all gone.&quot;</p>
+<p id="p-107">Nathan&#x27;s face changed. The easy grin went out of it, and something older and quieter came into his eyes.</p>
+<p id="p-108">&quot;I know,&quot; he said.</p>
+<p id="p-109">&quot;You know?&quot;</p>
+<p id="p-110">&quot;I saw the wreckage this morning, north of the headland, when I came along the coast looking for salvage.&quot; Nathan&#x27;s voice was flat. &quot;A broken mast with the Sea-Hawk&#x27;s painted band still on it, and a copper ingot lying in the shallows where the reef breaks. I thought I had come to pick up some silver, and I found your boat in pieces instead. I didn&#x27;t know who had been on her. I didn&#x27;t know until I saw your face.&quot;</p>
+<p id="p-111">Brayden closed his eyes.</p>
+<p id="p-112">&quot;I should have turned back,&quot; he said.</p>
+<p id="p-113">&quot;Maybe.&quot; Nathan put a hand on his shoulder, heavy and warm. &quot;Or maybe you&#x27;d have drowned in the harbor, and the sea would have had you anyway. The sea doesn&#x27;t read the contracts, Brayden. It takes whoever is on the water when it decides to be angry.&quot;</p>
+<p id="p-114">---</p>
+<p id="p-115">They sailed through the rest of the night, with the wind behind them and the stars wheeling overhead. Nathan&#x27;s boat was small and quick, built for speed rather than cargo, and Brayden thought that she was more like a fish than a bird, dipping and swaying through the swells with a grace that the Sea-Hawk had never had. Wenennefer took the tiller, and Ipi slept at the bow with his head on a coil of rope. Nathan sat beside Brayden under a blanket, with a jar of beer between them, and talked.</p>
+<p id="p-116">He talked the way he always had, in a stream of stories and half-jokes that tumbled over each other until a listener could not tell where one ended and the next began. He told Brayden about the diving season at the island of the Whale, where he had found a bronze cauldron that a fisherman had lost two generations before, and about the sailor who had tried to cheat him out of his share and had ended up in the water with a broken arm and a very wet temper. He told him about the year Kenadee had sung for the harvest feast of the goddess Hathor at the temple in Thebes, and how all the men in the crowd had gone quiet, and how he had been the only one who had not been able to stop grinning.</p>
+<p id="p-117">&quot;She&#x27;s a priestess now, you know,&quot; he said, with a warmth in his voice that Brayden had never heard before. &quot;A proper one. She sings at the dawn rite and the evening rite, and she plays the sistrum for the goddess, and the old women in the market say she has the voice of the goddess herself. She says that&#x27;s nonsense. She says the goddess has a much better voice and she&#x27;s only borrowing it.&quot;</p>
+<p id="p-118">Brayden smiled despite himself. Kenadee was twenty-two, and had always been the quietest of Brooklyn&#x27;s sisters, with a steady, watchful gaze that seemed to see right through a person. At her wedding she had laughed at Nathan&#x27;s jokes and then looked away, as if she were trying not to be seen to enjoy them.</p>
+<p id="p-119">&quot;Where is she now?&quot; Brayden asked.</p>
+<p id="p-120">&quot;At Saww, at the little shrine of Hathor on the harbor road. We have a house there, rented from a potter&#x27;s widow. It has two rooms and a courtyard and a fig tree that gives no figs, and the roof leaks whenever it rains. Kenadee says it is the most beautiful house in the world.&quot; Nathan laughed quietly. &quot;She&#x27;s probably at the dawn rite by now, singing for the boats. She sings for every boat that leaves the harbor and every boat that comes home. She&#x27;ll be singing for you, Brayden, when we bring you in.&quot;</p>
+<p id="p-121">Brayden said nothing for a while. He was thinking of Brooklyn. He was thinking of how she would learn about the Sea-Hawk, and how she would learn about the crew, and how she would have to tell the children that their father was alive but that a dozen good men were gone, and that the copper was on the bottom of the sea.</p>
+<p id="p-122">&quot;Nathan,&quot; he said. &quot;Does Brooklyn know yet?&quot;</p>
+<p id="p-123">&quot;Not yet. I didn&#x27;t have a messenger to send. The nearest courier left Saww the day before the storm.&quot; Nathan turned his head and looked at him with those squinting, sea-bright eyes. &quot;You&#x27;ll want to send word yourself, I suppose.&quot;</p>
+<p id="p-124">&quot;I&#x27;ll have to.&quot;</p>
+<p id="p-125">&quot;Then we&#x27;ll get you to Saww first. You can send your message from the harbor, and I&#x27;ll have Kenadee take it to the post at Thebes with the next caravan. She knows the scribes there. They don&#x27;t like her much, but they respect her, and that counts for more.&quot;</p>
+<p id="p-126">Brayden nodded, and felt the weight of the next few days settle on his shoulders like a heavy cloak.</p>
+<p id="p-127">---</p>
+<p id="p-128">By the time the sun rose, they had reached the headland.</p>
+<p id="p-129">It was a long, low finger of black rock running out into the sea, with a shelf of pale sand on the sheltered side and a narrow channel between two reefs. There was a small fishing village on the sand, a dozen mud-brick houses and a stone jetty, with nets spread out to dry along the beach. Fishermen were already on the water, poling their skiffs out through the channel with their wives and children watching from the shore. The air smelled of salt and smoke and drying fish.</p>
+<p id="p-130">Nathan steered towards the channel with the expert ease of a man who had done it a hundred times. Wenennefer took in the sail, and the boat slid between the reefs with the sound of water chuckling along her hull, and then they were in the calm water of the anchorage, and the wind was gone.</p>
+<p id="p-131">&quot;We&#x27;ll stop here for the morning,&quot; Nathan said. &quot;The headman owes me a favour, and he&#x27;ll give us bread and beer and a place to rest. Then we&#x27;ll sail on to Saww before the midday heat. You need a bed, a doctor, and a clean shirt. I need to find out whether the fishermen have heard anything about the wreck to the north.&quot;</p>
+<p id="p-132">&quot;What wreck?&quot; Brayden asked.</p>
+<p id="p-133">Nathan was quiet for a moment. Then he looked away, out past the headland, to where the sea was turning from green to deep blue beyond the reef.</p>
+<p id="p-134">&quot;The one I came looking for,&quot; he said. &quot;The one I&#x27;ve been looking for since the spring. It&#x27;s a merchant ship, I think, an old one. The fishermen say she went down in a storm a long time ago, with a cargo that was never recovered. They say there&#x27;s gold on board. Gold and something else.&quot; He hesitated. &quot;Something the fishermen won&#x27;t name.&quot;</p>
+<p id="p-135">Brayden stared at him.</p>
+<p id="p-136">&quot;You&#x27;re a treasure hunter,&quot; he said slowly. &quot;That&#x27;s what you&#x27;re doing out here, instead of sailing home with the cargo from the mines.&quot;</p>
+<p id="p-137">&quot;I&#x27;m a salvage diver,&quot; Nathan said, with a flash of his old grin. &quot;There&#x27;s a difference. We don&#x27;t rob the dead. We take what the sea has already taken, and we bring back what can be used by the living. That&#x27;s the rule. I follow it, mostly.&quot;</p>
+<p id="p-138">&quot;And the wreck?&quot;</p>
+<p id="p-139">&quot;I think I know where she is.&quot; Nathan&#x27;s voice dropped, and his eyes went back to the sea. &quot;I&#x27;ve been searching for three months. I&#x27;ve dived on every reef between here and the mouth of the wadi. I&#x27;ve found broken pottery, two anchor stones, and a bronze bowl that a sailor must have dropped in the wrong place. But I haven&#x27;t found her. Not yet.&quot;</p>
+<p id="p-140">He turned back to Brayden, and there was something in his face that Brayden had never seen before, a hunger that looked almost like grief.</p>
+<p id="p-141">&quot;But I&#x27;m close,&quot; he said quietly. &quot;I can feel it. And I need a captain who can read the water, and a man who knows how to balance a load. Someone who understands weight and trim, and how a boat sits in the sea. Someone like you.&quot;</p>
+<p id="p-142">Brayden looked at the wreckage of his life, which was still lying on the bottom of the sea, and at the small blue boat rocking gently at its mooring, and at the man beside him, grinning and grieving at once.</p>
+<p id="p-143">&quot;You want me to help you find a treasure,&quot; he said.</p>
+<p id="p-144">&quot;I want you to help me find a family,&quot; Nathan said. &quot;The one that&#x27;s left. And a boat, a real boat, to take them home.&quot;</p>
+<h2>Part Three: The Balance</h2>
+<p class="dropcap" id="p-145">Saww was the first place Brayden had ever seen that could make him feel small.</p>
+<p id="p-146">The harbor was not large by the measure of the great river ports, but it was crowded with ships and men and the noise of both. Caravans came down from the mountains with donkeys loaded with sacks of grain and bundles of cedar and sealed jars of oil. Ships from the south rode at anchor in the deep water, their hulls painted with strange spirals and their sails the colour of rust. Sailors shouted to one another across the wharves. Scribes sat in the shade of the customs house, weighing and counting and writing in their ledgers, and the clack of their reed pens was as steady as the tapping of a carpenter&#x27;s hammer.</p>
+<p id="p-147">Brayden walked up the stone steps of the harbor road with a clean linen shirt over his shoulders and a bandage on his leg, leaning on a staff Nathan had cut for him from a fallen branch. His legs felt like they belonged to someone else. He could still hear the sea in his ears, a low and endless roar, and every time a cart rattled past he flinched.</p>
+<p id="p-148">At the top of the steps, beside a small whitewashed shrine of the goddess Hathor, a woman was singing.</p>
+<p id="p-149">Her voice was clear and high and unhurried, rising over the noise of the market like a bird finding its way above the reeds. It was an old song, the kind that the women sang in the temples at dawn, and it asked the goddess to bring the boats home safely across the water. The words came slowly, with long pauses between the phrases, and when the last note faded into the air, the whole street seemed to breathe out together.</p>
+<p id="p-150">Kenadee turned from the shrine with a sistrum in one hand. She was small and slender, with her black hair tied back under a wide linen headdress, and her eyes, when they found Brayden, were as steady and unsurprised as they had always been.</p>
+<p id="p-151">&quot;Brother,&quot; she said. &quot;You look terrible.&quot;</p>
+<p id="p-152">&quot;I feel worse,&quot; Brayden said.</p>
+<p id="p-153">She crossed the steps and took his arm, very firmly, in both of her hands. She did not hug him, because she was not the kind of woman who did that in public. But she held his arm for a long moment, looking at the bandage and the staff and the fading bruises on his face, and when she spoke again her voice was lower and softer.</p>
+<p id="p-154">&quot;Brooklyn knows nothing yet,&quot; she said. &quot;Nathan sent a boy to tell me you were coming. I have sent word to the scribes at Thebes. They will take a letter with the next caravan, and it will reach her in eight days, if the road is kind. I have written it myself. I did not want a stranger&#x27;s words to be the first she heard.&quot;</p>
+<p id="p-155">Brayden swallowed.</p>
+<p id="p-156">&quot;Thank you,&quot; he said. &quot;Kenadee. The crew. I could not—&quot;</p>
+<p id="p-157">&quot;I know.&quot; She tightened her grip on his arm. &quot;The goddess knows too. I sang for them this morning, all of them, by name. Come inside. You need food, and sleep, and a physician who will not argue with you.&quot;</p>
+<p id="p-158">---</p>
+<p id="p-159">The physician was an old man named Heqanakht, who had treated the sailors of Saww for thirty years and had the hands of a carpenter and the temper of a crocodile. He cleaned Brayden&#x27;s leg with wine and honey, cut away the dead flesh with a bronze knife, and bound it with fresh linen, all the while grumbling about young men who insisted on drowning themselves and then expected him to put them back together. When he had finished, he sat back on his heels and studied Brayden with narrowed eyes.</p>
+<p id="p-160">&quot;You&#x27;ll walk,&quot; he said at last. &quot;Slowly. You&#x27;ll limp for a year, maybe two, and the knee will lock if you stand too long. But you&#x27;ll walk. Don&#x27;t climb any masts for at least a month.&quot;</p>
+<p id="p-161">&quot;I wasn&#x27;t planning to,&quot; Brayden said.</p>
+<p id="p-162">&quot;Good.&quot; Heqanakht rose stiffly and gathered up his instruments. &quot;And don&#x27;t dive. Nathan&#x27;s been telling everyone about his treasure, and he wants you to go down with him. You&#x27;d be a fool to try it. The water off the headland is cold, and the reef is sharp, and a man with a leg like that would drown before he reached the bottom.&quot;</p>
+<p id="p-163">---</p>
+<p id="p-164">Brayden slept for two days.</p>
+<p id="p-165">When he woke, the light through the window was thin and golden, and Nathan was sitting on a stool beside his bed with a bowl of lentils and a jar of beer, looking at him with the patient expression of a man who had been waiting a very long time.</p>
+<p id="p-166">&quot;You snore,&quot; Nathan said. &quot;Like a hippopotamus with a cold.&quot;</p>
+<p id="p-167">&quot;You were watching me sleep?&quot;</p>
+<p id="p-168">&quot;I was guarding you. There&#x27;s a difference.&quot; Nathan handed him the bowl. &quot;Eat. Then we&#x27;ll talk about the wreck.&quot;</p>
+<p id="p-169">Brayden ate, slowly, and the lentils were the best he had ever tasted. When the bowl was empty, he set it on the floor and looked at Nathan.</p>
+<p id="p-170">&quot;Tell me,&quot; he said.</p>
+<p id="p-171">Nathan leaned forward. His face was serious now, the grin gone.</p>
+<p id="p-172">&quot;I&#x27;ve been diving on the reefs north of the headland for three months,&quot; he said. &quot;I found nothing for the first two. Then, a month ago, a fisherman named Iabi came to me in the market and asked whether I would pay for a broken jar he had found in his net. I paid him a silver ring for it. The jar was sealed with pitch and stamped with a merchant&#x27;s mark, a little boat with a flag on its mast. It was full of gold dust.&quot;</p>
+<p id="p-173">&quot;Gold dust?&quot;</p>
+<p id="p-174">&quot;A sealed jar of it. Heavy as a stone.&quot; Nathan&#x27;s eyes gleamed. &quot;The mark belonged to a shipping house in Thebes that went bankrupt a generation ago, after its owner died at sea. The house was called the House of the Swallow. The fishermen say the owner&#x27;s ship went down off this headland in a storm, with all his trade goods and all his gold, and that his sons were too greedy to pay the divers to recover it.&quot;</p>
+<p id="p-175">&quot;And you think it&#x27;s still there?&quot;</p>
+<p id="p-176">&quot;I know it&#x27;s still there. The jar came from the reef, and the reef is where the ship broke. The sea has been moving the sand for thirty years, and each winter it uncovers a little more of her.&quot; Nathan turned his head towards the window, where the sea glittered beyond the roofs of Saww. &quot;Yesterday I found the stern timbers. Ipi went down and touched them. He says there&#x27;s a chest lashed to the wood, and it&#x27;s full of something heavy.&quot;</p>
+<p id="p-177">Brayden looked at him for a long moment.</p>
+<p id="p-178">&quot;You want me to help you bring it up,&quot; he said.</p>
+<p id="p-179">&quot;I want you to help me open the chamber,&quot; Nathan said. &quot;The chest is nothing. Iabi&#x27;s jar was nothing, a crumb off the table. But the House of the Swallow was not a fool. When the owner knew his ship was lost, he hid the best of his treasure in a strongroom in the cliffs behind the headland, a cave with a stone door, and he left the key to it in a puzzle. Only the right man could open it. We&#x27;ve found the cave. The door is a balance, Brayden. A great stone balance with two pans. And there&#x27;s a riddle carved above it that none of us can read.&quot;</p>
+<p id="p-180">---</p>
+<p id="p-181">The cave lay at the end of the headland, where the cliffs dropped sheer into the sea. It could be reached only at low tide, along a shelf of wet black rock that clung to the foot of the cliff like a sunken road. Nathan led the way with a torch in one hand and a rope in the other. Ipi came behind with a lamp and a bag of tools. Wenennefer brought up the rear, carrying Brayden on his back when the rock became too slippery for the staff.</p>
+<p id="p-182">The cave opened in the cliff face like a mouth. Its entrance had been cut square and smooth by human hands, and above the threshold was a lintel of pale limestone carved with a row of small, careful figures: an ibis, a feather, a pair of scales, and a line of hieratic writing that ran from one end of the stone to the other.</p>
+<p id="p-183">Inside, the air was cool and dry and smelled faintly of salt and old incense. The passage ran back into the cliff for perhaps twenty paces, and at its end was a chamber with a low ceiling and a floor of polished stone. Against the far wall stood the door.</p>
+<p id="p-184">It was not a door as Brayden understood it. It was a great block of grey stone, taller than a man, set into a frame of carved limestone. Hanging from a bar across its top was a balance beam of bronze, long and thin, with a pivot in its centre and a pan of hammered copper hung from each end on bronze chains. The pans were empty. Beneath them, cut into the floor, was a row of small square holes, each one the size of a fist.</p>
+<p id="p-185">&quot;There&#x27;s no keyhole,&quot; Nathan said. &quot;No bolt, no bar, no lever that I can find. Just the balance and the holes. I&#x27;ve tried everything. Ipi tried pouring water into the pans, thinking it might trigger some sort of mechanism. Nothing.&quot;</p>
+<p id="p-186">Brayden leaned on his staff and stared at the beam.</p>
+<p id="p-187">It was a good balance, he thought. Well made, and carefully set. The pivot was smooth and the beam moved freely when he touched it. He lifted one of the pans, and it rose easily on its chain, and when he let go it sank back to its place with a soft clink.</p>
+<p id="p-188">&quot;The riddle,&quot; he said.</p>
+<p id="p-189">Nathan held up the torch.</p>
+<p id="p-190">The hieratic writing above the door was worn, but still readable. Brayden had learned to read it as a boy, sitting in the scribe&#x27;s school at Thebes beside the other boys of his district, and he had never forgotten how to make the signs speak. He traced the lines with his finger, slowly, while the torchlight flickered over the stone.</p>
+<p id="p-191">&quot;&#x27;What the house owes, the house must weigh,&#x27;&quot; he read aloud. &quot;&#x27;What the sea has given, the sea must return. Let the pans agree, and the door will open to the one who counts fairly.&#x27;&quot;</p>
+<p id="p-192">He was silent for a while.</p>
+<p id="p-193">&quot;That&#x27;s all?&quot; Nathan asked.</p>
+<p id="p-194">&quot;That&#x27;s the first part.&quot;</p>
+<p id="p-195">Brayden looked down at the holes in the floor. Then he looked at the balance, and at the empty pans, and he began, very slowly, to think like a captain loading a boat.</p>
+<p id="p-196">---</p>
+<p id="p-197">He did not sleep that night. He sat in the cave with his back against the cold stone and his leg stretched out in front of him, and he thought about weights.</p>
+<p id="p-198">Every boat he had ever loaded had taught him the same lesson. A cargo that sat too heavy on one side would pull the boat over. A load that was badly stacked would shift in a storm and break the hull. A crew that was paid unfairly would grumble, and then desert, and then the boat would sail with fewer hands and the next storm would find it weak. Balance was not about the weight of the goods. It was about how the weight was shared.</p>
+<p id="p-199">*What the house owes, the house must weigh,* the riddle said. *What the sea has given, the sea must return.*</p>
+<p id="p-200">The House of the Swallow had owed its crews their wages. Brayden knew this, because every merchant house owed wages, and every sailor knew what it meant when a merchant&#x27;s ledger was not kept true. The House of the Swallow had owed its sailors their shares of the cargo, the agreed portion each man earned when a voyage came home safely. And the sea had taken those men, as it had taken Khenti and Connor and Pepi, and their shares had never been paid.</p>
+<p id="p-201">*Let the pans agree.*</p>
+<p id="p-202">In the morning, when the grey light of the dawn came slanting through the cave mouth, Brayden called Nathan and Ipi and Wenennefer to the chamber and asked them to bring him something from the boat.</p>
+<p id="p-203">They came back with a small leather bag, a set of stone weights that Nathan kept for measuring silver, and a clay tablet on which Ipi had scratched a rough list of the men who had sailed on the Sea-Hawk.</p>
+<p id="p-204">Brayden took the tablet first. He read the names aloud, one by one, as slowly as he could. Khenti, first mate. Connor, sailor. Pepi, sailor, boy of seventeen years. Hetep, Ankh, Nebamun, sailors. Each name was followed by a number, the share that the man had been promised, written in the scribal numbers of the copper contract. The numbers were not large. They were the wages of working men, and each one was a promise to a family somewhere up the river.</p>
+<p id="p-205">Then he took the stone weights and began to lay them on the left-hand pan, one at a time, reciting the name of each sailor as he set the weight in place. Khenti&#x27;s share, a heavy stone. Connor&#x27;s, a little lighter. Pepi&#x27;s, the smallest of all. He did not hurry. Each one was a man, and each one had been a whole person.</p>
+<p id="p-206">When the last of the weights was in place, the left-hand pan sank slowly down, and the beam tipped with it.</p>
+<p id="p-207">Nathan drew a breath.</p>
+<p id="p-208">&quot;Now the right,&quot; Brayden said quietly. &quot;The owner&#x27;s share. The House of the Swallow.&quot;</p>
+<p id="p-209">Nathan had brought a small chest from the boat, and inside it, wrapped in linen, was a single gold ring stamped with the mark of a swallow in flight. It was the only piece from the House that had come up from the reef so far. Brayden set it on the right-hand pan, slowly, and the weight was not enough.</p>
+<p id="p-210">He stopped, and thought.</p>
+<p id="p-211">Then he turned to Nathan.</p>
+<p id="p-212">&quot;The owner&#x27;s share is not the only share,&quot; he said. &quot;Look at the riddle again. It says *the house owes*. The house owes everyone who sailed for it. The owner&#x27;s ring is the owner&#x27;s, but his debt was to the crew.&quot;</p>
+<p id="p-213">&quot;So what do we put on the right?&quot; Nathan asked.</p>
+<p id="p-214">Brayden looked at the empty pan, and the leather bag at Ipi&#x27;s feet, and the rows of holes cut into the floor. He thought of the fishermen of the headland who had helped Nathan search the reef, and of the potter&#x27;s widow who rented her house to a sea captain&#x27;s family from Thebes who were strangers to her, and of the women of Saww who sang for every boat that left the harbor.</p>
+<p id="p-215">&quot;We put back what the sea has taken,&quot; he said. &quot;And we add to it what was owed to the living. Ipi, empty the bag onto the pan. All of it.&quot;</p>
+<p id="p-216">Ipi did as he was told. Silver rings, a handful of gold beads, a small bronze bowl with the mark of the House on its rim. The pan sank under the weight, slowly, and the beam swung down, and then stopped.</p>
+<p id="p-217">Level.</p>
+<p id="p-218">For a long moment no one spoke. Then, with a sound like a deep breath let out after holding it too long, the great stone door began to move.</p>
+<p id="p-219">---</p>
+<p id="p-220">The inside of the chamber was dry and dark and smelled of cedar and old wax. There were chests stacked along the walls, sealed with pitch and tied with cord. There were jars of oil, and bolts of linen, and a rack of bronze tools that had never been used. There was a small shelf at the back, carved from the living rock, with a single offering bowl on it, empty and very clean.</p>
+<p id="p-221">Brayden stood in the doorway and looked at it.</p>
+<p id="p-222">&quot;This is not a tomb,&quot; Nathan said softly, as if he were afraid to disturb the silence. &quot;It&#x27;s a counting-house. A strongroom. The House of the Swallow kept its wealth here, for trade.&quot;</p>
+<p id="p-223">&quot;Yes,&quot; said Brayden. &quot;But someone prayed here, too.&quot;</p>
+<p id="p-224">He touched the offering bowl with one finger. It was smooth and cold, and the rim had been polished by generations of hands. On the rock beside it, scratched faintly into the stone, was a small sign: a sistrum, and a star, and the name of the goddess Hathor.</p>
+<p id="p-225">Kenadee had come up the cliff path behind them, with Wenennefer&#x27;s help, carrying a bundle of fresh lotus flowers wrapped in wet cloth. She stood beside Brayden in the doorway and looked at the shelf and the bowl and the sign of the sistrum, and her face softened.</p>
+<p id="p-226">&quot;The House of the Swallow was devoted to Hathor,&quot; she said. &quot;The shipping houses always were. She is the lady of the mines, and the lady of the turquoise and the copper, and the protector of the men who go far from home. Their owner must have prayed here before every voyage.&quot; She knelt, slowly, and laid the lotus flowers in the offering bowl. &quot;We should leave her something in return.&quot;</p>
+<p id="p-227">Nathan opened his mouth as if to argue, and then closed it again, and nodded.</p>
+<p id="p-228">&quot;Take what we need,&quot; Brayden said. &quot;No more. The merchant&#x27;s chests, the silver, the gold rings, the bronze. The rest belongs to the House and its heirs, if there are any left, and if there are not, then to the goddess and the men who were promised their shares.&quot;</p>
+<p id="p-229">&quot;That&#x27;s a long list of people,&quot; Nathan said.</p>
+<p id="p-230">&quot;It is a long list of wages,&quot; said Brayden. &quot;Every one of them is owed.&quot;</p>
+<p id="p-231">---</p>
+<p id="p-232">They took the silver and the gold and the copper that they could carry, and they left the rest sealed in its chests in the strongroom, with a fresh cord tied around each one and the door of the cave closed behind them. Nathan drew up a list of everything they had taken and sealed it in a jar, which Kenadee would carry to the scribes at Saww. Brayden sent a second list to the harbor overseer, with a letter explaining how the treasure had been found, and how the owner&#x27;s share had been reckoned, and how the crews of the House of the Swallow were to be paid.</p>
+<p id="p-233">It took three days to finish the work. On the third evening, when the last of the chests had been loaded into Nathan&#x27;s boat, Brayden stood on the beach at the headland and watched the sun go down over the water.</p>
+<p id="p-234">Nathan came and stood beside him.</p>
+<p id="p-235">&quot;You know what this means,&quot; he said, after a while.</p>
+<p id="p-236">&quot;Yes.&quot;</p>
+<p id="p-237">&quot;It means you can rebuild the Sea-Hawk. And you can build another boat, a good one, with a crew to man her. Enough silver to pay your debts at the customs house, and the fines for missing the copper delivery, and the wages of your dead men&#x27;s families.&quot; Nathan&#x27;s voice was rough. &quot;It means you don&#x27;t have to go out on the water again, unless you want to.&quot;</p>
+<p id="p-238">&quot;I want to,&quot; Brayden said quietly. &quot;But not the way I did before.&quot;</p>
+<p id="p-239">Nathan was silent for a moment. Then he nodded.</p>
+<p id="p-240">&quot;That&#x27;s a good answer,&quot; he said. &quot;Better than mine, I think.&quot;</p>
+<p id="p-241">They stood together and watched the light fade from the sea, while the fishermen came in with their nets and the women of the village lit their evening fires along the beach. Somewhere up the harbor road, Kenadee was singing again, her clear voice rising over the sound of the water, asking the goddess to bring the boats home.</p>
+<p id="p-242">Brayden listened, and thought of the copper lying on the bottom of the sea, and of the names he had read aloud in the chamber. He thought of Brooklyn, eight days&#x27; ride away at Thebes, perhaps just now reading the letter that Kenadee had sent. He thought of the captain&#x27;s cord, which he would have to find a new way to wear.</p>
+<p id="p-243">&quot;Nathan,&quot; he said. &quot;Do you still want to go home?&quot;</p>
+<p id="p-244">Nathan looked at him, and smiled, and for the first time since the storm his grin was whole.</p>
+<p id="p-245">&quot;Home?&quot; he said. &quot;I haven&#x27;t got a home. I have a rented house with a leaking roof, a fig tree that doesn&#x27;t fruit, and a wife who sings better than the goddess. I&#x27;m happy enough with that.&quot;</p>
+<p id="p-246">&quot;And when you&#x27;re rich?&quot;</p>
+<p id="p-247">Nathan laughed.</p>
+<p id="p-248">&quot;Then we&#x27;ll buy the fig tree a better soil,&quot; he said.</p>
+<h2>Part Four: The Fields and the Sea</h2>
+<p class="dropcap" id="p-249">The letter from Kenadee reached Thebes on the eighth day, just as she had promised. Brooklyn read it in the courtyard of the house by the river, sitting on the low stone bench where she had sat so many evenings with her weaving, while the children played around her feet and Munga watched from the doorway with her hands folded over her apron.</p>
+<p id="p-250">Brooklyn did not cry while she read. She read it twice, slowly, the way she read everything that mattered, and then she set the papyrus down on her knees and looked out at the river for a long time.</p>
+<p id="p-251">&quot;He is alive,&quot; she said at last.</p>
+<p id="p-252">&quot;Yes,&quot; said Munga. Her voice was quiet. &quot;The letter says so.&quot;</p>
+<p id="p-253">&quot;The letter says a great many things. It says he is hurt, and that Nathan is with him, and that Kenadee has sung for him at the shrine. It says the Sea-Hawk is gone and the crew is lost.&quot; Brooklyn&#x27;s voice caught, once, and then steadied. &quot;It says that he took the crew&#x27;s shares from a dead merchant&#x27;s house and paid them out in front of the whole harbor, and that the overseer wept when he saw the names.&quot;</p>
+<p id="p-254">Bop came out from the fields with dust on his feet and a hoe over his shoulder. He stopped at the edge of the courtyard and looked at his daughter-in-law&#x27;s face, and then at the letter, and then at Munga.</p>
+<p id="p-255">&quot;Is he coming home?&quot; he asked.</p>
+<p id="p-256">&quot;He is coming home,&quot; Brooklyn said. &quot;But not yet.&quot;</p>
+<p id="p-257">---</p>
+<p id="p-258">Brayden walked to the boats on the last day of the month.</p>
+<p id="p-259">It was not a long walk, but it felt long, because every step pulled at his healing leg and every breath of the sea wind carried the memory of the storm. Nathan walked beside him with one hand on his elbow, not quite supporting him, not quite letting him go. Kenadee walked behind them, carrying a basket of bread and dried fish that she had insisted on bringing, although the dockmen had already told her that the ships of Saww were well stocked.</p>
+<p id="p-260">The harbor was busy. The wharves were stacked with bales of cloth and jars of oil, and the sailors were loading a fleet of merchant ships for the long voyage south, their chanting rising over the sound of the water. At the far end of the quay, where the customs house stood with its whitewashed walls and its ledgers of bronze and copper, a crowd of men was waiting in the shade.</p>
+<p id="p-261">They were the families of the crew of the Sea-Hawk.</p>
+<p id="p-262">Brayden had not known they would be there. He had sent a letter to each of them from Saww, a careful, honest letter in his own hand, telling them how the boat had been lost and how the men had died and how the copper had gone to the bottom of the sea. He had sent the shares as well, the silver the House of the Swallow had owed them, and he had sent a second letter from the harbor overseer that confirmed it. He had not expected them to come.</p>
+<p id="p-263">But they were there. Khenti&#x27;s widow, a small grey woman in a plain black dress, with his son beside her. Connor&#x27;s mother and two sisters. Pepi&#x27;s mother, who had made the boy promise her a bolt of linen from the coast, and who was holding the linen now, folded neatly in her arms. The wives and mothers and cousins of Hetep and Ankh and Nebamun, and the old men who had taught them their first knots.</p>
+<p id="p-264">Brayden stopped walking.</p>
+<p id="p-265">Nathan&#x27;s hand tightened on his elbow.</p>
+<p id="p-266">&quot;You don&#x27;t have to do this now,&quot; Nathan said softly.</p>
+<p id="p-267">&quot;Yes, I do,&quot; said Brayden.</p>
+<p id="p-268">He went forward alone, leaning on the staff, and the crowd parted to let him through. No one spoke. Khenti&#x27;s widow looked up at him, and her face was very still.</p>
+<p id="p-269">&quot;You were the captain,&quot; she said.</p>
+<p id="p-270">&quot;Yes.&quot;</p>
+<p id="p-271">&quot;You brought him home?&quot;</p>
+<p id="p-272">Brayden swallowed. &quot;No,&quot; he said. &quot;I could not. The sea took him. I held the tiller until the wave hit us, and then the sea took everyone who was standing on the deck, and I was the only one who came back to the wood. I am sorry. I have no other way to say it.&quot;</p>
+<p id="p-273">For a long moment the woman did not move. Then she reached out and took his hand in both of hers, and her grip was strong and cold and very steady.</p>
+<p id="p-274">&quot;He told me once that he would sail with you until he was too old to walk,&quot; she said. &quot;He was proud of that. He said you were the only captain on the Red Sea who listened to his advice and then did the opposite, and that was why he trusted you.&quot; She let go of his hand. &quot;He would have been angry about the copper. He would have said you should have turned back. But he would have sailed with you again.&quot;</p>
+<p id="p-275">Brayden could not speak.</p>
+<p id="p-276">Pepi&#x27;s mother stepped forward, holding out the folded linen.</p>
+<p id="p-277">&quot;He wanted me to have this,&quot; she said. &quot;He said he would bring it to me from the coast. He bought it with his first wages.&quot; Her voice wavered. &quot;He said you were the best captain he had ever sailed with, and that you would keep the men safe, even if you had to hold the tiller in the storm with your bare hands.&quot;</p>
+<p id="p-278">Brayden took the linen. He held it against his chest, and the crowd stood silently around him, and somewhere far off a fishing boat&#x27;s horn sounded across the water.</p>
+<p id="p-279">---</p>
+<p id="p-280">The silver paid the fines.</p>
+<p id="p-281">The overseer of the customs house was a careful, grey-bearded man named Ptahmose, who had weighed every ingot of the copper contract with his own hands and had been, Nathan said, almost personally offended when the shipment failed to arrive. He sat behind a wide table in the shade of the customs hall and listened to Brayden&#x27;s account in silence, with his reed pen resting on the ledger and his face unreadable. When Brayden had finished, he turned the pages back, slowly, to the first entry of the contract.</p>
+<p id="p-282">&quot;The delivery was due at the end of the month,&quot; he said. &quot;You missed it by six days. The fine for late delivery is set by law and by the contract. It is substantial.&quot;</p>
+<p id="p-283">&quot;I know,&quot; said Brayden.</p>
+<p id="p-284">&quot;The House of the Swallow has been dead for thirty years, and its ledgers are long lost. But its owner&#x27;s mark is on the list you sent me, and his share is recorded in the customs register.&quot; Ptahmose tapped the ledger with one finger. &quot;You have made a claim on behalf of the crew of a shipping house that no longer exists, and you have paid their shares out of its treasure. That is either a very foolish thing to do, or a very honest one.&quot;</p>
+<p id="p-285">&quot;I think it was the honest one,&quot; said Brayden.</p>
+<p id="p-286">Ptahmose studied him for a long moment. Then he dipped his pen in the ink.</p>
+<p id="p-287">&quot;The fine will be paid from the House&#x27;s silver, as the riddle says,&quot; he said, writing carefully. &quot;The crew&#x27;s shares will be paid to their families, as the list says. The balance will go to the temple of Hathor at the mines, which has been owed a donation for a very long time.&quot; He looked up. &quot;And the copper that you lost will be reckoned as a debt of the sea, which the sea will not repay, and which the customs house will forgive, because the contract was written by a fool and the captain who sailed it was not one.&quot;</p>
+<p id="p-288">He signed the ledger with a flourish, sealed it with his own ring, and pushed it across the table.</p>
+<p id="p-289">&quot;Go home, Captain Brayden,&quot; he said. &quot;The Nile is waiting for you, and so is your family. The sea will still be here next year, and it will still be hungry.&quot;</p>
+<p id="p-290">---</p>
+<p id="p-291">They bought the new boat in the spring.</p>
+<p id="p-292">It was not the same boat as the Sea-Hawk. Nathan found her in a yard on the north shore of the harbor, a broad, deep-bellied craft with a single mast and a sail of new linen, built for cargo rather than speed. The shipwright was an old man named Senenmut, who had built boats for the House of the Swallow forty years before and had never forgotten the lines of their hulls. He walked around her with a hand on her planks, humming to himself, and when he had finished he turned and looked at Brayden with his bright old eyes.</p>
+<p id="p-293">&quot;She&#x27;ll carry twice what your Sea-Hawk carried,&quot; he said, &quot;and she&#x27;ll sit higher in the water, so you won&#x27;t have to worry about every wave that comes over the bow. She&#x27;s slower. You&#x27;ll have to be patient with her.&quot;</p>
+<p id="p-294">&quot;I have been patient with worse,&quot; Brayden said.</p>
+<p id="p-295">&quot;Not with a boat that doesn&#x27;t answer you the way you expect. Not with one you didn&#x27;t build with your own hands.&quot; Senenmut smiled, his face creasing into a web of lines. &quot;But you&#x27;ll learn.&quot;</p>
+<p id="p-296">The Sea-Hawk was rebuilt in the same yard, plank by plank, over the course of the summer. Brayden stood beside the shipwright every day and watched the new timbers go into place, and some days he did the work himself, sitting on a stool with his leg propped on a barrel while the young men fitted the planks and drove the pegs. The shipwright did not complain about the slowness. He only said that a boat built by a man who could not stand for long was a boat built with more care, and that the Sea-Hawk would be the better for it.</p>
+<p id="p-297">The second boat was launched in the first week of the new year, with a new name painted in red on her bow: *Lotus of the Mines*, for the goddess who had protected the family&#x27;s copper and the House of the Swallow&#x27;s treasure. Brayden did not sail her himself. He had given that work to Renseneb, the boatman who had rowed the second boat in the reed beds at home, and who had sailed the Red Sea for twenty years without a single lost cargo. Renseneb had come to Saww in the spring, with a letter from Bop in his pouch, and he had listened to Brayden&#x27;s plan with his arms folded and his face very serious.</p>
+<p id="p-298">&quot;You want me to captain her,&quot; he had said.</p>
+<p id="p-299">&quot;Yes.&quot;</p>
+<p id="p-300">&quot;And you want to stay home.&quot;</p>
+<p id="p-301">&quot;Yes,&quot; Brayden had said. &quot;I want to stay home. I want to be there when the barley is sown, and when the water comes up and goes down again, and when Teal&#x27;c learns to read the Nile. I want to show my son how to walk the dykes and my daughter how to set the loom. I want Asher to stop asking me why the crocodiles don&#x27;t come up into the house. I have a family, Renseneb. I nearly lost it in one storm. I am not going to lose it because I was too stubborn to hand over the tiller.&quot;</p>
+<p id="p-302">Renseneb had looked at him for a long time. Then he had unfolded his arms and held out his hand.</p>
+<p id="p-303">&quot;Then I will sail her for you,&quot; he had said, &quot;and I will bring her home safe, and I will tell the crew that the captain is a farmer now and that they should not expect him at the bow. That is the right way to run a boat, Captain. You should have had a second hand years ago.&quot;</p>
+<p id="p-304">Brayden had shaken his hand, and felt the weight of his own mistake settle quietly into place.</p>
+<p id="p-305">---</p>
+<p id="p-306">Nathan and Kenadee did not go home to Thebes.</p>
+<p id="p-307">They had talked about it, the way married people talk about the things they have not yet decided. But when the spring came, and the Red Sea was calm and blue under the sun, Nathan stood on the wharf at Saww with his hands on his hips and looked at the harbor, the ships, the shrine of Hathor on the hill, the fig tree in the potter&#x27;s courtyard, and he said, &quot;This is home.&quot;</p>
+<p id="p-308">&quot;It is a leaking roof and a fig tree that doesn&#x27;t fruit,&quot; said Kenadee.</p>
+<p id="p-309">&quot;It is home,&quot; Nathan said again, and she laughed, and took his arm.</p>
+<p id="p-310">They bought the house from the potter&#x27;s widow in the late summer, with a part of the House of the Swallow&#x27;s silver that the widow&#x27;s family had insisted on giving them. It was a modest house with a larger courtyard than Nathan had expected, and a roof that Kenadee made him repair before the next winter rains. There was a small room at the back where Kenadee kept her sistrum and her lamp, and a window that looked straight out over the water. In the mornings she sang at the shrine on the harbor road, and in the evenings she sang again for the boats that came home. The sailors of Saww had begun to call her the Lady of the Harbor, and she pretended to be annoyed about it and was secretly delighted.</p>
+<p id="p-311">Nathan built a salvage boat of his own in the spring, a sturdy little craft with a shallow hull and a diving platform on her stern. He named her *Swallow*, after the House that had given him his first real fortune, and he took her out every morning with Ipi and Wenennefer to dive on the reefs north of the headland. He did not find another chamber in the cliffs. He did not look for one. But he brought up broken pottery and old anchor stones and, once, a bronze mirror that a fisherman&#x27;s wife had lost in the shallows two generations before, and he returned each piece to the harbor overseer with a careful description of where it had been found.</p>
+<p id="p-312">&quot;You&#x27;re turning into a scribe,&quot; Brayden said, when he came to visit in the autumn.</p>
+<p id="p-313">&quot;I&#x27;m turning into a man who has a wife,&quot; Nathan said, grinning. &quot;There&#x27;s a difference. Kenadee says I shouldn&#x27;t be allowed to keep the mirror. I told her it belonged to the goddess and that the goddess had a right to see herself.&quot;</p>
+<p id="p-314">---</p>
+<p id="p-315">Brooklyn came to Saww in the first days of the new year, on the last caravan of the season.</p>
+<p id="p-316">She rode in on a grey donkey with Hattie strapped to her chest in a sling and Asher clinging to her waist, and Teal&#x27;c and Paisley walking on either side with their hands on the donkey&#x27;s bridle. Brayden saw them from the top of the harbor steps. He had been waiting there since dawn. He had learned, in the months since the storm, that some things could not be hurried, and that the sea did not care how quickly a man wanted to see his family again.</p>
+<p id="p-317">He was still limping. The leg would never be quite as strong as it had been. But he walked down the steps to meet them with his staff in one hand and his son&#x27;s name on his lips, and when Teal&#x27;c saw him and let out a shriek and came running, Brayden let go of the staff and caught his son in both arms and nearly fell over.</p>
+<p id="p-318">&quot;Papa!&quot; Teal&#x27;c cried, his face buried in his father&#x27;s shoulder. &quot;Papa, you&#x27;re home, you&#x27;re home, Mama said you were drowned!&quot;</p>
+<p id="p-319">&quot;Not drowned,&quot; Brayden said, his voice cracking. &quot;Not drowned. Just wet, and very stupid.&quot;</p>
+<p id="p-320">Paisley stood beside them with her arms folded and her chin up, the way she did when she was trying very hard not to cry.</p>
+<p id="p-321">&quot;You were supposed to come home in the spring,&quot; she said.</p>
+<p id="p-322">&quot;I know.&quot;</p>
+<p id="p-323">&quot;You promised you would bring me a shell from the sea.&quot;</p>
+<p id="p-324">Brayden reached into the pouch at his belt and pulled out a small white shell, spiral-shaped and smooth, which he had found on the beach at the headland on the night the treasure was loaded. He had been carrying it since then, without quite knowing why.</p>
+<p id="p-325">Paisley took it in both hands and held it up to the light.</p>
+<p id="p-326">&quot;It&#x27;s a good one,&quot; she said solemnly. &quot;I&#x27;ll keep it in my basket.&quot;</p>
+<p id="p-327">Asher was the last to reach him. He ran down the steps with his arms out and his face shining, and he threw himself at his father&#x27;s bad leg, and Brayden yelped and then laughed and scooped him up before he could do any more damage.</p>
+<p id="p-328">&quot;Did you see the crocodile?&quot; Asher demanded. &quot;Did you fight it? Did you find the treasure? Mama said you found a treasure.&quot;</p>
+<p id="p-329">&quot;I found a treasure,&quot; said Brayden, and kissed his son on the top of his head. &quot;And I&#x27;ll tell you about it, all of it, every day, for as long as you want to hear. But not today. Today we are going home.&quot;</p>
+<p id="p-330">Brooklyn had reached the bottom of the steps. She stood with Hattie on her hip and the donkey&#x27;s bridle in her hand, and she looked up at him with the same steady, watchful gaze that had seen him through every storm he had ever sailed. Her eyes were dry. But her mouth was trembling, and her hand, when she reached up and touched his cheek, was shaking very slightly.</p>
+<p id="p-331">&quot;You&#x27;re thinner,&quot; she said.</p>
+<p id="p-332">&quot;I know.&quot;</p>
+<p id="p-333">&quot;You&#x27;re limping.&quot;</p>
+<p id="p-334">&quot;I know.&quot;</p>
+<p id="p-335">&quot;You smell like the sea.&quot;</p>
+<p id="p-336">&quot;I&#x27;ve been living by it,&quot; he said. &quot;It&#x27;s a hard habit to break.&quot;</p>
+<p id="p-337">She drew a long breath. Then she reached into the folds of her shawl and pulled out a braided strip of red linen, the captain&#x27;s cord that she had given him on the day he had taken the Sea-Hawk out of the harbor at Saww. Nathan had found it caught in the wreckage on the reef, still knotted, and Kenadee had sent it up with the last caravan.</p>
+<p id="p-338">&quot;You lost this on the boat,&quot; she said. &quot;Nathan sent it to us. He said you would not want to wear it any more.&quot; She pressed the old cord into his palm and closed his fingers over it. &quot;A captain should be wearing a cord that is tied to the people he is responsible for, not to the boat. So I&#x27;ve made you a new one.&quot;</p>
+<p id="p-339">She held out a second strip of linen. It was the same colour, braided in the same tight pattern, and in the middle of it she had woven a tiny thread of lapis blue, the colour of the river on a clear morning.</p>
+<p id="p-340">Brayden looked at it for a long time.</p>
+<p id="p-341">&quot;It has your name in it,&quot; Brooklyn said softly. &quot;And the names of all of them. Khenti, and Connor, and Pepi, and the others. I didn&#x27;t know how to write them all in the thread, so I used knots. One for each man.&quot; Her voice shook. &quot;I know you won&#x27;t sail alone again. But I wanted you to have something to remember them by when you do.&quot;</p>
+<p id="p-342">He could not speak. He only nodded, and tied the cord around his wrist with fingers that would not quite work.</p>
+<p id="p-343">---</p>
+<p id="p-344">They came home by the river in the first month of Peret, in a boat that Brayden had bought from a farmer at Coptos, a sturdy, slow, flat-bottomed craft that would not have made the Red Sea crossing but that carried the family up the Nile with comfort and dignity. Bop and Munga were waiting on the bank when they came round the last bend. Munga was waving a cloth over her head like a child. Bop was standing very still with his hand over his eyes.</p>
+<p id="p-345">The fields had been flooded that summer, as they always were in the season of the inundation. The water had risen over the banks, spilled across the fields, and sunk into the soil, leaving behind a fresh black layer of silt that smelled of life and growth. Now the water had drawn back. The dykes were mended. The mud along the banks was cracking into patterns like the bottom of a dry pot, and the first green shoots of the new barley were showing in the furrows.</p>
+<p id="p-346">It was the season of Peret, the time of emergence, when the flood had gone down and the planting began. Brayden knew this as well as he knew his own name. His father had taught him the three seasons of the Nile when he was a boy: the season of the flood, when the land was under water and the farmers mended their boats and their nets and wove baskets by the fire; the season of emergence, when the seed went into the soil and the crops grew strong; and the season of the harvest, when the river fell low, the barley was cut, and the granaries were filled for the year to come. Every farmer in the valley knew the rhythm of the three seasons, and every boatman knew it too. The river did not care for contracts or promises. It cared only for the water, and the water came and went according to its own design.</p>
+<p id="p-347">Brayden had sailed in every season, and he had lost his crew in one of them. He understood now, more than he had before, that the river had its own kind of balance, and that a man who tried to sail against it without a family on the bank would soon find the scale tipped against him.</p>
+<p id="p-348">&quot;Papa,&quot; said Teal&#x27;c, climbing up beside him on the bank. &quot;Are you going to plant the barley?&quot;</p>
+<p id="p-349">&quot;Yes,&quot; said Brayden. &quot;I&#x27;m going to plant it. With you and Grandfather Bop and Grandmother Munga, and your sister, and Asher, and even Hattie, if she can keep her hands out of the mud.&quot;</p>
+<p id="p-350">&quot;What about the sea?&quot;</p>
+<p id="p-351">Brayden looked out over the fields to the far horizon, where the river met the sky. He thought of the Red Sea, blue and endless, and of the stars that never set, and of the names of the men who had gone down with the Sea-Hawk. He thought of Renseneb, sailing the *Lotus of the Mines* south with a crew of his own choosing. He thought of Nathan, building his new life on the coast with a wife who sang like a goddess and a salvage boat named for a swallow. And he thought of the balance on the stone door in the cliff, the pans sinking slowly under the weight, and the quiet moment when the scale had come level.</p>
+<p id="p-352">&quot;The sea will still be there,&quot; he said. &quot;So will the copper. I&#x27;ll go back to them one day, when it&#x27;s the right time, and when I&#x27;m ready to tie my cord to the right people. But not this year.&quot;</p>
+<p id="p-353">&quot;This year we plant,&quot; said Teal&#x27;c, with the solemn wisdom of a seven-year-old who had heard his father say the same thing a hundred times, and had only just begun to understand it.</p>
+<p id="p-354">&quot;This year we plant,&quot; Brayden agreed.</p>
+<p id="p-355">He took his son&#x27;s hand and walked down the bank towards the fields, where his father and mother were waiting with the seed baskets and the hoes, and where the mud was warm under his bare feet, and the river was bright and cool and generous, carrying its silt and its secrets towards the sea.</p>
+<div class="end">&#10086; &#10086; &#10086;</div>
+</article>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="card read" href="06-the-lord-of-the-bend-book-6.html">&larr; The Lord of the Bend: Book 6</a></div>
+</main>
+<footer>&#9775; The Workman Family Chronicles &#9775;</footer>
+
+<script src="../bookmarks.js" defer></script><script src="../reader.js" defer></script><script src="../narrator.js" defer></script>
+</body></html>
