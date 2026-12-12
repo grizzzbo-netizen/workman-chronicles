@@ -10,13 +10,22 @@
 <style>
   :root { --gold:#c99a2e; --lapis:#1f4e8c; --terracotta:#a8532b; --turquoise:#2a8c8a; --ink:#3b2412; }
   * { box-sizing:border-box; }
+  body::before {
+    content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+    aspect-ratio:2200 / 727; z-index:-1; pointer-events:none;
+    background:url("images/bg-midday.jpg") center / 100% 100% no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
   body {
     margin:0; min-height:100vh; color:#f6ead0; font-family:Marcellus, Georgia, serif;
-    background:#2b2116 url("images/bg-midday.jpg") 0% 50% / cover no-repeat fixed;
+    background:linear-gradient(180deg,#9cc6e6 0%,#b9d3c4 35%,#7fa15a 70%,#5f7f3a 100%);
+    position:relative;
     display:flex; flex-direction:column; align-items:center; padding:24px 16px;
   }
+  nav { width:100%; max-width:560px; }
   nav a.back {
-    align-self:flex-start; color:#e9c46a; text-decoration:none; font-size:.9rem; letter-spacing:.12em;
+    display:block; text-align:center; line-height:1.35; color:#e9c46a; text-decoration:none; font-size:.9rem; letter-spacing:.08em;
     background:rgba(20,13,6,.85); border:1px solid #b8893b; border-radius:8px; padding:8px 14px;
   }
   h1 { font-family:Rye, Georgia, serif; font-weight:400; color:#e9c46a; font-size:clamp(2rem,6vw,3.8rem);
