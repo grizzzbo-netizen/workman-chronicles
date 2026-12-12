@@ -254,7 +254,7 @@
     $("pan-goal").textContent = pan.won
       ? "You bought the claim at Dawson. Keep building your fortune."
       : "Goal: buy the Dawson claim for " + fmt(PAN_GOAL) + " dust earned. " + fmt(pan.total) + " so far.";
-    document.querySelectorAll(".pan-buy").forEach(function (b) {
+    document.querySelectorAll("#pan-shop .pan-buy").forEach(function (b) {
       var u = PAN_UPGRADES.filter(function (x) { return x.id === b.dataset.id; })[0];
       var c = panCost(u);
       b.innerHTML = "<strong>" + u.name + "</strong> (" + panLevel(u) + ")<br><span>" + u.note + "</span><br>Cost: " + fmt(c);
