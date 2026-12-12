@@ -73,6 +73,10 @@
   .scene-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:10px 0 0; }
   .scene-wrap canvas { display:block; margin:0 auto; }
   @media (max-width:520px) { #pan-scene { width:600px; max-width:none; height:auto; } }
+  .claim-note { margin:12px auto; padding:14px 16px; max-width:420px; border:2px solid #e0b048; border-radius:10px; background:rgba(43,26,10,.95); text-align:center; color:#f3d78a; animation:claimPulse 1.4s ease-in-out 4; }
+  .claim-note strong { display:block; font-family:Rye, Georgia, serif; font-weight:400; font-size:1.3rem; color:#ffe39a; margin-bottom:6px; }
+  .claim-note p { margin:0 0 10px; }
+  @keyframes claimPulse { 0%,100% { box-shadow:0 0 6px rgba(224,176,72,.3); } 50% { box-shadow:0 0 26px rgba(255,215,90,.85); } }
   .game-box canvas { display:block; max-width:100%; height:auto; margin:10px auto; background:#1d1408; border-radius:8px; border:1px solid #6b4a1f; touch-action:none; }
   .sign-clue { font-style:italic; font-size:1.1rem; line-height:1.55; min-height:4.5em; margin:10px 0; }
   .sign-photo { display:block; margin:0 auto; max-width:100%; max-height:300px; height:auto; border:2px solid #c9a24a; border-radius:6px; }
@@ -222,6 +226,11 @@
       <p id="pan-stats" class="game-meta"></p>
       <div class="pan-progress"><div id="pan-bar"></div></div>
       <p id="pan-goal" class="game-meta"></p>
+      <div id="claim-note" class="claim-note" hidden>
+        <strong>New claim bought!</strong>
+        <p>You bought the claim at Dawson. Keep building your fortune.</p>
+        <button class="wood game-start" id="claim-ok" type="button">Keep playing</button>
+      </div>
       <div id="pan-shop" class="pan-shop"></div>
       <button class="wood game-start" id="pan-reset" type="button">Start over</button>
     </div>

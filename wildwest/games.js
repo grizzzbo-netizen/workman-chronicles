@@ -203,7 +203,10 @@
   function checkWin() {
     if (!pan.won && pan.total >= PAN_GOAL) {
       pan.won = true;
-      pan.floaters.push({ x: 160, y: 60, t: 0, text: "Claim bought!", big: true });
+      panToast("New claim bought: Dawson City!", true);
+      pan.toasts[pan.toasts.length - 1].dur = 5;
+      var note = $("claim-note");
+      if (note) note.hidden = false;
       panSave();
     }
   }
@@ -395,7 +398,8 @@
 
     // toasts: new location, new tool
     pan.toasts.forEach(function (tt) {
-      var a = Math.min(1, tt.t * 4, (2.6 - tt.t) * 2);
+      var life = tt.dur || 2.6;
+      var a = Math.min(1, tt.t * 4, (life - tt.t) * 2);
       if (a <= 0) return;
       ctx.globalAlpha = Math.max(0, a);
       ctx.font = (tt.big ? "bold 19px" : "bold 15px") + " Georgia, serif";
@@ -573,7 +577,7 @@
     pan.floaters.forEach(function (f) { f.t += dt; });
     pan.floaters = pan.floaters.filter(function (f) { return f.t < 1.0; });
     pan.toasts.forEach(function (tt) { tt.t += dt; });
-    pan.toasts = pan.toasts.filter(function (tt) { return tt.t < 2.6; });
+    pan.toasts = pan.toasts.filter(function (tt) { return tt.t < (tt.dur || 2.6); });
     checkWin();
     panDraw();
     panDrawScene();
@@ -813,6 +817,7 @@
     });
     $("sign-start").addEventListener("click", signStart);
     $("pan-canvas").addEventListener("pointerdown", function (e) { e.preventDefault(); panWash(e); });
+    $("claim-ok").addEventListener("click", function () { $("claim-note").hidden = true; });
     $("pan-reset").addEventListener("click", function () {
       if (!window.confirm("Start the claim over from Bonanza Creek? Your dust and tools will be lost.")) return;
       panSave();
