@@ -111,6 +111,11 @@
   .book .cover .band h2 { font-family:Rye, Georgia, serif; }
   .book-read { color:#f3d78a !important; background:rgba(20,13,6,.7); padding:4px 12px; border-radius:6px; text-shadow:0 1px 4px rgba(0,0,0,.8); }
   @media (max-width:520px) { .book-grid { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); } }
+  /* phone fit: keep the book shelf inside the screen width */
+  .book-grid { width:100%; max-width:820px; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+  .book-item { min-width:0; width:100%; }
+  @media (max-width:520px) { .book-grid { grid-template-columns:minmax(0,1fr); gap:36px 0; } .book, .book-cap { max-width:220px; } }
+  @media (max-width:520px) { .art-grid { grid-template-columns:minmax(0,1fr); } .game-box { max-width:100%; } }
 </style>
 </head>
 <body>
