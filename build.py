@@ -532,12 +532,20 @@ HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_C
 .rd-inline button{min-width:40px}
 """
 
+# Readability: links and labels that sit directly on the busy scene art get a light backing
+READ_CSS = """
+nav a{color:var(--deep); background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; margin:4px 8px; display:inline-block; box-shadow:0 3px 8px rgba(59,36,18,.25)}
+nav a:hover{color:var(--terracotta)}
+.back{background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; color:var(--deep); box-shadow:0 3px 8px rgba(59,36,18,.25)}
+footer{background:rgba(246,234,208,.92); color:var(--deep); font-weight:bold}
+"""
+
 def page(title, body, active="", scene=None, extra_css="", extra_html=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | {SITE_TITLE}</title>
-<style>{CSS}{HOME_CSS if active != 'story' else ''}{extra_css}</style>
+<style>{CSS}{READ_CSS}{HOME_CSS if active != 'story' else ''}{extra_css}</style>
 </head><body class="{'home' if (scene is None and active != 'story') else ''}">
 <div class="scene {'home' if scene is None else ''}" style="background-image:url('{scene or 'images/home-nile.jpg'}')"></div>
 <div class="haze"></div>
