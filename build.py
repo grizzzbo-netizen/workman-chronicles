@@ -535,9 +535,9 @@ HOME_CSS = NARR_CSS + BOOK_CSS + GAME_EXTRA_CSS + TABS_CSS + ANIMAL_CSS + MORE_C
 
 # Readability: links and labels that sit directly on the busy scene art get a light backing
 READ_CSS = """
-nav a{color:var(--deep); background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; margin:4px 8px; display:inline-block; box-shadow:0 3px 8px rgba(59,36,18,.25)}
-nav a:hover{color:var(--terracotta)}
-.back{background:rgba(246,234,208,.94); border:2px solid var(--gold); border-radius:999px; padding:4px 14px; color:var(--deep); box-shadow:0 3px 8px rgba(59,36,18,.25)}
+nav a{background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:8px 18px; font-family:\"Cinzel Decorative\",\"Cinzel\",Georgia,serif; font-weight:700; font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; text-decoration:none; color:#e2b24a; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9); margin:4px 8px; display:inline-block}
+nav a:hover{border-color:#e2b24a; color:#f6d67a}
+.back{background:linear-gradient(rgba(14,8,4,.84),rgba(14,8,4,.84)), url(__SANDSTONE__) center/cover fixed; border:2px solid #8a6419; border-radius:10px; padding:8px 18px; font-family:\"Cinzel Decorative\",\"Cinzel\",Georgia,serif; font-weight:700; font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; text-decoration:none; color:#e2b24a; box-shadow:inset 0 2px 3px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,214,160,.15), 0 4px 10px rgba(30,12,4,.35); text-shadow:0 1px 0 rgba(255,226,170,.22), 0 -1px 0 rgba(0,0,0,.9); display:inline-block}
 footer{background:rgba(246,234,208,.92); color:var(--deep); font-weight:bold}
 article.paper{position:relative}
 """
