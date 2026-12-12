@@ -66,10 +66,6 @@ footer{text-align:center; padding:24px; color:var(--deep); font-size:.9rem; bord
 .haze{position:fixed; top:-10%; left:-40%; width:180%; height:45%; z-index:-2; pointer-events:none; opacity:.35;
   background:radial-gradient(ellipse at 50% 50%, rgba(255,245,215,.8), rgba(255,245,215,0) 60%); animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-6%)} to{transform:translateX(8%)}}
-.reeds{position:fixed; left:0; bottom:0; width:min(240px,40vw); height:60vh; z-index:-1; pointer-events:none}
-.reeds path{transform-box:view-box; animation:sway 5s ease-in-out infinite alternate}
-.reeds path:nth-child(2){animation-duration:6.5s; animation-delay:-2s}
-.reeds path:nth-child(3){animation-duration:4.2s; animation-delay:-1s}
 @keyframes sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
 .panel{background:rgba(246,234,208,.94); border:3px double var(--gold); border-radius:14px; padding:22px 26px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
 .intro{background:rgba(246,234,208,.92); border:3px double var(--gold); border-radius:14px; padding:18px 22px; box-shadow:0 8px 20px rgba(59,36,18,.25)}
@@ -100,7 +96,6 @@ html, body{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/200
 a, button, .card, [role=button]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%23c99a2e' stroke-width='3.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%23c99a2e' stroke-width='3.2' stroke-linecap='round' fill='none'/><ellipse cx='16' cy='8' rx='5.5' ry='6.5' fill='none' stroke='%231f4e8c' stroke-width='1.2'/><path d='M16 14.5 V29 M9 21 H23' stroke='%231f4e8c' stroke-width='1.2' stroke-linecap='round' fill='none'/></svg>") 16 16, pointer}
 body.home, body.home *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, auto}
 body.home a, body.home button, body.home .card{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M28 28 L17 17' stroke='%238a5a2b' stroke-width='2.4' stroke-linecap='round'/><path d='M28 28 L24 26.5 M28 28 L26.5 24' stroke='%231f4e8c' stroke-width='1.6' stroke-linecap='round'/><path d='M2 2 L17 5.5 L11.5 11.5 L5.5 17 Z' fill='%23a39c8a' stroke='%233b2412' stroke-width='1.4' stroke-linejoin='round'/><path d='M5 5 L13 7.5 M5.5 9 L11 10.5' stroke='%23d8d1bd' stroke-width='1' fill='none'/><path d='M4 4 L9 12' stroke='%23ffffff' stroke-width='0.8' opacity='.6'/></svg>") 2 2, pointer}
-body.reeds-off .reeds{display:none}
 .bm-btn{position:fixed; right:18px; bottom:18px; z-index:50; font-family:Georgia,serif; font-size:.95rem; color:var(--sand-light); background:linear-gradient(180deg,var(--terracotta),var(--deep)); border:2px solid var(--gold); border-radius:999px; padding:10px 18px; box-shadow:0 6px 14px rgba(59,36,18,.35)}
 .bm-btn:hover{filter:brightness(1.1)}
 .bm-resume{display:inline-block; margin:0 0 18px 14px; font-family:Georgia,serif; color:var(--deep); background:var(--sand-light); border:2px solid var(--gold); border-radius:999px; padding:8px 16px}
@@ -140,7 +135,7 @@ html[data-theme=dark] .back{color:#e9b860 !important}
 .rd-tab:hover{filter:brightness(1.12)}
 @media (prefers-reduced-motion: reduce){ .rd-panel{transition:none} }
 
-@media (prefers-reduced-motion: reduce){ .shimmer,.haze,.reeds path{animation:none} }
+@media (prefers-reduced-motion: reduce){ .shimmer,.haze{animation:none} }
 
 @media (max-width:600px){ article{padding:26px 20px} header h1{font-size:1.8rem} article p{text-align:left} }
 
@@ -154,14 +149,6 @@ main{padding-bottom:75vh}.narr{margin:0 0 18px} .narr-box{background:var(--sand-
 <div class="scene " style="background-image:url('../images/book6-bend.jpg')"></div>
 <div class="haze"></div>
 <div class="shimmer"></div>
-<svg class="reeds" viewBox="0 0 240 360" aria-hidden="true">
-  <g fill="none" stroke="#3f6b2e" stroke-width="3" stroke-linecap="round">
-    <path style="transform-origin:40px 360px" d="M40 360 Q30 200 55 60"/>
-    <path style="transform-origin:90px 360px" d="M90 360 Q80 190 110 30"/>
-    <path style="transform-origin:150px 360px" d="M150 360 Q160 200 135 90"/>
-  </g>
-  <g fill="#8a5a2b"><ellipse cx="55" cy="58" rx="7" ry="20"/><ellipse cx="110" cy="28" rx="7" ry="20"/><ellipse cx="135" cy="88" rx="6" ry="18"/></g>
-</svg>
 
 
 <header>
