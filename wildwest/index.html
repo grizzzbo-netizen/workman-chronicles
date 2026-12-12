@@ -22,6 +22,7 @@
        text-align:center; text-shadow:0 3px 0 #3b2a10, 0 6px 18px rgba(0,0,0,.6); margin:32px 0 6px; }
   .tag { margin:0 0 28px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,.7); }
   .books { width:100%; max-width:900px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .cover-thumb { display:block; width:100%; max-width:180px; aspect-ratio:2/3; object-fit:cover; border-radius:6px; border:1px solid #b8893b; margin:0 0 14px; box-shadow:0 6px 16px rgba(0,0,0,.5); }
   a.book { display:block; text-decoration:none; color:inherit; transition:transform .25s ease, box-shadow .25s ease; }
   a.book:hover, a.book:focus-visible { transform:translateY(-4px); box-shadow:0 16px 36px rgba(0,0,0,.6); }
   .book.later { opacity:.7; }
@@ -46,11 +47,13 @@
   <p class="tag">Trapping &middot; Hunting &middot; Gold Fever</p>
   <section class="books">
     <a class="book" href="stories/the-trappers-son.html">
+      <img class="cover-thumb" src="images/cover-trappers-son.jpg" alt="">
       <h2>The Trapper's Son</h2>
       <p class="meta">A Story of the Idaho Mountains, 1832</p>
       <span class="go">Read the story &rarr;</span>
     </a>
     <a class="book" href="stories/home-again.html">
+      <img class="cover-thumb" src="images/cover-home-again.jpg" alt="">
       <h2>Home Again</h2>
       <p class="meta">A Klondike Story, 1897&ndash;1898</p>
       <span class="go">Read the story &rarr;</span>

@@ -42,6 +42,8 @@ def build(src_path, slug):
         else:
             para.append(l)
     flush()
+    cover_file = HERE / 'images' / f'cover-{slug.replace("the-", "")}.jpg'
+    cover_html = f'<img class="story-cover" src="../images/{cover_file.name}" alt="">' if cover_file.exists() else ''
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -72,6 +74,7 @@ def build(src_path, slug):
     <a href="../../index.html">&larr; Front Page</a>
   </div>
   <main class="page">
+    {cover_html}
     <h1>{html.escape(title)}</h1>
     {('<p class="sub">' + html.escape(sub) + '</p>') if sub else ''}
 {chr(10).join('    ' + x for x in body)}
