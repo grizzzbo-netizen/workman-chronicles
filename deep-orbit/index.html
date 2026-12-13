@@ -92,6 +92,30 @@
   }
   .ship svg { width:100%; height:100%; display:block; }
   .ship .glow { filter:drop-shadow(0 0 4px #5cd8ff); }
+
+  /* Tabs + Artwork (matches Wild West artwork frames) */
+  .tabs { display:flex; gap:12px; justify-content:center; margin:0 0 18px; }
+  .tab-btn { font-family:Audiowide, Orbitron, sans-serif; font-size:.95rem; letter-spacing:.08em; cursor:pointer; padding:9px 22px;
+    color:#9fe7ff; background:rgba(8,20,40,.75); border:1px solid rgba(120,220,255,.55); border-radius:999px; box-shadow:0 0 14px rgba(80,200,255,.2); }
+  .tab-btn.active, .tab-btn:hover { color:#eaf9ff; border-color:#7fd6ff; box-shadow:0 0 0 2px rgba(127,214,255,.35), 0 0 16px rgba(80,200,255,.35); }
+  [hidden] { display:none !important; }
+  .art-grid { width:100%; max-width:980px; margin:0 auto; display:grid; justify-content:center; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; align-items:start; }
+  .art { margin:0; position:relative; padding:28px; border-radius:3px;
+         background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), repeating-linear-gradient(var(--grain), rgba(255,226,170,.07) 0 2px, rgba(0,0,0,0) 2px 9px, rgba(40,20,8,.2) 9px 10px, rgba(0,0,0,0) 10px 17px),
+                    linear-gradient(120deg, var(--wood-a) 0%, var(--wood-b) 45%, var(--wood-a) 70%, var(--wood-b) 100%);
+         box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), inset 0 4px 0 rgba(255,240,210,.5), inset 0 -5px 0 rgba(0,0,0,.5), inset 4px 0 0 rgba(255,240,210,.22), inset -4px 0 0 rgba(0,0,0,.3),
+                    0 1px 0 rgba(0,0,0,.5), 0 6px 10px rgba(0,0,0,.4), 0 22px 34px -10px rgba(0,0,0,.7); }
+  .art::before { content:""; position:absolute; inset:10px; border-radius:2px; pointer-events:none; z-index:0;
+         box-shadow:inset 0 2px 3px rgba(0,0,0,.65), inset 0 0 0 1px rgba(0,0,0,.4), 0 1px 0 rgba(255,235,200,.3); }
+  .art img { display:block; position:relative; z-index:1; width:100%; height:auto; border-radius:1px;
+         box-shadow:0 0 0 4px var(--mat), 0 0 0 5px rgba(0,0,0,.35), 0 0 0 9px rgba(20,10,4,.85), 0 6px 12px rgba(0,0,0,.45); }
+  .art figcaption { position:relative; z-index:1; margin-top:18px; padding:5px 8px; border-radius:3px; background:rgba(6,12,24,.85); color:#eaf9ff; font-size:.9rem; text-align:center; letter-spacing:.04em; }
+  .art-open { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:6px; }
+  .art-open:focus-visible { outline:3px solid #7fd6ff; outline-offset:3px; }
+  .lb { position:fixed; inset:0; z-index:100; background:rgba(3,6,15,.95); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+  .lb img { max-width:100%; max-height:86vh; object-fit:contain; border-radius:8px; box-shadow:0 16px 48px rgba(0,0,0,.7); }
+  .lb-cap { color:#eaf9ff; margin:14px 0 0; text-align:center; letter-spacing:.04em; }
+  .lb-close { position:absolute; top:14px; right:14px; width:48px; height:48px; border-radius:50%; border:2px solid #7fd6ff; background:rgba(8,20,40,.9); color:#9fe7ff; font-size:2rem; line-height:1; cursor:pointer; }
   @media (prefers-reduced-motion: reduce) {
     .star, .ship { animation:none; }
     .star { opacity:.6; }
@@ -108,11 +132,48 @@
     <h1>DEEP ORBIT</h1>
     <p class="tag">Stories of ships, stations, and worlds beyond the last light.</p>
   </header>
+  <nav class="tabs" role="tablist" aria-label="Deep Orbit sections">
+    <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-panel="stories">Stories</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-panel="artwork">Artwork</button>
+  </nav>
+  <div id="panel-stories">
   <section class="panel">
     <div class="orbit" aria-hidden="true"></div>
     <h2>BOOK ONE: THE SEAM</h2>
     <p><em>Ember Reach</em>. A mining contract on a rust-colored world, a seam of glowing kestrite, and something beneath the rock that has been waiting for them.</p>
     <p style="margin-top:18px"><a href="ember-reach.html" style="font-family:Audiowide,Orbitron,sans-serif;color:#9fe7ff;border:1px solid rgba(120,220,255,.6);border-radius:999px;padding:10px 22px;text-decoration:none;letter-spacing:.08em;background:rgba(8,20,40,.7)">READ THE STORY</a></p>
   </section>
+  </div>
+  <section id="panel-artwork" hidden style="width:100%;max-width:1040px;margin-top:14px">
+    <div class="art-grid">
+      <figure class="art" style="--wood-a:#7a5a3c;--wood-b:#4a3322;--grain:88deg;--mat:#e0b15a"><button class="art-open" type="button" data-full="images/ember-reach-title.jpg" aria-label="View full screen: Book cover: Ember Reach, Book One: The Seam"><img src="images/ember-reach-title.jpg" alt="Book cover: Ember Reach, Book One: The Seam" loading="lazy"></button><figcaption>Book cover: Ember Reach, Book One: The Seam</figcaption></figure>
+      <figure class="art" style="--wood-a:#8e6a46;--wood-b:#5e4330;--grain:91deg;--mat:#7fd6ff"><button class="art-open" type="button" data-full="images/series-background.jpg" aria-label="View full screen: Series background: Deep Orbit, moon, blue ring, and colonist ships"><img src="images/series-background.jpg" alt="Series background: Deep Orbit, moon, blue ring, and colonist ships" loading="lazy"></button><figcaption>Series background: Deep Orbit, moon, blue ring, and colonist ships</figcaption></figure>
+    </div>
+  </section>
+  <div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="Artwork full screen">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap" class="lb-cap"></p>
+  </div>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".tab-btn");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var name = b.dataset.panel;
+      btns.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      document.getElementById("panel-stories").hidden = (name !== "stories");
+      document.getElementById("panel-artwork").hidden = (name !== "artwork");
+    });
+  });
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), lastFocus = null;
+  function open(btn) { lastFocus = btn; lbImg.src = btn.dataset.full; lbImg.alt = btn.querySelector("img").alt; lbCap.textContent = btn.querySelector("img").alt; lb.hidden = false; lb.querySelector(".lb-close").focus(); }
+  function close() { lb.hidden = true; lbImg.src = ""; if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll(".art-open").forEach(function (b) { b.addEventListener("click", function () { open(b); }); });
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+})();
+</script>
 </body>
 </html>
