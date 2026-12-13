@@ -18,6 +18,27 @@
     min-height:100vh;
     display:flex; flex-direction:column; align-items:center;
   }
+
+  /* Deep Orbit band in the top of the front page */
+  .hero { position:relative; }
+  .hero > * { position:relative; z-index:1; }
+  .space-band { position:absolute; left:0; right:0; top:0; height:calc(100% + 170px); z-index:-1; pointer-events:none; overflow:hidden;
+    background:#03060f url("deep-orbit/images/series-background.jpg") center 30% / cover no-repeat;
+    -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.6) 70%, rgba(0,0,0,.2) 88%, transparent 100%);
+            mask-image:linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.6) 70%, rgba(0,0,0,.2) 88%, transparent 100%);
+    opacity:.92; }
+  .space-band::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(3,6,15,.25), rgba(3,6,15,.05) 60%, rgba(43,33,22,.0)); }
+  .colonist { position:absolute; width:64px; height:22px; z-index:0; filter:drop-shadow(0 0 4px #5cd8ff); pointer-events:none; opacity:0; animation:climb 16s linear infinite; }
+  .colonist svg { width:100%; height:100%; display:block; }
+  .colonist.c2 { width:46px; height:16px; animation-duration:21s; animation-delay:-7s; }
+  .colonist.c3 { width:54px; height:18px; animation-duration:18s; animation-delay:-13s; }
+  @keyframes climb {
+    0%   { transform:translate(0, 40px) rotate(-62deg); opacity:0; }
+    12%  { opacity:.9; }
+    85%  { opacity:.7; }
+    100% { transform:translate(0, -260px) rotate(-62deg); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .colonist { animation:none; opacity:.6; } }
   .hero { width:100%; text-align:center; padding:clamp(28px,6vw,64px) 16px 0; }
   h1 {
     font-family: Rye, Georgia, serif;
@@ -60,6 +81,11 @@
 </head>
 <body>
   <header class="hero">
+    <div class="space-band" aria-hidden="true">
+      <span class="colonist" style="left:18%;top:70%"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff"/></svg></span>
+      <span class="colonist c2" style="left:52%;top:78%"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff"/></svg></span>
+      <span class="colonist c3" style="left:76%;top:74%"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff"/></svg></span>
+    </div>
     <h1>The Many Adventures of the Workman Family</h1>
     <p class="sub">Choose a journey</p>
   </header>
