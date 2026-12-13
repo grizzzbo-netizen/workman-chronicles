@@ -30,7 +30,11 @@
     background-size:300px 300px, 360px 360px, 420px 420px, 280px 280px, 340px 340px, 400px 400px;
     opacity:.8;
   }
-  nav.bar { margin-top:4px; }
+  nav.bar { margin-top:4px; width:100%; display:flex; justify-content:center; text-align:center; }
+  nav.bar a { max-width:100%; line-height:1.35; text-align:center; }
+  @media (max-width:520px) {
+    nav.bar a { border-radius:18px; padding:8px 16px; font-size:.82rem; letter-spacing:.05em; }
+  }
   nav.bar a {
     font-family:Audiowide, Orbitron, sans-serif; font-size:.95rem; letter-spacing:.08em; text-decoration:none; color:#9fe7ff;
     border:1px solid rgba(120,220,255,.55); border-radius:999px; padding:8px 18px; background:rgba(8,20,40,.7);
