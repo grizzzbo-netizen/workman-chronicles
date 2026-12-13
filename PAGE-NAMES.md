@@ -2,7 +2,7 @@
 
 These names are the agreed way to refer to each part of the site.
 
-- **Front page**: "The Many Adventures of the Workman Family" (`index.html`). It contains the two series cards and nothing else.
+- **Front page**: "The Many Adventures of the Workman Family" (`index.html`). It contains the series cards (Wild West, Egyptian, and Deep Orbit) and nothing else.
 - **Wild West page**: the Wild West home page (`wildwest/index.html`) and everything that links back to it. That includes:
   - the Stories and Artwork tabs
   - the two story pages, "The Trapper's Son" and "Home Again"
@@ -12,4 +12,6 @@ These names are the agreed way to refer to each part of the site.
   - all eight Egyptian story pages and their buttons
   - the "← The Many Adventures (Front Page)" button at the top of the Egyptian home page, which counts as a front-page link
 
-The Wild West card and the Egyptian card on the front page belong to the front page, not to the series.
+The Wild West, Egyptian, and Deep Orbit cards on the front page belong to the front page, not to the series.
+
+- **Deep Orbit page**: `deep-orbit/index.html`, a placeholder page for the Deep Orbit series. Its back button goes to the front page.
