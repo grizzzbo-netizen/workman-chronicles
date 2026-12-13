@@ -116,6 +116,37 @@
   .lb img { max-width:100%; max-height:86vh; object-fit:contain; border-radius:8px; box-shadow:0 16px 48px rgba(0,0,0,.7); }
   .lb-cap { color:#eaf9ff; margin:14px 0 0; text-align:center; letter-spacing:.04em; }
   .lb-close { position:absolute; top:14px; right:14px; width:48px; height:48px; border-radius:50%; border:2px solid #7fd6ff; background:rgba(8,20,40,.9); color:#9fe7ff; font-size:2rem; line-height:1; cursor:pointer; }
+
+  /* Futuristic handheld glass tablet: the book */
+  .tablet-wrap { display:flex; flex-direction:column; align-items:center; margin:8px 0 26px; }
+  .tablet-link { display:block; text-decoration:none; color:inherit; perspective:1200px; }
+  .tablet { position:relative; width:min(290px,78vw); aspect-ratio:3/4; border-radius:26px; padding:12px;
+    background:linear-gradient(150deg,#2a3a52 0%,#0b1322 45%,#1a2740 100%);
+    box-shadow:0 0 0 1px rgba(127,214,255,.55), 0 0 26px rgba(80,200,255,.45), 0 0 60px rgba(60,140,255,.25), inset 0 0 18px rgba(127,214,255,.25);
+    transform:rotateY(-12deg) rotateX(6deg); transition:transform .5s ease;
+    animation:float 6s ease-in-out infinite; }
+  .tablet-link:hover .tablet, .tablet-link:focus-visible .tablet { transform:rotateY(-4deg) rotateX(2deg); }
+  .tablet-link:focus-visible { outline:none; }
+  .tablet-link:focus-visible .tablet { box-shadow:0 0 0 3px #7fd6ff, 0 0 30px rgba(80,200,255,.6); }
+  @keyframes float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+  .screen { position:relative; width:100%; height:100%; border-radius:16px; overflow:hidden; background:#03060f; }
+  .screen img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .screen::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.22) 42%, rgba(255,255,255,0) 52%),
+               linear-gradient(180deg, rgba(3,6,15,.2) 0%, rgba(3,6,15,.1) 40%, rgba(3,6,15,.85) 100%); }
+  .screen::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:16px;
+    box-shadow:inset 0 0 0 1px rgba(127,214,255,.5), inset 0 0 22px rgba(127,214,255,.25); }
+  .cam { position:absolute; top:8px; left:50%; margin-left:-22px; width:44px; height:6px; border-radius:3px; background:#0a0f1a; z-index:2; }
+  .tab-text { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:18px 16px 40px; text-align:center; }
+  .tab-text .k { font-family:Orbitron, sans-serif; font-size:.6rem; letter-spacing:.3em; color:#7fd6ff; }
+  .tab-text h3 { margin:8px 0 0; font-family:Audiowide, Orbitron, sans-serif; font-weight:400; font-size:1.35rem; letter-spacing:.05em; line-height:1.2; color:#eaf9ff; text-shadow:0 0 12px rgba(90,200,255,.7); }
+  .tab-text .sub { margin:6px 0 0; font-family:"Segoe UI", Arial, sans-serif; font-size:.82rem; color:#b7d9f0; }
+  .touch { position:absolute; left:50%; bottom:14px; margin-left:-20px; width:40px; height:40px; border-radius:50%; z-index:2;
+    border:2px solid rgba(127,214,255,.9); box-shadow:0 0 12px rgba(127,214,255,.8); animation:tap 2.4s ease-out infinite; }
+  .touch::after { content:""; position:absolute; inset:9px; border-radius:50%; background:rgba(127,214,255,.6); }
+  @keyframes tap { 0% { transform:scale(.6); opacity:1; } 100% { transform:scale(1.9); opacity:0; } }
+  .tablet-cap { margin-top:16px; font-family:Orbitron, sans-serif; font-size:.8rem; letter-spacing:.2em; color:#9fe7ff; }
+  @media (prefers-reduced-motion: reduce) { .tablet, .touch { animation:none; } }
   @media (prefers-reduced-motion: reduce) {
     .star, .ship { animation:none; }
     .star { opacity:.6; }
@@ -137,6 +168,23 @@
     <button class="tab-btn" type="button" role="tab" aria-selected="false" data-panel="artwork">Artwork</button>
   </nav>
   <div id="panel-stories">
+  <div class="tablet-wrap">
+    <a class="tablet-link" href="ember-reach.html" aria-label="Open Ember Reach, Book One: The Seam">
+      <div class="tablet">
+        <div class="screen">
+          <span class="cam" aria-hidden="true"></span>
+          <img src="images/ember-reach-title.jpg" alt="" loading="lazy">
+          <div class="tab-text">
+            <div class="k">DEEP ORBIT</div>
+            <h3>Ember Reach</h3>
+            <p class="sub">Book One: The Seam</p>
+          </div>
+          <span class="touch" aria-hidden="true"></span>
+        </div>
+      </div>
+    </a>
+    <div class="tablet-cap">TAP TO OPEN</div>
+  </div>
   <section class="panel">
     <div class="orbit" aria-hidden="true"></div>
     <h2>BOOK ONE: THE SEAM</h2>
