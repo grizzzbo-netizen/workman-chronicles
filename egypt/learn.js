@@ -35,13 +35,70 @@
   var traceCount = document.getElementById("trace-count");
   var traceMsg = document.getElementById("trace-msg");
 
-  function drawLetter(c, context, fill) {
+  // Simple stroke letters and numbers for young children.
+  // Each glyph is a list of lines drawn in a 100 x 140 box.
+  var GLYPHS = {
+    A: [[[0,140],[50,0],[100,140]], [[22,90],[78,90]]],
+    B: [[[0,0],[0,140],[70,140],[90,120],[90,90],[70,70],[0,70]], [[0,0],[65,0],[85,20],[85,50],[65,70]]],
+    C: [[[100,20],[80,0],[20,0],[0,20],[0,120],[20,140],[80,140],[100,120]]],
+    D: [[[0,0],[0,140],[60,140],[100,100],[100,40],[60,0],[0,0]]],
+    E: [[[100,0],[0,0],[0,140],[100,140]], [[0,70],[80,70]]],
+    F: [[[100,0],[0,0],[0,140]], [[0,70],[80,70]]],
+    G: [[[100,20],[80,0],[20,0],[0,20],[0,120],[20,140],[80,140],[100,120],[100,80],[55,80]]],
+    H: [[[0,0],[0,140]], [[100,0],[100,140]], [[0,70],[100,70]]],
+    I: [[[50,0],[50,140]], [[25,0],[75,0]], [[25,140],[75,140]]],
+    J: [[[100,0],[100,120],[80,140],[20,140],[0,120]]],
+    K: [[[0,0],[0,140]], [[100,0],[0,70]], [[30,50],[100,140]]],
+    L: [[[0,0],[0,140],[100,140]]],
+    M: [[[0,140],[0,0],[50,90],[100,0],[100,140]]],
+    N: [[[0,140],[0,0],[100,140],[100,0]]],
+    O: [[[20,0],[80,0],[100,20],[100,120],[80,140],[20,140],[0,120],[0,20],[20,0]]],
+    P: [[[0,140],[0,0],[70,0],[90,20],[90,50],[70,70],[0,70]]],
+    Q: [[[20,0],[80,0],[100,20],[100,120],[80,140],[20,140],[0,120],[0,20],[20,0]], [[60,100],[100,140]]],
+    R: [[[0,140],[0,0],[70,0],[90,20],[90,50],[70,70],[0,70]], [[50,70],[100,140]]],
+    S: [[[100,20],[80,0],[20,0],[0,20],[0,50],[20,70],[80,70],[100,90],[100,120],[80,140],[20,140],[0,120]]],
+    T: [[[0,0],[100,0]], [[50,0],[50,140]]],
+    U: [[[0,0],[0,120],[20,140],[80,140],[100,120],[100,0]]],
+    V: [[[0,0],[50,140],[100,0]]],
+    W: [[[0,0],[25,140],[50,50],[75,140],[100,0]]],
+    X: [[[0,0],[100,140]], [[100,0],[0,140]]],
+    Y: [[[0,0],[50,70],[100,0]], [[50,70],[50,140]]],
+    Z: [[[0,0],[100,0],[0,140],[100,140]]],
+    "0": [[[50,0],[85,15],[100,70],[85,125],[50,140],[15,125],[0,70],[15,15],[50,0]]],
+    "1": [[[20,30],[50,0],[50,140]], [[20,140],[80,140]]],
+    "2": [[[0,30],[20,0],[80,0],[100,30],[100,55],[0,140],[100,140]]],
+    "3": [[[0,20],[20,0],[80,0],[100,20],[100,55],[80,70],[35,70]], [[80,70],[100,90],[100,120],[80,140],[20,140],[0,120]]],
+    "4": [[[80,140],[80,0],[0,100],[100,100]]],
+    "5": [[[100,0],[10,0],[0,60],[70,50],[100,70],[100,120],[80,140],[20,140],[0,120]]],
+    "6": [[[80,0],[20,0],[0,20],[0,120],[20,140],[80,140],[100,120],[100,85],[80,65],[20,65],[0,85]]],
+    "7": [[[0,0],[100,0],[40,140]]],
+    "8": [[[20,70],[0,50],[0,20],[20,0],[80,0],[100,20],[100,50],[80,70],[20,70],[0,90],[0,120],[20,140],[80,140],[100,120],[100,90],[80,70]]],
+    "9": [[[100,70],[20,70],[0,50],[0,20],[20,0],[80,0],[100,20],[100,120],[80,140],[20,140],[0,120]]]
+  };
+  var GLYPH_W = 34; // width of the tracing band (thick, easy to follow)
+
+  // Draw the glyph's lines onto a context, scaled to fill the canvas.
+  function glyphPath(c, context) {
+    var lines = GLYPHS[c] || [];
+    var sc = 2.0, ox = W / 2 - 50 * sc, oy = H / 2 - 70 * sc;
+    context.beginPath();
+    lines.forEach(function (line) {
+      line.forEach(function (pt, i) {
+        var x = ox + pt[0] * sc, y = oy + pt[1] * sc;
+        if (i === 0) context.moveTo(x, y); else context.lineTo(x, y);
+      });
+    });
+    return context;
+  }
+
+  function drawLetter(c, context, color) {
     context.save();
-    context.font = "bold 290px Georgia, 'Times New Roman', serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillStyle = fill;
-    context.fillText(c, W / 2, H / 2 + 14);
+    glyphPath(c, context);
+    context.lineWidth = GLYPH_W;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.strokeStyle = color;
+    context.stroke();
     context.restore();
   }
 
@@ -54,22 +111,22 @@
     ctx.fillStyle = "#f6ead0";
     ctx.fillRect(0, 0, W, H);
     if (showHint) {
-      drawLetter(CHARS[idx], ctx, "rgba(31,78,140,0.22)");
+      drawLetter(CHARS[idx], ctx, "rgba(31,78,140,0.45)");
       ctx.save();
-      ctx.font = "bold 290px Georgia, 'Times New Roman', serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.strokeStyle = "#1f4e8c"; ctx.lineWidth = 4;
+      glyphPath(CHARS[idx], ctx);
+      ctx.strokeStyle = "#1f4e8c"; ctx.lineWidth = 5;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.setLineDash([]);
-      ctx.strokeText(CHARS[idx], W / 2, H / 2 + 14);
+      ctx.stroke();
       ctx.restore();
     } else {
-      drawLetter(CHARS[idx], ctx, "rgba(201,154,46,0.22)");
+      drawLetter(CHARS[idx], ctx, "rgba(201,154,46,0.25)");
       ctx.save();
-      ctx.font = "bold 290px Georgia, 'Times New Roman', serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.strokeStyle = "rgba(59,36,18,0.55)"; ctx.lineWidth = 3;
+      glyphPath(CHARS[idx], ctx);
+      ctx.strokeStyle = "rgba(59,36,18,0.6)"; ctx.lineWidth = 3;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.setLineDash([12, 10]);
-      ctx.strokeText(CHARS[idx], W / 2, H / 2 + 14);
+      ctx.stroke();
       ctx.restore();
     }
     ctx.drawImage(ink, 0, 0);
