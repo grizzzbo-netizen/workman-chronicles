@@ -64,9 +64,44 @@
   }
   @keyframes spin { to { transform:rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .orbit::after { animation:none; } }
+
+  /* Series background: moon, blue ring, and colonist ships (generated image) */
+  body {
+    background:#03060f url("images/series-background.jpg") center center / cover no-repeat fixed;
+  }
+  body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background:linear-gradient(180deg, rgba(3,6,15,.35) 0%, rgba(3,6,15,.15) 45%, rgba(3,6,15,.6) 100%);
+  }
+  .star { position:fixed; width:3px; height:3px; border-radius:50%; background:#fff; pointer-events:none; z-index:-1;
+    box-shadow:0 0 6px 2px rgba(200,235,255,.8); animation:twinkle 4s ease-in-out infinite; }
+  .star.s2 { animation-duration:6s; animation-delay:-2s; width:2px; height:2px; }
+  .star.s3 { animation-duration:5s; animation-delay:-1s; }
+  .star.s4 { animation-duration:7s; animation-delay:-4s; width:2px; height:2px; }
+  .star.s5 { animation-duration:8s; animation-delay:-3s; }
+  @keyframes twinkle { 0%,100% { opacity:.15; transform:scale(.8); } 50% { opacity:1; transform:scale(1.25); } }
+  .ship { position:fixed; width:70px; height:22px; pointer-events:none; z-index:-1; opacity:0;
+    animation:fly 26s linear infinite; }
+  .ship.b { width:44px; height:14px; animation-duration:34s; animation-delay:-12s; }
+  .ship.c { width:52px; height:16px; animation-duration:30s; animation-delay:-22s; }
+  @keyframes fly {
+    0%   { transform:translate(-10vw, 62vh); opacity:0; }
+    10%  { opacity:.9; }
+    80%  { opacity:.7; }
+    100% { transform:translate(58vw, 44vh) scale(.35); opacity:0; }
+  }
+  .ship svg { width:100%; height:100%; display:block; }
+  .ship .glow { filter:drop-shadow(0 0 4px #5cd8ff); }
+  @media (prefers-reduced-motion: reduce) {
+    .star, .ship { animation:none; }
+    .star { opacity:.6; }
+    .ship { display:none; }
+  }
 </style>
 </head>
 <body>
+  <span class="star s1" style="left:8%;top:14%"></span><span class="star s2" style="left:24%;top:30%"></span><span class="star s3" style="left:36%;top:8%"></span><span class="star s4" style="left:58%;top:22%"></span><span class="star s5" style="left:84%;top:12%"></span><span class="star s1" style="left:92%;top:38%"></span><span class="star s2" style="left:14%;top:70%"></span><span class="star s3" style="left:70%;top:60%"></span>
+  <div class="ship a" aria-hidden="true"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff" class="glow"/></svg></div><div class="ship b" aria-hidden="true"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff" class="glow"/></svg></div><div class="ship c" aria-hidden="true"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M4 13 L50 8 L72 13 L50 18 Z" fill="#c9d6e6"/><path d="M28 9 L46 9 L46 17 L28 17 Z" fill="#7f93ad"/><rect x="10" y="11" width="6" height="4" fill="#ffd27a"/><rect x="18" y="11" width="6" height="4" fill="#ffd27a"/><circle cx="6" cy="13" r="3.5" fill="#5cd8ff" class="glow"/></svg></div>
   <nav class="bar"><a href="../index.html">&larr; The Many Adventures of the Workman Family</a></nav>
   <header>
     <div class="kicker">A new series</div>
@@ -75,8 +110,9 @@
   </header>
   <section class="panel">
     <div class="orbit" aria-hidden="true"></div>
-    <h2>COMING SOON</h2>
-    <p>The first journey is still being charted. Check back soon.</p>
+    <h2>BOOK ONE: THE SEAM</h2>
+    <p><em>Ember Reach</em>. A mining contract on a rust-colored world, a seam of glowing kestrite, and something beneath the rock that has been waiting for them.</p>
+    <p style="margin-top:18px"><a href="ember-reach.html" style="font-family:Audiowide,Orbitron,sans-serif;color:#9fe7ff;border:1px solid rgba(120,220,255,.6);border-radius:999px;padding:10px 22px;text-decoration:none;letter-spacing:.08em;background:rgba(8,20,40,.7)">READ THE STORY</a></p>
   </section>
 </body>
 </html>
