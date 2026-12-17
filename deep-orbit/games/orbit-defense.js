@@ -23,8 +23,14 @@
     spitter: { hp: 6,   h: 62,  r: 22, value: 2, score: 25,  planetDmg: 10, speed: 55 },
     raider:  { hp: 10,  h: 66,  r: 24, value: 3, score: 45,  planetDmg: 14, speed: 120 },
     bomber:  { hp: 22,  h: 92,  r: 36, value: 5, score: 90,  planetDmg: 25, speed: 38 },
-    boss:    { hp: 200, h: 170, r: 62, value: 25, score: 500, planetDmg: 60, speed: 60 }
+    boss:    { hp: 200, h: 170, r: 62, value: 25, score: 500, planetDmg: 60, speed: 60 },
+    turret:  { hp: 14,  h: 60,  r: 26, value: 3, score: 40,  planetDmg: 0,  speed: 0 }
   };
+
+  // Rocks and derelicts live in S.rocks. Sizes: rock L splits into two rock S when shot.
+  var ROCK = { L: { r: 34, hp: 6, value: 2, score: 15, planetDmg: 6, contact: 10 },
+    S: { r: 16, hp: 2, value: 1, score: 5, planetDmg: 3, contact: 4 },
+    derelict: { r: 44, hp: 28, value: 8, score: 80, planetDmg: 10, contact: 16 } };
 
   var HANGAR = [
     { id: 'plating', name: 'Hull Plating', max: 3, base: 60,
@@ -101,6 +107,16 @@
   function shieldRegen() { return 4 + 4 * S.run.shield; }
   function dmgMult() { return (1 + 0.2 * hangarLevel('core')) * (1 + 0.2 * S.run.overcharge); }
   function barrels() { return Math.min(5, 1 + S.run.weapon); }
+  // Gentle auto-aim: pulse shots lean toward the nearest target in range, up to 30 degrees either side
+  function autoAim(x, y) {
+    var best = null, bd = 430;
+    S.enemies.forEach(function (e) { if (e.y > 0) { var d = Math.hypot(e.x - x, e.y - y); if (d < bd) { bd = d; best = e; } } });
+    S.rocks.forEach(function (r) { var d = Math.hypot(r.x - x, r.y - y); if (d < bd) { bd = d; best = r; } });
+    if (!best) return 0;
+    var a = Math.atan2(best.x - x, y - best.y);
+    return Math.max(-0.52, Math.min(0.52, a));
+  }
+
   function fireCd() { return 0.2 / (1 + 0.1 * S.run.weapon); }
   function shipSpeed() { return 340 * (1 + 0.2 * S.run.engines); }
   function magnetR() { return 70 + 30 * hangarLevel('magnet'); }
@@ -108,7 +124,7 @@
   function newRun() {
     S = { banked: false,
       run: { weapon: hangarLevel('startWeapon'), spread: 0, shield: 0, engines: 0, missiles: 0, drones: 0, overcharge: 0, kestrite: 0, kills: 0, score: 0, wave: 0 },
-      endless: false, wave: 0, waveT: 0, queue: [], enemies: [], bullets: [], ebullets: [], crystals: [], parts: [],
+      endless: false, wave: 0, waveT: 0, queue: [], enemies: [], rocks: [], bullets: [], ebullets: [], crystals: [], parts: [],
       ship: { x: W / 2, y: H - 110, hull: maxHull(), shield: 0, fire: 0, mis: 0, inv: 0, hit: 0, regenDelay: 0, tilt: 0 },
       planet: planetMax(), planetMax: planetMax(), flashRed: 0, bossAlive: false, endTime: 0, clock: 0
     };
@@ -116,25 +132,94 @@
     S.ship.hull = maxHull();
   }
 
+  // ---------- Rocks, derelicts ----------
+  function spawnRock(kind, x, y) {
+    var d = ROCK[kind];
+    var hp = d.hp * hpMult();
+    var r = { kind: kind, x: x, y: y, hp: hp, maxHp: hp, r: d.r, rot: Math.random() * 6.28,
+      spin: (Math.random() - 0.5) * 1.6, seed: Math.random() * 1000, flash: 0 };
+    if (kind === 'derelict') { r.vx = (Math.random() - 0.5) * 30; r.vy = 26 + Math.random() * 10; }
+    else { r.vx = (Math.random() - 0.5) * 70; r.vy = (kind === 'L' ? 55 : 95) + Math.random() * 35; }
+    S.rocks.push(r);
+  }
+
+  function dropKestrite(x, y, n) {
+    for (var i = 0; i < n; i++) {
+      S.crystals.push({ x: x + (Math.random() - 0.5) * 30, y: y + (Math.random() - 0.5) * 20, vy: 30 + Math.random() * 20, t: Math.random() * 6, v: 1 });
+    }
+  }
+
+  function destroyRock(r, byPlayer) {
+    var d = ROCK[r.kind];
+    sfx.boom(r.kind === 'derelict');
+    burst(r.x, r.y, r.kind === 'derelict' ? '#ffb347' : '#c9b79a', r.kind === 'derelict' ? 50 : 14, r.kind === 'derelict' ? 220 : 120);
+    dropKestrite(r.x, r.y, d.value);
+    if (byPlayer) { S.run.score += d.score; S.run.kills += 1; }
+    if (r.kind === 'L') {
+      // Large rocks break into two pieces that keep drifting
+      for (var k = 0; k < 2; k++) {
+        var piece = { kind: 'S', x: r.x, y: r.y, hp: ROCK.S.hp * hpMult(), maxHp: ROCK.S.hp * hpMult(), r: ROCK.S.r,
+          rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 3, seed: Math.random() * 1000, flash: 0,
+          vx: (k ? 1 : -1) * (40 + Math.random() * 40), vy: 60 + Math.random() * 40 };
+        S.rocks.push(piece);
+      }
+    }
+  }
+
+  function updateRocks(dt) {
+    var s = S.ship;
+    for (var i = S.rocks.length - 1; i >= 0; i--) {
+      var r = S.rocks[i];
+      r.x += r.vx * dt; r.y += r.vy * dt; r.rot += r.spin * dt; r.flash = Math.max(0, r.flash - dt);
+      if (r.kind === 'derelict') r.x += Math.sin(S.clock * 0.5 + r.seed) * 12 * dt;
+      if (r.x < -80 || r.x > W + 80) { S.rocks.splice(i, 1); continue; }
+      if (r.y > H - 20) {
+        hurtPlanet(ROCK[r.kind].planetDmg);
+        burst(r.x, H - 30, '#9fe7ff', 8, 100);
+        S.rocks.splice(i, 1); continue;
+      }
+      if (r.y > H + 120) { S.rocks.splice(i, 1); continue; }
+      // Ship contact: rocks shatter, derelicts push back and hurt
+      if (Math.hypot(r.x - s.x, r.y - s.y) < r.r + 20) {
+        hurtShip(ROCK[r.kind].contact);
+        if (r.kind === 'derelict') { r.vy = Math.max(-60, r.vy - 40); burst(r.x, r.y, '#ffd27a', 10, 140); }
+        else { destroyRock(r, false); S.rocks.splice(i, 1); }
+      }
+    }
+  }
+
   // ---------- Waves ----------
   function hpMult() { return S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.15 : 1; }
   function countMult() { return S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.08 : 1; }
 
+  // Wave length grows with the wave number. A campaign of 20 waves lands near 30 minutes
+  // including the clear-out and the upgrade pick between waves.
+  function waveSpan(w) { return 42 + w * 2.6; }
+
   function buildWave(w) {
     var q = [];
     var c = countMult();
+    var span = waveSpan(w);
     var drones = Math.round((5 + w * 1.6) * c);
     var spitters = w >= 3 ? Math.floor((w - 1) / 2 * c) : 0;
     var raiders = w >= 6 ? Math.round((1 + Math.floor((w - 4) / 3)) * c) : 0;
     var bombers = w >= 9 ? Math.round((1 + Math.floor((w - 7) / 3)) * c) : 0;
-    var t;
-    for (var i = 0; i < drones; i++) {
+    var turrets = w >= 7 ? 1 + Math.floor((w - 7) / 6) : 0;
+    var rocks = Math.round(2 + w * 0.7 * c);
+    var derelicts = w >= 4 ? 1 + Math.floor((w - 4) / 5) : 0;
+    var i;
+    // Drones arrive in flights of three, spread across the first part of the wave
+    for (i = 0; i < drones; i++) {
       var grp = Math.floor(i / 3);
-      q.push({ t: 0.6 + grp * 1.5 + (i % 3) * 0.35 + Math.random() * 0.3, type: 'drone' });
+      var groups = Math.ceil(drones / 3);
+      q.push({ t: 0.5 + (grp / Math.max(1, groups)) * span * 0.55 + (i % 3) * 0.4, type: 'drone' });
     }
-    for (i = 0; i < spitters; i++) q.push({ t: 4 + Math.random() * 20, type: 'spitter' });
-    for (i = 0; i < raiders; i++) q.push({ t: 8 + Math.random() * 25, type: 'raider' });
-    for (i = 0; i < bombers; i++) q.push({ t: 10 + Math.random() * 28, type: 'bomber' });
+    for (i = 0; i < spitters; i++) q.push({ t: span * (0.1 + Math.random() * 0.7), type: 'spitter' });
+    for (i = 0; i < raiders; i++) q.push({ t: span * (0.2 + Math.random() * 0.6), type: 'raider' });
+    for (i = 0; i < bombers; i++) q.push({ t: span * (0.25 + Math.random() * 0.6), type: 'bomber' });
+    for (i = 0; i < turrets; i++) q.push({ t: span * (0.05 + i * 0.2), type: 'turret' });
+    for (i = 0; i < rocks; i++) q.push({ t: span * Math.random() * 0.95, type: 'rock' });
+    for (i = 0; i < derelicts; i++) q.push({ t: span * (0.15 + Math.random() * 0.5), type: 'derelict' });
     if (w % 5 === 0) q.push({ t: 2, type: 'boss' });
     q.sort(function (a, b) { return a.t - b.t; });
     return q;
@@ -160,7 +245,10 @@
 
   function spawnEntry(e) {
     var x = 80 + Math.random() * (W - 160);
-    if (e.type === 'boss') { S.enemies.push(createEnemy('boss', W / 2, -120)); return; }
+    if (e.type === 'rock') { spawnRock(Math.random() < 0.6 ? 'L' : 'S', 50 + Math.random() * (W - 100), -40); return; }
+    if (e.type === 'derelict') { spawnRock('derelict', 90 + Math.random() * (W - 180), -60); return; }
+    if (e.type === 'turret') { S.enemies.push(createEnemy('turret', 160 + Math.random() * (W - 320), 96)); return; }
+    if (e.type === 'boss') { sfx.warn(); S.enemies.push(createEnemy('boss', W / 2, -120)); return; }
     if (e.type === 'drone') x = 120 + (Math.random() * (W - 240));
     S.enemies.push(createEnemy(e.type, x, -40));
   }
@@ -178,6 +266,7 @@
     var s = S.ship;
     if (s.inv > 0) return;
     S.flashRed = 0.25;
+    sfx.hurt();
     s.regenDelay = 3;
     var absorbed = Math.min(s.shield, d);
     s.shield -= absorbed;
@@ -187,11 +276,13 @@
   }
   function hurtPlanet(d) {
     S.planet -= d;
+    sfx.planet();
     if (S.planet <= 0) { S.planet = 0; gameOver('The planet was overrun.'); }
   }
 
   function killEnemy(e, byPlayer) {
     var d = ENEMY[e.type];
+    sfx.boom(e.type === 'boss');
     burst(e.x, e.y, e.type === 'boss' ? '#ffb347' : '#ff6b6b', e.type === 'boss' ? 60 : 16, e.type === 'boss' ? 260 : 150);
     for (var i = 0; i < d.value; i++) {
       S.crystals.push({ x: e.x + (Math.random() - 0.5) * 30, y: e.y + (Math.random() - 0.5) * 20, vy: 30 + Math.random() * 20, t: Math.random() * 6, v: 1 });
@@ -237,10 +328,12 @@
     s.fire -= dt;
     if (s.fire <= 0) {
       s.fire = fireCd();
+      sfx.shot();
       var n = barrels(), dmg = 1 * dmgMult();
       for (var b = 0; b < n; b++) {
         var ox = (b - (n - 1) / 2) * 11;
-        S.bullets.push({ x: s.x + ox, y: s.y - 46, vx: 0, vy: -640, dmg: dmg, kind: 'pulse', life: 1.6 });
+        var ang = autoAim(s.x + ox, s.y - 46);
+        S.bullets.push({ x: s.x + ox, y: s.y - 46, vx: Math.sin(ang) * 640, vy: -Math.cos(ang) * 640, dmg: dmg, kind: 'pulse', life: 1.6 });
       }
       if (S.run.spread > 0) {
         var sp = [[-120, -520], [120, -520]];
@@ -294,14 +387,22 @@
           var a2 = Math.atan2(s.y - e.y, s.x - e.x);
           S.ebullets.push({ x: e.x, y: e.y + 40, vx: Math.cos(a2) * 160, vy: Math.sin(a2) * 160, r: 9, dmg: 14, kind: 'shot' });
         }
+      } else if (e.type === 'turret') {
+        e.fire -= dt;
+        if (e.fire <= 0) {
+          e.fire = 1.8 + Math.random() * 0.6;
+          var at = Math.atan2(s.y - e.y, s.x - e.x);
+          e.aim = at;
+          S.ebullets.push({ x: e.x, y: e.y + 22, vx: Math.cos(at) * 210, vy: Math.sin(at) * 210, r: 7, dmg: 10, kind: 'shot' });
+        }
       } else if (e.type === 'boss') {
         if (e.y < 130) e.y += 60 * dt;
         else e.x = W / 2 + Math.sin(e.t * 0.6) * (W * 0.32);
         e.fire -= dt;
         if (e.fire <= 0 && e.y > 0) {
-          e.fire = 1.3;
-          for (var q = -2; q <= 2; q++) {
-            var aa = Math.PI / 2 + q * 0.22;
+          e.fire = 2.0;
+          for (var q = -1; q <= 1; q++) {
+            var aa = Math.PI / 2 + q * 0.26;
             S.ebullets.push({ x: e.x, y: e.y + 60, vx: Math.cos(aa) * 170, vy: Math.sin(aa) * 170, r: 9, dmg: 12, kind: 'shot' });
           }
         }
@@ -322,14 +423,16 @@
 
       // Bullet hits handled below; contact with ship
       var rr = ENEMY[e.type].r;
-      if (Math.hypot(e.x - s.x, e.y - s.y) < rr + 22) {
-        hurtShip(e.type === 'raider' ? 20 : 14);
+      if (e.type !== 'turret' && Math.hypot(e.x - s.x, e.y - s.y) < rr + 22) {
+        hurtShip(e.type === 'raider' ? 12 : 6);
         if (e.type !== 'boss') { killEnemy(e, false); S.enemies.splice(k, 1); }
         else { e.hp -= 30; e.flash = 0.1; }
         continue;
       }
       if (e.y > H + 80 || e.x < -200 || e.x > W + 200) { S.enemies.splice(k, 1); }
     }
+
+    updateRocks(dt);
 
     // Escort drones
     var nd = S.run.drones;
@@ -370,10 +473,21 @@
         if (en2.y < 0) continue;
         if (Math.hypot(en2.x - bl.x, en2.y - bl.y) < ENEMY[en2.type].r + 4) {
           en2.hp -= bl.dmg; en2.flash = 0.1;
-          hit = true;
+          hit = true; sfx.hit();
           burst(bl.x, bl.y, bl.kind === 'missile' ? '#ffd9a0' : '#9fe7ff', 3, 80);
           if (en2.hp <= 0) { killEnemy(en2, true); S.enemies.splice(ei, 1); }
           break;
+        }
+      }
+      if (!hit) {
+        for (var ri = 0; ri < S.rocks.length; ri++) {
+          var rk = S.rocks[ri];
+          if (Math.hypot(rk.x - bl.x, rk.y - bl.y) < rk.r) {
+            rk.hp -= bl.dmg; rk.flash = 0.08; hit = true; sfx.hit();
+            burst(bl.x, bl.y, '#dbe6f2', 3, 70);
+            if (rk.hp <= 0) { destroyRock(rk, true); S.rocks.splice(ri, 1); }
+            break;
+          }
         }
       }
       if (hit) S.bullets.splice(bi, 1);
@@ -397,7 +511,7 @@
         var pull = 420 * dt + 0;
         cr.x += (s.x - cr.x) / dd2 * pull; cr.y += (s.y - cr.y) / dd2 * pull;
       } else cr.y += cr.vy * dt;
-      if (dd2 < 26) { S.run.kestrite += cr.v; S.crystals.splice(c, 1); burst(cr.x, cr.y, '#ff8a7a', 4, 60); continue; }
+      if (dd2 < 26) { S.run.kestrite += cr.v; S.crystals.splice(c, 1); sfx.pickup(); burst(cr.x, cr.y, '#ff8a7a', 4, 60); continue; }
       if (cr.y > H + 10) S.crystals.splice(c, 1);
     }
 
@@ -410,7 +524,7 @@
     }
 
     // Wave progress
-    if (mode === 'play' && S.queue.length === 0 && S.enemies.length === 0) {
+    if (mode === 'play' && S.queue.length === 0 && S.enemies.length === 0 && S.rocks.length === 0) {
       waveCleared();
     }
     updateHud();
@@ -418,12 +532,16 @@
 
   // ---------- Wave clear and upgrade picks ----------
   function waveCleared() {
+    sfx.wave();
     var bonus = 10 + S.wave * 2;
     S.bonus = bonus;
+    // Field repairs between waves: the hull recovers a fifth of its maximum
+    S.ship.hull = Math.min(maxHull(), S.ship.hull + maxHull() * 0.2);
     S.run.kestrite += bonus;
     if (!S.endless && S.wave >= CAMPAIGN_WAVES && S.bossAlive === false) {
       save.campaignClear = true; writeSave();
       mode = 'victory';
+      sfx.victory();
       showVictory(bonus);
       return;
     }
@@ -449,6 +567,7 @@
   }
 
   function applyCard(id) {
+    sfx.pick();
     if (id === 'repair') {
       S.ship.hull = maxHull();
       S.planet = Math.min(S.planetMax, S.planet + 120);
@@ -470,6 +589,7 @@
   function gameOver(reason) {
     if (mode === 'over') return;
     mode = 'over';
+    sfx.over();
     bankRun();
     if (S.endless) save.best.endless = Math.max(save.best.endless, S.wave);
     else save.best.campaign = Math.max(save.best.campaign, S.wave);
@@ -477,6 +597,70 @@
     S.reason = reason;
     showOver(reason);
   }
+
+  // ---------- Sound (synthesised with Web Audio; no audio files) ----------
+  var SFX_KEY = 'deep-orbit-defense-sfx';
+  var sfxOn = true;
+  try { sfxOn = localStorage.getItem(SFX_KEY) !== 'off'; } catch (e) {}
+  var AC = null, master = null, lastAt = {};
+  function audioCtx() {
+    if (!AC) {
+      try {
+        AC = new (window.AudioContext || window.webkitAudioContext)();
+        master = AC.createGain(); master.gain.value = 0.35; master.connect(AC.destination);
+      } catch (e) { AC = null; }
+    }
+    if (AC && AC.state === 'suspended') { AC.resume().catch(function () {}); }
+    return AC;
+  }
+  // Limit how often one sound may play, so rapid fire does not become noise
+  function canPlay(name, gap) {
+    var now = AC ? AC.currentTime : 0;
+    if (lastAt[name] !== undefined && now - lastAt[name] < gap) return false;
+    lastAt[name] = now; return true;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!sfxOn || !audioCtx() || AC.state !== 'running') return;
+    var t0 = AC.currentTime + (delay || 0);
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol, cutoff, delay) {
+    if (!sfxOn || !audioCtx() || AC.state !== 'running') return;
+    var t0 = AC.currentTime + (delay || 0);
+    var len = Math.floor(AC.sampleRate * dur);
+    var buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    var src = AC.createBufferSource(); src.buffer = buf;
+    var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff || 1200;
+    var g = AC.createGain(); g.gain.value = vol || 0.3;
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t0);
+  }
+  var sfx = {
+    shot: function () { if (canPlay('shot', 0.11)) tone(880, 0.07, 'square', 0.05, 330); },
+    hit: function () { if (canPlay('hit', 0.06)) noise(0.05, 0.12, 2400); },
+    boom: function (big) {
+      if (big) { noise(1.1, 0.5, 700); tone(90, 0.8, 'sine', 0.35, 30); }
+      else if (canPlay('boom', 0.08)) { noise(0.35, 0.3, 1400); tone(180, 0.2, 'triangle', 0.12, 60); }
+    },
+    hurt: function () { if (canPlay('hurt', 0.2)) { tone(160, 0.22, 'sawtooth', 0.22, 60); noise(0.2, 0.2, 500); } },
+    planet: function () { if (canPlay('planet', 0.5)) { tone(420, 0.3, 'sine', 0.2, 220); tone(420, 0.3, 'sine', 0.15, 220, 0.35); } },
+    pickup: function () { if (canPlay('pickup', 0.05)) tone(1180 + Math.random() * 200, 0.09, 'triangle', 0.09, 1600); },
+    wave: function () { tone(523, 0.18, 'triangle', 0.2); tone(659, 0.18, 'triangle', 0.2, null, 0.12); tone(784, 0.3, 'triangle', 0.2, null, 0.24); },
+    pick: function () { tone(660, 0.12, 'sine', 0.2, 990); },
+    warn: function () { tone(220, 0.35, 'sawtooth', 0.14, 330); tone(220, 0.35, 'sawtooth', 0.14, 330, 0.45); tone(220, 0.5, 'sawtooth', 0.14, 330, 0.9); },
+    over: function () { tone(330, 0.5, 'sawtooth', 0.2, 110); tone(220, 0.8, 'sawtooth', 0.2, 55, 0.4); },
+    victory: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.35, 'triangle', 0.22, null, i * 0.16); }); },
+    click: function () { if (canPlay('click', 0.03)) tone(700, 0.05, 'triangle', 0.12, 500); }
+  };
 
   // ---------- Leaderboard (per browser, top 10 per board) ----------
   var LB_NAME = 'deep-orbit-defense-name';
@@ -869,7 +1053,68 @@
     ctx.restore();
   }
 
+  function drawTurret(e) {
+    var a = e.aim !== undefined ? e.aim : Math.PI / 2;
+    ctx.save(); ctx.translate(e.x, e.y);
+    ctx.fillStyle = '#3a4456'; ctx.strokeStyle = '#9fb3c8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, 6, 26, 14, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#56627a';
+    ctx.beginPath(); ctx.arc(0, -2, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.rotate(a - Math.PI / 2);
+    ctx.fillStyle = '#2a3142'; ctx.fillRect(-4, -4, 8, 26);
+    ctx.fillStyle = '#ff7a6a'; ctx.shadowColor = '#ff5a4a'; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(0, 22, 3, 0, 6.28); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,90,74,0.85)'; ctx.beginPath(); ctx.arc(-10, 10, 2, 0, 6.28); ctx.arc(10, 10, 2, 0, 6.28); ctx.fill();
+    ctx.restore();
+    var pct = Math.max(0, e.hp / e.maxHp);
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(e.x - 26, e.y - 40, 52, 4);
+    ctx.fillStyle = pct > 0.5 ? '#9bff6a' : pct > 0.25 ? '#ffd27a' : '#ff6b6b';
+    ctx.fillRect(e.x - 26, e.y - 40, 52 * pct, 4);
+  }
+
+  function drawRock(r) {
+    ctx.save(); ctx.translate(r.x, r.y); ctx.rotate(r.rot);
+    var n = r.kind === 'derelict' ? 9 : 10, R = r.r;
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) {
+      var a = i / n * 6.28;
+      var rr = R * (0.8 + 0.2 * Math.sin(a * 3 + r.seed) * Math.cos(a * 2 + r.seed * 0.7));
+      if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    if (r.flash > 0) ctx.filter = 'brightness(2)';
+    if (r.kind === 'derelict') {
+      var g = ctx.createLinearGradient(-R, -R, R, R);
+      g.addColorStop(0, '#6a7a92'); g.addColorStop(1, '#2a3446');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = '#9fb3c8'; ctx.lineWidth = 2; ctx.stroke();
+      // Hull plates and dead running lights
+      ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-R * 0.6, -R * 0.1); ctx.lineTo(R * 0.6, -R * 0.1); ctx.moveTo(-R * 0.2, R * 0.4); ctx.lineTo(R * 0.4, R * 0.35); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,190,120,0.8)';
+      ctx.beginPath(); ctx.arc(-R * 0.45, R * 0.15, 2.4, 0, 6.28); ctx.arc(R * 0.5, -R * 0.45, 2.4, 0, 6.28); ctx.fill();
+    } else {
+      var g2 = ctx.createRadialGradient(-R * 0.3, -R * 0.3, 2, 0, 0, R);
+      g2.addColorStop(0, '#8e8170'); g2.addColorStop(1, '#3b342c');
+      ctx.fillStyle = g2; ctx.fill();
+      ctx.strokeStyle = 'rgba(40,30,20,0.7)'; ctx.lineWidth = 1.5; ctx.stroke();
+      // Kestrite veins
+      ctx.strokeStyle = 'rgba(255,90,74,0.7)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-R * 0.3, -R * 0.1); ctx.lineTo(R * 0.1, R * 0.2); ctx.lineTo(R * 0.3, -R * 0.2); ctx.stroke();
+    }
+    ctx.filter = 'none';
+    ctx.restore();
+    if (r.kind === 'derelict') {
+      var pct = Math.max(0, r.hp / r.maxHp);
+      ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(r.x - 30, r.y - R - 10, 60, 4);
+      ctx.fillStyle = pct > 0.5 ? '#9bff6a' : pct > 0.25 ? '#ffd27a' : '#ff6b6b';
+      ctx.fillRect(r.x - 30, r.y - R - 10, 60 * pct, 4);
+    }
+  }
+
   function drawEnemy(e) {
+    if (e.type === 'turret') { drawTurret(e); return; }
     var img = IMG[e.type];
     var d = ENEMY[e.type];
     if (!img || !img.complete || !img.naturalWidth) {
@@ -910,7 +1155,7 @@
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
     // Planet (left)
-    ctx.fillStyle = '#c9ffb0'; ctx.fillText('PLANET HULL', 16, 24);
+    ctx.fillStyle = '#c9ffb0'; ctx.fillText('PLANET HEALTH', 16, 24);
     bar(16, 30, 220, 12, S.planet / S.planetMax, '#7bd64a', '#d8ff9b');
     // Ship (right)
     var mx = maxHull();
@@ -938,6 +1183,7 @@
     drawPlanet(t, false);
     if (S) {
       S.crystals.forEach(function (cr) { drawKestrite(cr, t); });
+      S.rocks.forEach(drawRock);
       S.enemies.forEach(drawEnemy);
       // Enemy bullets
       S.ebullets.forEach(function (b) {
@@ -998,6 +1244,7 @@
     return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
   }
   canvas.addEventListener('pointerdown', function (e) {
+    audioCtx();
     if (mode !== 'play') return;
     e.preventDefault();
     pointer.down = true;
@@ -1031,7 +1278,9 @@
   // ---------- Buttons ----------
   overlay.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
+    audioCtx();
     if (!t || t.disabled) return;
+    sfx.click();
     var act = t.getAttribute('data-act');
     if (act === 'start') { paused = false; newRun(); startWave(); }
     else if (act === 'endless') { paused = false; newRun(); S.endless = true; startWave(); }
@@ -1067,13 +1316,21 @@
     if (!toolbar) return;
     toolbar.innerHTML =
       '<button type="button" class="og-tool" data-tool="pause">Pause</button>' +
+      '<button type="button" class="og-tool" data-tool="sound">' + (sfxOn ? 'Sound: on' : 'Sound: off') + '</button>' +
       '<button type="button" class="og-tool" data-tool="full">Full screen</button>' +
       '<button type="button" class="og-tool" data-tool="help">How to play</button>';
     toolbar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-tool]');
       if (!b) return;
       var tool = b.getAttribute('data-tool');
-      if (tool === 'pause') togglePause();
+      audioCtx();
+      if (tool === 'sound') {
+        sfxOn = !sfxOn;
+        try { localStorage.setItem(SFX_KEY, sfxOn ? 'on' : 'off'); } catch (err) {}
+        b.textContent = sfxOn ? 'Sound: on' : 'Sound: off';
+        if (sfxOn) sfx.click();
+      }
+      else if (tool === 'pause') togglePause();
       else if (tool === 'help') { if (mode === 'play') { paused = true; } showHelp(); }
       else if (tool === 'full') {
         if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
