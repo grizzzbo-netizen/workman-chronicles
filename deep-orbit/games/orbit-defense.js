@@ -5,7 +5,7 @@
 
   var W = 960, H = 640;
   var SAVE_KEY = 'deep-orbit-defense-save';
-  var CAMPAIGN_WAVES = 20;
+  var CAMPAIGN_WAVES = 26;
   var SPRITE = {
     drone: 'games/sprites/enemy-drone.png',
     spitter: 'games/sprites/enemy-spitter.png',
@@ -192,21 +192,20 @@
   function hpMult() { return S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.15 : 1; }
   function countMult() { return S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.08 : 1; }
 
-  // Wave length grows with the wave number. A campaign of 20 waves lands near 30 minutes
-  // including the clear-out and the upgrade pick between waves.
-  function waveSpan(w) { return 42 + w * 2.6; }
+  // Waves are dense and quick. The campaign has 26 waves, so the full run still lands near 30 minutes.
+  function waveSpan(w) { return 32 + w * 2.0; }
 
   function buildWave(w) {
     var q = [];
     var c = countMult();
     var span = waveSpan(w);
-    var drones = Math.round((5 + w * 1.6) * c);
-    var spitters = w >= 3 ? Math.floor((w - 1) / 2 * c) : 0;
-    var raiders = w >= 6 ? Math.round((1 + Math.floor((w - 4) / 3)) * c) : 0;
-    var bombers = w >= 9 ? Math.round((1 + Math.floor((w - 7) / 3)) * c) : 0;
-    var turrets = w >= 7 ? 1 + Math.floor((w - 7) / 6) : 0;
-    var rocks = Math.round(2 + w * 0.7 * c);
-    var derelicts = w >= 4 ? 1 + Math.floor((w - 4) / 5) : 0;
+    var drones = Math.round((8 + w * 2.4) * c);
+    var spitters = w >= 2 ? Math.round((1 + w * 0.6) * c) : 0;
+    var raiders = w >= 4 ? Math.round((2 + Math.floor((w - 2) / 2) * 0.8) * c) : 0;
+    var bombers = w >= 6 ? Math.round((1 + Math.floor((w - 4) / 3)) * c) : 0;
+    var turrets = w >= 5 ? 1 + Math.floor((w - 5) / 5) : 0;
+    var rocks = Math.round((3 + w * 1.0) * c);
+    var derelicts = w >= 3 ? 1 + Math.floor((w - 3) / 4) : 0;
     var i;
     // Drones arrive in flights of three, spread across the first part of the wave
     for (i = 0; i < drones; i++) {
@@ -361,7 +360,7 @@
     for (var k = S.enemies.length - 1; k >= 0; k--) {
       var e = S.enemies[k];
       e.t += dt; e.flash = Math.max(0, e.flash - dt);
-      var sp2 = ENEMY[e.type].speed * (S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.04 : 1);
+      var sp2 = ENEMY[e.type].speed * 1.15 * (S.endless && S.wave > CAMPAIGN_WAVES ? 1 + (S.wave - CAMPAIGN_WAVES) * 0.04 : 1);
       if (e.type === 'drone') {
         e.y += sp2 * dt; e.x += Math.sin(e.t * 2.2 + e.ph) * 60 * dt;
       } else if (e.type === 'spitter') {
@@ -722,7 +721,7 @@
       '<li><b>Kestrite</b>: enemies drop red kestrite crystals. Fly over them, or let the magnet pull them in.</li>' +
       '<li><b>Between waves</b>: pick one upgrade for your ship. Each one changes how your warship looks.</li>' +
       '<li><b>Hangar</b>: when your ship falls, the kestrite you carried is banked. Spend it on permanent upgrades.</li>' +
-      '<li><b>Waves</b>: 20 waves with a boss every 5. Endless mode continues after you win, and enemies get harder.</li>' +
+      '<li><b>Waves</b>: 26 waves with a boss every 5. Endless mode continues after you win, and enemies get harder.</li>' +
       '<li><b>Keys</b>: P or Esc to pause.</li>' +
       '</ul>' +
       '<div class="og-row"><button class="og-btn" data-act="helpback">Back</button></div>' +
