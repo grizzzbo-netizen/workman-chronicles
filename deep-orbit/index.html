@@ -198,10 +198,13 @@
   </div>
   <section id="panel-games" hidden style="width:100%;max-width:1000px;margin-top:14px">
     <style>
+      .og-wrap { -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; }
+      .og-overlay .og-panel, .og-overlay .og-btn, .og-overlay .og-card, .og-overlay .og-up { -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+      .og-overlay .og-btn, .og-overlay .og-card, .og-tool { outline:none; }
       .og-wrap { position:relative; width:100%; aspect-ratio:960/640; background:#03060f; border:1px solid #2a4a6e; border-radius:14px; overflow:hidden; box-shadow:0 0 0 1px rgba(127,214,255,.15), 0 0 40px rgba(60,140,255,.18); }
       .og-wrap:fullscreen { border-radius:0; border:0; aspect-ratio:auto; width:100vw; height:100vh; }
       .og-wrap:fullscreen canvas { height:100%; width:100%; object-fit:contain; }
-      #og-canvas { display:block; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair; }
+      #og-canvas { display:block; width:100%; height:100%; touch-action:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; outline:none; cursor:crosshair; }
       .og-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(3,6,15,.72); padding:14px; overflow:auto; }
       .og-overlay[hidden] { display:none; }
       .og-panel { width:min(520px,100%); text-align:center; color:#eaf9ff; font-family:"Segoe UI",Arial,sans-serif; }
@@ -233,7 +236,7 @@
       .og-card-name { font-family:Audiowide,Orbitron,sans-serif; font-size:1rem; }
       .og-card-desc { font-size:.82rem; color:#b7d9f0; margin-top:6px; line-height:1.4; }
       .og-card-lvl { font-size:.72rem; color:#7fd6ff; margin-top:10px; letter-spacing:.1em; }
-      .og-toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+      .og-toolbar { -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
       .og-tool { font-family:Audiowide,Orbitron,sans-serif; font-size:.78rem; letter-spacing:.06em; padding:8px 14px; border-radius:999px; border:1px solid #3e6486; background:rgba(8,20,36,.9); color:#b7d9f0; cursor:pointer; }
       .og-tool:hover { border-color:#7fd6ff; color:#eaf9ff; }
       .og-input { font-family:"Segoe UI",Arial,sans-serif; font-size:.95rem; padding:8px 12px; border-radius:999px; border:1px solid #3e7aa6; background:#07142a; color:#eaf9ff; width:200px; }
