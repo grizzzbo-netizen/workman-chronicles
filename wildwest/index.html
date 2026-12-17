@@ -160,6 +160,11 @@
   .book-item { min-width:0; width:100%; }
   @media (max-width:520px) { .book-grid { grid-template-columns:minmax(0,1fr); gap:36px 0; } .book, .book-cap { max-width:220px; } }
   @media (max-width:520px) { .art-grid { grid-template-columns:minmax(0,1fr); } .game-box { max-width:100%; } }
+
+/* Games on iPhone/iPad: stop accidental selection, copy callout, tap highlight, and double-tap zoom */
+.game-box, .game-card { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+.game-box, .game-card canvas, .game-box, .game-card button { -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.game-box, .game-card canvas { touch-action:none; }
 </style>
 </head>
 <body>
