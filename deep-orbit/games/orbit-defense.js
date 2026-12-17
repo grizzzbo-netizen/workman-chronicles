@@ -14,6 +14,7 @@
     boss: 'games/sprites/enemy-boss.png'
   };
   var IMG = {};
+  var SHIP_IMG = [0, 1, 2, 3].map(function (i) { var im = new Image(); im.src = 'games/sprites/ship-stage' + i + '.png'; return im; });
   Object.keys(SPRITE).forEach(function (k) { var i = new Image(); i.src = SPRITE[k]; IMG[k] = i; });
 
   // Enemy types: hp, drawn height, collision radius, kestrite value, score, planet damage on contact
@@ -418,6 +419,7 @@
   // ---------- Wave clear and upgrade picks ----------
   function waveCleared() {
     var bonus = 10 + S.wave * 2;
+    S.bonus = bonus;
     S.run.kestrite += bonus;
     if (!S.endless && S.wave >= CAMPAIGN_WAVES && S.bossAlive === false) {
       save.campaignClear = true; writeSave();
@@ -472,7 +474,32 @@
     if (S.endless) save.best.endless = Math.max(save.best.endless, S.wave);
     else save.best.campaign = Math.max(save.best.campaign, S.wave);
     writeSave();
+    S.reason = reason;
     showOver(reason);
+  }
+
+  // ---------- Leaderboard (per browser, top 10 per board) ----------
+  var LB_NAME = 'deep-orbit-defense-name';
+  function lbKey(endless) { return 'deep-orbit-defense-lb-' + (endless ? 'endless' : 'campaign'); }
+  function lbLoad(endless) {
+    try { var a = JSON.parse(localStorage.getItem(lbKey(endless)) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function lbSave(endless, entry) {
+    var list = lbLoad(endless);
+    list.push(entry);
+    list.sort(function (a, b) { return b.score - a.score || b.wave - a.wave; });
+    list = list.slice(0, 10);
+    try { localStorage.setItem(lbKey(endless), JSON.stringify(list)); } catch (e) {}
+    return list;
+  }
+  function lbName() { try { return (localStorage.getItem(LB_NAME) || 'Pilot').slice(0, 16); } catch (e) { return 'Pilot'; } }
+  function lbBoardHtml(endless) {
+    var list = lbLoad(endless);
+    if (!list.length) return '<p class="og-small">No scores yet.</p>';
+    var rows = list.map(function (r, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.name) + '</td><td>' + r.wave + '</td><td>' + r.score + '</td><td>' + r.kills + '</td></tr>';
+    }).join('');
+    return '<table class="og-lb"><thead><tr><th>#</th><th>Pilot</th><th>Wave</th><th>Score</th><th>Kills</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
   // ---------- Overlay panels ----------
@@ -496,6 +523,7 @@
       '<button class="og-btn ghost" data-act="help">How to play</button>' +
       '</div>' +
       '<p class="og-small">Kestrite banked: <b>' + save.bank + '</b> &middot; Best wave: campaign ' + save.best.campaign + ', endless ' + save.best.endless + '</p>' +
+      '<h3 class="og-lb-h">Top pilots</h3>' + lbBoardHtml(false) +
       '</div>');
   }
 
@@ -564,19 +592,28 @@
       '<h2 class="og-title">The Reach is quiet</h2>' +
       '<p class="og-lead">The swarm is broken and the planet holds. The Ilvani are still out there, and the Reach still breathes.</p>' +
       '<p class="og-small">Score ' + S.run.score + ' &middot; Kills ' + S.run.kills + ' &middot; Kestrite this run ' + S.run.kestrite + ' (+' + bonus + ' bonus)</p>' +
+      scoreForm() +
       '<div class="og-row">' +
       '<button class="og-btn" data-act="endlessgo">Enter Endless Mode</button>' +
       '<button class="og-btn ghost" data-act="hangarEnd">Bank kestrite &amp; visit Hangar</button>' +
       '</div></div>');
   }
 
+  function scoreForm() {
+    if (S.scoreSaved) return '<p class="og-small">Score saved to the leaderboard.</p>';
+    return '<div class="og-row"><input id="og-name" class="og-input" maxlength="16" value="' + esc(lbName()) + '" aria-label="Pilot name">' +
+      '<button class="og-btn small" data-act="lbsave">Save score</button></div>';
+  }
+
   function showOver(reason) {
     setOverlay(
-      '<div class="og-panel">' +
+      '<div class="og-panel wide">' +
       '<div class="og-kicker">' + (S.endless ? 'ENDLESS' : 'CAMPAIGN') + '</div>' +
       '<h2 class="og-title">Wave ' + S.wave + '</h2>' +
       '<p class="og-lead">' + esc(reason) + '</p>' +
       '<p class="og-small">Score ' + S.run.score + ' &middot; Kills ' + S.run.kills + ' &middot; Kestrite banked from this run: <b>' + S.run.kestrite + '</b></p>' +
+      scoreForm() +
+      '<h3 class="og-lb-h">' + (S.endless ? 'Endless' : 'Campaign') + ' leaderboard</h3>' + lbBoardHtml(S.endless) +
       '<div class="og-row">' +
       '<button class="og-btn" data-act="hangarEnd">Visit Hangar</button>' +
       '<button class="og-btn ghost" data-act="retry">Try again</button>' +
@@ -596,6 +633,63 @@
   ];
 
   function drawShip(c, x, y, t, L) {
+    var stage = SHIP_IMG[Math.max(0, Math.min(3, L.tier))];
+    if (stage && stage.complete && stage.naturalWidth) {
+      drawShipSprite(c, x, y, t, L, stage);
+      return;
+    }
+    drawShipShapes(c, x, y, t, L);
+  }
+
+  function drawShipSprite(c, x, y, t, L, img) {
+    var h = 124, w = h * img.naturalWidth / img.naturalHeight;
+    c.save();
+    c.translate(x, y);
+    c.rotate((L.tilt || 0) * 0.5);
+    // Engine flames: the sprite's nozzles sit near the bottom of the hull
+    var eng = Math.min(4, L.engines);
+    for (var e = 0; e < eng; e++) {
+      var ex = (e - (eng - 1) / 2) * 16;
+      var flick = 0.85 + 0.15 * Math.sin(t * 40 + e * 2);
+      var len = (16 + eng * 4) * flick;
+      var g = c.createLinearGradient(0, 56, 0, 56 + len);
+      g.addColorStop(0, 'rgba(180,240,255,0.9)'); g.addColorStop(1, 'rgba(60,160,255,0)');
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(ex - 4, 56); c.lineTo(ex + 4, 56); c.lineTo(ex, 56 + len); c.closePath(); c.fill();
+    }
+    c.drawImage(img, -w / 2, -h / 2, w, h);
+    // Cannon muzzle glow for each barrel
+    var nb = Math.min(5, L.barrels);
+    for (var b = 0; b < nb; b++) {
+      var bx = (b - (nb - 1) / 2) * 9;
+      c.fillStyle = 'rgba(180,250,255,' + (0.6 + 0.3 * Math.sin(t * 9 + b)) + ')';
+      c.shadowColor = '#7fe6ff'; c.shadowBlur = 8;
+      c.beginPath(); c.arc(bx, -h / 2 + 22, 2.4, 0, 6.28); c.fill();
+    }
+    c.shadowBlur = 0;
+    c.restore();
+    shipOverlays(c, x, y, t, L);
+  }
+
+  function shipOverlays(c, x, y, t, L) {
+    if (L.shieldMax > 0 && L.shield > 0) {
+      var pct = Math.max(0, Math.min(1, L.shield / L.shieldMax));
+      c.save(); c.translate(x, y);
+      c.strokeStyle = 'rgba(120,220,255,' + (0.25 + 0.15 * Math.sin(t * 3) + 0.25 * pct) + ')';
+      c.lineWidth = 3; c.shadowColor = '#7fd6ff'; c.shadowBlur = 16;
+      c.beginPath(); c.arc(0, -4, 72, 0, 6.28 * pct); c.stroke();
+      c.restore();
+    }
+    for (var d = 0; d < L.drones; d++) {
+      var da = t * 1.5 + d * (6.28 / L.drones);
+      var dx = x + Math.cos(da) * 80, dy = y + Math.sin(da) * 26;
+      c.fillStyle = '#c9d6e6'; c.shadowColor = '#7fd6ff'; c.shadowBlur = 8;
+      c.beginPath(); c.moveTo(dx, dy - 6); c.lineTo(dx + 5, dy + 4); c.lineTo(dx - 5, dy + 4); c.closePath(); c.fill();
+      c.shadowBlur = 0;
+    }
+  }
+
+  function drawShipShapes(c, x, y, t, L) {
     var tier = TIER[Math.min(3, L.tier)];
     var wingExt = 6 * L.tier;
     c.save();
@@ -941,7 +1035,7 @@
     var act = t.getAttribute('data-act');
     if (act === 'start') { paused = false; newRun(); startWave(); }
     else if (act === 'endless') { paused = false; newRun(); S.endless = true; startWave(); }
-    else if (act === 'endlessgo') { paused = false; S.endless = true; mode = 'pick'; startWave(); }
+    else if (act === 'endlessgo') { paused = false; S.endless = true; S.scoreSaved = false; mode = 'pick'; startWave(); }
     else if (act === 'retry') { paused = false; newRun(); startWave(); }
     else if (act === 'hangar') { showHangar(); }
     else if (act === 'hangarEnd') { bankRun(); showHangar(); }
@@ -956,6 +1050,16 @@
       if (lvl < h.max && save.bank >= cost) { save.bank -= cost; save.hangar[id] = lvl + 1; writeSave(); showHangar(); }
     }
     else if (act === 'card') { applyCard(t.getAttribute('data-id')); }
+    else if (act === 'lbsave') {
+      var inp = document.getElementById('og-name');
+      var nm = ((inp && inp.value) || 'Pilot').trim().slice(0, 16) || 'Pilot';
+      try { localStorage.setItem(LB_NAME, nm); } catch (err) {}
+      var entry = { name: nm, score: S.run.score, wave: S.wave, kills: S.run.kills, date: new Date().toISOString().slice(0, 10) };
+      lbSave(S.endless, entry);
+      S.scoreSaved = true;
+      if (mode === 'over') showOver(S.reason);
+      else if (mode === 'victory') showVictory(S.bonus || 0);
+    }
   });
 
   // Toolbar
