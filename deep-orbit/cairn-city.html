@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Cairn City | Deep Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Audiowide&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background:#03060f;
+    color:#eef4fb; font-family:"Crimson Pro", Georgia, serif; font-size:1.2rem; line-height:1.75;
+  }
+  nav.bar { position:sticky; top:0; z-index:5; display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+    padding:12px 16px; background:rgba(4,10,24,.92); border-bottom:1px solid rgba(110,210,255,.25); }
+  nav.bar a { font-family:Audiowide, Orbitron, sans-serif; font-size:.8rem; letter-spacing:.08em; text-decoration:none;
+    color:#9fe7ff; border:1px solid rgba(120,220,255,.55); border-radius:999px; padding:6px 14px; }
+  /* Background photo on a fixed layer: iOS and many phone browsers ignore background-attachment:fixed */
+  body::after { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; background:url("images/ember-reach-reading-bg-light-moon-far.jpg") center center / cover no-repeat; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(3,6,15,.5) 0%, rgba(3,6,15,.62) 50%, rgba(3,6,15,.75) 100%); }
+  main { position:relative; max-width:680px; margin:0 auto; padding:40px 22px 80px; }
+  .book-title { font-family:Audiowide, Orbitron, sans-serif; font-weight:400; font-size:clamp(2rem,7vw,3.4rem);
+    text-align:center; color:#eaf9ff; letter-spacing:.05em; margin:24px 0 6px;
+    text-shadow:0 0 12px rgba(90,200,255,.6); }
+  .book-sub { text-align:center; font-family:Orbitron, sans-serif; font-weight:500; font-size:1rem; letter-spacing:.3em;
+    color:#7fd6ff; text-transform:uppercase; margin:0 0 36px; }
+  .toc { border:1px solid rgba(110,210,255,.35); border-radius:12px; padding:18px 24px; margin:0 0 40px;
+    background:rgba(10,24,48,.6); }
+  .toc h2 { font-family:Orbitron, sans-serif; font-size:.85rem; letter-spacing:.25em; color:#9fe7ff; margin:0 0 10px; }
+  .toc ol { margin:0; padding-left:1.2em; }
+  .toc a { color:#cfe6f7; text-decoration:none; }
+  .toc a:hover { color:#fff; text-decoration:underline; }
+  h3.chapter { font-family:Orbitron, sans-serif; font-weight:800; font-size:1.05rem; letter-spacing:.14em; text-transform:uppercase;
+    color:#9fe7ff; text-align:center; margin:64px 0 28px; scroll-margin-top:70px; }
+  p { margin:0 0 1.05em; text-indent:1.4em; }
+  h3.chapter + p, hr.scene + p { text-indent:0; }
+  em { color:#dff3ff; }
+  hr.scene { border:0; text-align:center; margin:36px 0; height:auto; }
+  hr.scene::before { content:"\2022   \2022   \2022"; color:#7fd6ff; letter-spacing:.3em; }
+  .bm-btn { position:fixed; right:18px; bottom:18px; z-index:50; font-family:Audiowide, Orbitron, sans-serif; font-size:.8rem; letter-spacing:.06em; color:#eaf9ff; background:rgba(8,20,40,.92); border:1px solid #7fd6ff; border-radius:999px; padding:9px 16px; cursor:pointer; box-shadow:0 0 14px rgba(80,200,255,.3); }
+  .bm-btn:hover { border-color:#bff0ff; }
+  .bm-resume { display:none; margin:0 auto 26px; font-family:Audiowide, Orbitron, sans-serif; font-size:.78rem; letter-spacing:.06em; color:#9fe7ff; background:rgba(8,20,40,.85); border:1px solid rgba(120,220,255,.6); border-radius:999px; padding:9px 18px; cursor:pointer; }
+  .bm-toast { position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:60; background:rgba(8,20,40,.95); color:#eaf9ff; border:1px solid #7fd6ff; padding:9px 16px; border-radius:10px; font-family:Audiowide, Orbitron, sans-serif; font-size:.8rem; transition:opacity .4s; }
+  .bm-toast.bm-hide { opacity:0; }
+  @media (max-width:600px) { .bm-btn { right:10px; bottom:10px; font-size:.72rem; } }
+  .end { text-align:center; margin-top:48px; font-style:italic; color:#9fb9d0; }
+  h4.sub { font-family:Audiowide, Orbitron, sans-serif; font-weight:400; font-size:.95rem; letter-spacing:.08em; color:#9fe7ff; margin:28px 0 8px; }
+  dl.glossary { margin:8px 0 0; font-size:1rem; line-height:1.5; }
+  dl.glossary dt { font-weight:600; color:#9fe7ff; margin-top:12px; }
+  dl.glossary dd { margin:2px 0 0 0; color:#dfeaf5; }
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#010d48">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stories &amp; Games">
+<link rel="apple-touch-icon" href="../images/icon-192.png">
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script>
+</head>
+<body>
+  <nav class="bar">
+    <a href="index.html">&larr; Deep Orbit</a>
+    <a href="../index.html">Workman Family</a>
+  </nav>
+  <main>
+<h1 class="book-title">The Last Light of Cairn City</h1>
+<h2 class="book-sub">An Adult Horror Story</h2>
+    <nav class="toc" aria-label="Chapters"><h2>CHAPTERS</h2><ol><li><a href="#ch1">Chapter One: The Sky Came Down</a></li><li><a href="#ch2">Chapter Two: The Tank That Would Not Die</a></li><li><a href="#ch3">Chapter Three: The Hollowed</a></li><li><a href="#ch4">Chapter Four: The Song Beneath the Noise</a></li><li><a href="#ch5">Chapter Five: The Market</a></li><li><a href="#ch6">Chapter Six: The Last Shot</a></li><li><a href="#ch7">Chapter Seven: What We Carry</a></li><li><a href="#glossary">Glossary</a></li></ol></nav>
+<p id="p-1">﻿________________</p>
+<h3 id="ch1" class="chapter">Chapter One: The Sky Came Down</h3>
+<p id="p-2">The first thing Brayden heard was the singing.</p>
+<p id="p-3">Brayden Workman was forty-three years old. He had been a tank commander for nineteen years. He had buried friends, broken bones, and kept more lies than he could count. None of them had prepared him for the sound.</p>
+<p id="p-4">It came through the roof of the tank, through the metal, through his teeth. It was not one voice. It was hundreds of voices pressed together into a sound that hurt his brain.</p>
+<p id="p-5">“Earth,” it said. “Earth is ours now.”</p>
+<p id="p-6">Eli laughed once. It was the only way he could keep from screaming.</p>
+<p id="p-7">“Are you all right?” he asked.</p>
+<p id="p-8">Brayden did not answer. He was watching the black ships above the city.</p>
+<p id="p-9">They hung over Cairn City like pieces of broken glass. Some were long and thin. Others looked like claws with wings. Blue light shone down from them in narrow beams. Where the beams touched the ground, buildings began to burn.</p>
+<p id="p-10">The tank around them was an M1 Abrams. Eli Riven was Brayden’s driver and oldest friend. They called the tank Mule because it kept going even when it should have stopped. Now Mule was bleeding smoke. Holes covered its side armor. One hole was as wide as Eli’s hand. Another was near the tracks, and sparks jumped out of it whenever the engine shook.</p>
+<h4 class="sub">Inside Mule</h4>
+<p id="p-11">“Still alive?” Brayden asked.</p>
+<p id="p-12">“Still alive,” Eli said.</p>
+<p id="p-13">Below them, the city was dying. Streets were full of smoke. Cars burned without drivers. A bridge collapsed into the river with a sound like thunder. People ran in every direction, but the alien ships were already closing around them.</p>
+<p id="p-14">Brayden looked through the tank’s sight. There were creatures on the street below. They were tall and thin, with too many joints in their legs. Their skin was pale and wet. Some had no faces. Others had faces that kept changing, as if they were trying to remember which one to wear.</p>
+<p id="p-15">“Contact,” Brayden said.</p>
+<p id="p-16">Eli picked up his arc pistol. It was a small black weapon that fired blue bolts of light. He had used it to cut through metal doors and to defend himself from Hollowed people. Now he used it to defend himself from things that were not human at all.</p>
+<p id="p-17">The first creature ran toward Mule. It moved like a spider that had learned to hate people. Brayden fired the tank’s machine gun. The street erupted. One creature folded over. Another climbed the side of the tank.</p>
+<p id="p-18">Eli shot it in the face. The blue bolt flashed, and the creature opened its body along the back.</p>
+<p id="p-19">Inside was not blood. It was a white network that moved like roots. It twisted and shrank under the sun. Eli stumbled back, his mouth dry.</p>
+<p id="p-20">“That’s not blood?” he whispered.</p>
+<p id="p-21">“No,” Brayden said. “Run.”</p>
+<p id="p-22">They ran. Mule rolled forward through the smoke while Brayden turned the turret and fired the main cannon. The sound shook the tank until Eli’s fillings ached. A building collapsed behind them. Another caught fire.</p>
+<p id="p-23">Then a soldier appeared beside the road.</p>
+<p id="p-24">He was Sergeant Hale from their unit. Brayden knew his face. He had shared water with him only two days before. Now the soldier was on his knees, holding his side. Something was wrong with his arm. It hung in pieces.</p>
+<p id="p-25">Eli saw it and looked away.</p>
+<p id="p-26">Brayden saw it too. He did not look away.</p>
+<p id="p-27">The soldier tried to stand. His body shook. Then his eyes turned white.</p>
+<p id="p-28">“Brayden,” Hale said.</p>
+<p id="p-29">It was not his voice. It was the voice of the Choir.</p>
+<p id="p-30">The soldier ran toward Mule. His steps were too fast. His head moved too far to one side. Brayden fired. The soldier fell.</p>
+<p id="p-31">For a moment, nothing happened. Then his chest opened under the blast.</p>
+<p id="p-32">Eli wanted to be sick. Brayden wanted to stop the world from moving. Instead, he kept his eyes on the street and told Eli to reload.</p>
+<p id="p-33">“We have to reach Relay 9,” Brayden said.</p>
+<p id="p-34">“What’s at Relay 9?”</p>
+<p id="p-35">“The city’s emergency transmitter. My unit was ordered to reach it when the invasion began. If we can send the warning, maybe the other cities can close their gates.”</p>
+<p id="p-36">“Maybe,” Eli said.</p>
+<p id="p-37">“Yes. Maybe,” Brayden said.</p>
+<p id="p-38">Brayden looked at the black ships. The largest one was directly above them. A blue beam touched the road in front of Mule.</p>
+<p id="p-39">The road began to glow.</p>
+<p id="p-40">Then the singing got louder.</p>
+<h3 id="ch2" class="chapter">Chapter Two: The Tank That Would Not Die</h3>
+<p id="p-41">Eli started the engine.</p>
+<p id="p-42">Mule shuddered. The tracks crushed broken glass and hot metal. Brayden sat in the turret with the machine gun ready. Eli drove with one hand on the steering controls and the other on the arc pistol.</p>
+<p id="p-43">“Left!” Brayden shouted.</p>
+<p id="p-44">A crawler was climbing the tank. It had found a hole in the armor and was pushing its body inside.</p>
+<h4 class="sub">The Veyr Crawlers</h4>
+<p id="p-45">Brayden fired.</p>
+<p id="p-46">The crawler fell onto the tracks. Its legs kept moving for a second after the rest of it stopped. Eli could not look away. The white network inside the creature was still moving.</p>
+<p id="p-47">“Don’t think about it,” Brayden said.</p>
+<p id="p-48">“I’m not thinking about it.”</p>
+<p id="p-49">“You’re thinking about it very hard.”</p>
+<p id="p-50">They drove faster. The city opened around them in pieces. A bus lay on its side. A tree grew through the roof of a house. Far away, a church bell rang until the sound was cut off by a beam of blue light.</p>
+<p id="p-51">Eli’s pistol clicked. He had fired too many times.</p>
+<p id="p-52">“I need a new charge,” Eli said.</p>
+<p id="p-53">“Save it,” Brayden said.</p>
+<p id="p-54">“I can’t save it,” Eli said.</p>
+<p id="p-55">“Then save your life,” Brayden said.</p>
+<p id="p-56">A blue bolt struck the tank beside Eli’s head. The impact threw him against the seat. His ear rang. His clothes smelled like burnt hair.</p>
+<p id="p-57">Brayden did not look at him. He was watching a new shape in the smoke.</p>
+<p id="p-58">It was a man in a gray uniform. He was walking toward them with his arms open.</p>
+<p id="p-59">Eli knew him. His name was Owen. He had been on Mule’s crew.</p>
+<p id="p-60">“Owen?” Brayden asked.</p>
+<p id="p-61">The man smiled.</p>
+<p id="p-62">His mouth kept smiling after the rest of his face stopped moving.</p>
+<p id="p-63">Brayden fired the machine gun. Owen fell. But before he fell, he opened his arms wide, as if he were hugging them both.</p>
+<p id="p-64">Eli’s hands shook on the steering controls.</p>
+<p id="p-65">“He was my friend,” Eli said.</p>
+<p id="p-66">Brayden looked at Owen.</p>
+<p id="p-67">“I know.”</p>
+<p id="p-68">“He used to give me the last piece of bread.”</p>
+<p id="p-69">Brayden’s eyes were wet. He hated that they were wet.</p>
+<p id="p-70">“And now he’s doing this.”</p>
+<p id="p-71">“Keep driving,” Brayden said.</p>
+<p id="p-72">They reached a square where the road split. One path led to Relay 9. The other led into the old market. A group of people was trapped near the market. Brayden saw them through the smoke: adults, children, a man holding a baby.</p>
+<p id="p-73">“Market,” Brayden said.</p>
+<p id="p-74">Eli looked at the road to Relay 9. It was clear.</p>
+<p id="p-75">“We can’t stop,” Eli said.</p>
+<p id="p-76">“We can’t leave them,” Brayden said.</p>
+<p id="p-77">Brayden had made that choice before he made the turn. He had seen the market on the map. He had driven past it a hundred times. He knew the narrow streets, the broken fountain, the alley behind the bakery.</p>
+<p id="p-78">He also knew what would happen if he turned away.</p>
+<p id="p-79">He would live. Perhaps Eli would live. Perhaps Nia would live. They would reach Relay 9 and send the warning. Other cities would hear it. Other people would be safe.</p>
+<p id="p-80">But the people in the market would not.</p>
+<p id="p-81">Brayden thought of the man holding the baby. He thought of the woman with the bags. He thought of the old man sitting against a wall because he could not run anymore.</p>
+<p id="p-82">He did not want to be a hero. He had been called that before. It had never made the dead any less dead. He just wanted to do the next thing that needed doing.</p>
+<p id="p-83">The next thing was the market.</p>
+<p id="p-84">A shell from another tank in the fighting struck the square behind Mule. The blast threw dust over the road. For a second, Brayden could not see the people he was trying to save.</p>
+<p id="p-85">Then the dust cleared.</p>
+<p id="p-86">The old man was still there. So was the baby. So was the woman with the bags.</p>
+<p id="p-87">“Market,” Brayden said again. This time his voice was calm.</p>
+<p id="p-88">Mule rolled toward the market. The tank’s cannon fired once. The blast threw dust into the air. The aliens above the square shouted in a sound Eli could not understand.</p>
+<p id="p-89">Then the tank’s engine made a new noise.</p>
+<p id="p-90">A deep knock.</p>
+<p id="p-91">Once.</p>
+<p id="p-92">Twice.</p>
+<p id="p-93">“Track’s damaged,” Eli said.</p>
+<p id="p-94">Brayden looked at the left side. A crawler was hanging from the armor, pulling at the metal with its hands.</p>
+<p id="p-95">“Shoot it,” Brayden said.</p>
+<p id="p-96">Eli fired his pistol. The blue bolt hit the creature, but it did not fall. It opened its body around the bolt of light. The light went inside it and came out the other side.</p>
+<p id="p-97">Brayden fired the cannon at point-blank range.</p>
+<p id="p-98">The crawler was gone.</p>
+<p id="p-99">So was part of the tank’s side.</p>
+<h3 id="ch3" class="chapter">Chapter Three: The Hollowed</h3>
+<p id="p-100">The market was on fire.</p>
+<p id="p-101">People ran between the stalls. Some carried bags. Some carried nothing. A woman stood in the middle of the street with her arms raised. She was not running. She was walking toward the blue light above her.</p>
+<p id="p-102">Nia saw her first.</p>
+<p id="p-103">Nia was a radio operator from the city emergency office. She had dark hair and a cut over one eye. She was hiding behind an overturned cart when Mule arrived.</p>
+<p id="p-104">“Get in,” Brayden said.</p>
+<p id="p-105">Nia did not move.</p>
+<p id="p-106">“Get in!” Brayden shouted.</p>
+<p id="p-107">The woman with her arms raised turned her head.</p>
+<p id="p-108">Her eyes were white.</p>
+<p id="p-109">“Eli,” she said.</p>
+<p id="p-110">Eli froze.</p>
+<p id="p-111">It was his mother’s voice.</p>
+<p id="p-112">His mother had been dead for six years.</p>
+<p id="p-113">“Mom?” Eli whispered.</p>
+<p id="p-114">The woman smiled.</p>
+<p id="p-115">Brayden fired the machine gun. The woman fell.</p>
+<p id="p-116">Eli turned away. He did not want to see what happened next. He heard the shot, and he heard the woman hit the ground, and he heard something wet inside the sound.</p>
+<p id="p-117">Nia pulled him back.</p>
+<p id="p-118">“Don’t,” she said. “Don’t look at it.”</p>
+<p id="p-119">“What is it?” Eli asked.</p>
+<p id="p-120">“Hollowed,” Nia said.</p>
+<p id="p-121">Nia explained quickly. The invasion had started with silver seeds. They had fallen from the sky like snow. People had picked them up because they were beautiful. Then they had heard voices.</p>
+<p id="p-122">“The voices told them what to do,” Nia said. “First small things. Then big things. Then they stopped being people.”</p>
+<p id="p-123">“What happened to them?” Brayden asked.</p>
+<p id="p-124">“They became Hollowed. They lost their memory and their feelings. Sometimes they lost their names.”</p>
+<p id="p-125">“Names are important,” Nia said. “The Choir uses them to find you. If you can remember your name, you can fight it.”</p>
+<p id="p-126">Eli thought of Owen. He thought of the woman in the road.</p>
+<p id="p-127">“Can they be saved?”</p>
+<p id="p-128">Nia looked at the burning market.</p>
+<p id="p-129">“I don’t know.”</p>
+<p id="p-130">A crawler moved behind the cart. Nia saw it before Brayden did. She shouted, and Brayden turned the turret.</p>
+<h4 class="sub">The Veyr Crawlers</h4>
+<p id="p-131">The cannon fired.</p>
+<p id="p-132">The crawler broke apart. Its body struck the cart with a wet sound. Nia covered her mouth.</p>
+<p id="p-133">“Are you all right?” Brayden asked.</p>
+<p id="p-134">“Yes,” Nia said.</p>
+<p id="p-135">“You’re not,” Brayden said.</p>
+<p id="p-136">“I’m here,” Nia said.</p>
+<p id="p-137">Brayden looked at her. She was in her late twenties. She had a radio pack on her back, a silver key in her hand, and a small arc pistol clipped to her belt.</p>
+<p id="p-138">“What’s the key?”</p>
+<p id="p-139">“Relay 9 needs it. It’s the old signal key. Without it, we can’t send the Dawn Code.”</p>
+<p id="p-140">“What’s the Dawn Code?”</p>
+<p id="p-141">“A message that breaks the Choir’s hold. It might free some of the Hollowed, if they haven’t been gone too long.”</p>
+<p id="p-142">Nia touched the key. Her fingers stopped.</p>
+<p id="p-143">The singing came into her mind.</p>
+<p id="p-144">For one instant, her face changed. Her eyes filled with tears. Then she looked up.</p>
+<p id="p-145">“I can hear it,” she said.</p>
+<p id="p-146">“Hear what?”</p>
+<p id="p-147">“It’s in the radio. It’s in the walls. It’s in my head.”</p>
+<p id="p-148">Brayden put his hand on her shoulder.</p>
+<p id="p-149">“Then we’d better be quick,” Brayden said.</p>
+<p id="p-150">They climbed into Mule. Nia sat between Brayden and Eli. The tank moved again, but slowly. The damaged track made a sound like a heartbeat that had forgotten how to beat.</p>
+<p id="p-151">Behind them, the market burned.</p>
+<p id="p-152">Ahead, the black ships moved closer.</p>
+<h3 id="ch4" class="chapter">Chapter Four: The Song Beneath the Noise</h3>
+<p id="p-153">They stopped at an overpass because Mule could go no farther.</p>
+<p id="p-154">The left track was torn. Eli opened the engine hatch and looked inside. A piece of metal had broken loose. He could fix it, but he needed time.</p>
+<p id="p-155">“How long?” Brayden asked.</p>
+<p id="p-156">“Twenty minutes. Maybe less,” Eli said.</p>
+<p id="p-157">Nia sat against the wall with the signal key in her lap. Her hands were shaking.</p>
+<p id="p-158">Brayden opened his first-aid kit. Eli had a wound under his ribs. It was not deep, but it was bad. Brayden cleaned it and wrapped it tight.</p>
+<p id="p-159">“You’re bleeding,” Eli said.</p>
+<p id="p-160">“So are you,” Brayden said.</p>
+<p id="p-161">“Mine’s just mine,” Eli said.</p>
+<p id="p-162">Brayden laughed. It was a short, ugly sound. Then he stopped.</p>
+<p id="p-163">Nia looked at the sky.</p>
+<p id="p-164">“The Choir is getting stronger,” she said.</p>
+<p id="p-165">“Why?” Brayden asked.</p>
+<p id="p-166">Nia told them what she had learned from the emergency radio. The aliens called themselves the Veyr. Their world had been dying for a long time. Their ships were failing. Their bodies were failing. They needed something to keep them alive.</p>
+<p id="p-167">Nia had seen pictures from the emergency files. The Veyr home world had been a white planet with dark oceans. The last images showed cities under glass domes. The aliens inside had been old. Their bodies had been thin and transparent. Many could not walk without support.</p>
+<p id="p-168">“They weren’t always monsters,” Nia said. “They were refugees. They fled their own world. They came here because they thought we would help them.”</p>
+<p id="p-169">“Did we?” Brayden asked.</p>
+<p id="p-170">“Some did,” Brayden said.</p>
+<p id="p-171">Brayden looked at the black ships. He thought of the white network inside the crawlers. He thought of the way the creatures moved together, as if one body had many hands.</p>
+<p id="p-172">“The Choir isn’t just a weapon,” Nia continued. “It’s how they keep each other alive. When one mind dies, another takes its place. When one body fails, the Choir builds another. They don’t see death the way we do.”</p>
+<p id="p-173">“That doesn’t make what they’re doing right,” Eli said.</p>
+<p id="p-174">“No,” Nia said. “It only makes it worse. They think they’re saving their world by emptying ours.”</p>
+<p id="p-175">Brayden turned away from the window. He did not want to think about refugees. He wanted to think about Hale, the soldier who had shared water with him, and Owen, who had been on Mule’s crew. He wanted to think about his mother and the woman in the market who had called Eli “Mom.”</p>
+<p id="p-176">But Nia was still speaking.</p>
+<p id="p-177">“The Veyr don’t want to kill us,” she said. “They want to keep us. They want our memories because memories are the strongest part of a mind. If they can take enough of them, they can build a world inside our heads.”</p>
+<p id="p-178">Eli looked at the singing in the radio.</p>
+<p id="p-179">“So that’s why they use voices,” he said. “They’re not just talking to us. They’re taking pieces of us.”</p>
+<p id="p-180">Nia nodded.</p>
+<p id="p-181">“Yes.”</p>
+<p id="p-182">Brayden opened his mouth to say something, but no words came. The city outside was full of people who had been taken apart in that way. Their bodies were still here. Their names were not.</p>
+<p id="p-183">“Can the Choir be broken?” he asked.</p>
+<p id="p-184">“The Dawn Code might do it,” Nia said. “But we have to reach Relay 9.”</p>
+<p id="p-185">“Then that’s what we’re doing,” Brayden said.</p>
+<p id="p-186">Outside, another ship descended. Its shadow covered the road.</p>
+<p id="p-187">Brayden thought of the white network inside the crawlers.</p>
+<p id="p-188">“They’re harvesting us,” he said.</p>
+<p id="p-189">Eli looked at the black ships.</p>
+<p id="p-190">“So they’re not just invading,” Eli said.</p>
+<p id="p-191">“No,” Nia said. “They’re starving.”</p>
+<p id="p-192">Brayden did not like it. It made the invasion harder to hate.</p>
+<p id="p-193">Then the largest ship spoke.</p>
+<p id="p-194">His mother’s voice came from the speakers.</p>
+<p id="p-195">“Brayden,” it said. “My boy. Come here.”</p>
+<p id="p-196">Brayden went still.</p>
+<p id="p-197">His mother had died in a hospital room with the windows closed. He had held her hand. He had promised her he would come home.</p>
+<p id="p-198">The voice continued.</p>
+<p id="p-199">“I can bring you back. Give me the key. Give me the tank. I will give you your family.”</p>
+<p id="p-200">Brayden’s hands began to shake.</p>
+<p id="p-201">Eli saw it. He put his hand on Brayden’s shoulder.</p>
+<p id="p-202">“Don’t listen,” Eli said.</p>
+<p id="p-203">“It sounds like her,” Brayden said.</p>
+<p id="p-204">“That’s how it works,” Eli said.</p>
+<p id="p-205">“How does that work?” Brayden asked.</p>
+<p id="p-206">“The Choir,” Eli said. “It uses what you love.”</p>
+<p id="p-207">Nia looked at Brayden.</p>
+<p id="p-208">“Your mother is Hollowed,” she said. “I saw her near the market. She was walking toward the ships.”</p>
+<p id="p-209">Brayden closed his eyes.</p>
+<p id="p-210">When he opened them, he was still himself.</p>
+<p id="p-211">“Eli,” Brayden said. “Help me fix the track.”</p>
+<p id="p-212">“I’ve got it,” Eli said.</p>
+<p id="p-213">They worked. Eli replaced the broken metal. Brayden held the light. Nia watched the sky.</p>
+<p id="p-214">For a few minutes, there was only metal and sweat and the sound of the city burning.</p>
+<p id="p-215">Then the singing returned.</p>
+<p id="p-216">This time it was coming from Nia’s radio.</p>
+<p id="p-217">“Brayden,” the voice said. “Eli. Nia. You should come home with us.”</p>
+<p id="p-218">All three of them looked at the radio.</p>
+<p id="p-219">Nia picked it up. She turned the volume down.</p>
+<p id="p-220">“It’s still here,” she said.</p>
+<p id="p-221">“Can you turn it off?” Brayden asked.</p>
+<p id="p-222">“Not yet,” Nia said.</p>
+<p id="p-223">Outside, something moved across the street.</p>
+<p id="p-224">It was Brayden’s mother.</p>
+<p id="p-225">She was standing beside Mule. She was wearing the coat he remembered. She was holding out her hand.</p>
+<h4 class="sub">The Hollowed</h4>
+<p id="p-226">Brayden looked at her.</p>
+<p id="p-227">“Mom?” he said.</p>
+<p id="p-228">He raised the machine gun.</p>
+<p id="p-229">Nia grabbed his arm.</p>
+<p id="p-230">“If you shoot her, you lose her twice,” she said.</p>
+<p id="p-231">Brayden looked at the woman.</p>
+<p id="p-232">She smiled.</p>
+<p id="p-233">He fired.</p>
+<h3 id="ch5" class="chapter">Chapter Five: The Market</h3>
+<p id="p-234">The shot broke the silence.</p>
+<p id="p-235">Brayden’s mother fell beside the tank. Eli ran to her. He cried out her name, but the woman did not answer.</p>
+<p id="p-236">Nia pulled him back.</p>
+<p id="p-237">“We don’t have time,” she said.</p>
+<p id="p-238">Brayden looked at his mother’s body. Blood spread across the concrete. It was red at first. Then it began to darken.</p>
+<p id="p-239">“She knew me,” Brayden said.</p>
+<p id="p-240">“No,” Nia said. “The Choir knew you. It used what you loved.”</p>
+<p id="p-241">Brayden did not argue. Nia closed her hand around the signal key.</p>
+<p id="p-242">“Relay 9,” Brayden said. “Now.”</p>
+<p id="p-243">Mule started. The damaged track made a grinding sound, but the tank moved.</p>
+<p id="p-244">They drove through the market. The fire was everywhere. People ran toward them, then away. Some were Hollowed. Some were alive. It was impossible to tell.</p>
+<p id="p-245">Brayden fired the cannon at a group of crawlers. The blast threw them into the air. Eli fired his pistol at another. Nia watched the radio.</p>
+<p id="p-246">“Relay 9 is close,” she said.</p>
+<p id="p-247">“How close?” Brayden asked.</p>
+<p id="p-248">“Two blocks,” Nia said.</p>
+<p id="p-249">A blue beam struck the road ahead of them. The concrete split open. Mule jumped over the crack.</p>
+<p id="p-250">Then the tank stopped.</p>
+<p id="p-251">A crawler was wrapped around the front of Mule. It had seized the tracks with its hands. More crawlers were climbing the sides.</p>
+<h4 class="sub">Mule Under Attack</h4>
+<p id="p-252">Brayden opened the hatch.</p>
+<p id="p-253">“Get out,” he said to Eli and Nia.</p>
+<p id="p-254">Eli shook his head.</p>
+<p id="p-255">“We’re not leaving you,” Eli said.</p>
+<p id="p-256">“You’ll both die,” Brayden said.</p>
+<p id="p-257">“Then we’ll die together,” Eli said.</p>
+<p id="p-258">Brayden looked at them. He loved them more than he could say. He loved them enough to be afraid.</p>
+<p id="p-259">A crawler attacked him. It hit his shoulder and threw him against the hatch. Brayden fell. The crawler’s white network touched his face.</p>
+<p id="p-260">For a moment, Brayden saw his mother’s face.</p>
+<p id="p-261">Then he bit down on his tongue and screamed.</p>
+<p id="p-262">The pain did not free him. It only broke the voice for a second.</p>
+<p id="p-263">Brayden rolled away. He fired his pistol into the crawler’s face. The creature opened. White roots spilled across the ground.</p>
+<p id="p-264">Eli fired too. Nia fired too.</p>
+<p id="p-265">The crawlers broke apart. Mule’s engine roared. The tank moved forward, dragging the damaged track behind it.</p>
+<p id="p-266">They reached Relay 9.</p>
+<p id="p-267">The building was a tall concrete tower with a dish on top. Blue light covered it. People were running inside. Some were running out.</p>
+<p id="p-268">Brayden drove Mule toward the relay doors.</p>
+<p id="p-269">The tank crashed into the wall.</p>
+<p id="p-270">For a second, everyone was silent.</p>
+<p id="p-271">Then the wall began to come down. Brayden kept the engine running, holding the broken doors open with the tank.</p>
+<h3 id="ch6" class="chapter">Chapter Six: The Last Shot</h3>
+<p id="p-272">Eli and Nia ran for the transmitter room.</p>
+<p id="p-273">Brayden stayed with Mule. He kept the tank against the broken doors, engine roaring, while Eli and Nia disappeared inside.</p>
+<p id="p-274">“Go!” Brayden shouted.</p>
+<p id="p-275">“No!” Eli shouted back.</p>
+<p id="p-276">Brayden fired at the crawlers closing in on them. “Go! I’ll hold the door!”</p>
+<p id="p-277">Eli looked at the tank. He looked at his friend.</p>
+<p id="p-278">“Brayden!” Eli shouted.</p>
+<p id="p-279">“Go!” Brayden said.</p>
+<p id="p-280">Eli ran.</p>
+<p id="p-281">Brayden turned Mule’s turret toward the largest ship. The cannon fired. The shell struck the ship’s lower hull.</p>
+<p id="p-282">Nothing happened.</p>
+<p id="p-283">The shell disappeared into the blue light.</p>
+<p id="p-284">The ship laughed.</p>
+<p id="p-285">It used Brayden’s mother’s voice.</p>
+<p id="p-286">“You are too late, Brayden.”</p>
+<p id="p-287">Brayden’s hands shook. He loaded another shell.</p>
+<p id="p-288">“Not yet,” Brayden said.</p>
+<p id="p-289">Inside the transmitter room, Nia fitted the signal key into the console. Eli stood beside her. The room was full of smoke. A crawler had followed them inside. It moved along the ceiling.</p>
+<p id="p-290">Relay 9 — The Dawn Code</p>
+<p id="p-291">Nia pressed the key.</p>
+<p id="p-292">The screen lit up.</p>
+<p id="p-293">“Dawn Code,” she said. “I need ten seconds.”</p>
+<p id="p-294">“How long have you got?” Eli asked.</p>
+<p id="p-295">“Ten. After that, the Choir will find the signal,” Nia said.</p>
+<p id="p-296">The crawler dropped from the ceiling.</p>
+<p id="p-297">Eli fired his pistol. The bolt struck it, but the creature kept coming. Nia fired too. The crawler fell.</p>
+<p id="p-298">Then another appeared.</p>
+<p id="p-299">The Choir was fighting them now. It did not want to lose the key.</p>
+<p id="p-300">A crawler struck Eli across the side. He fell against the console.</p>
+<p id="p-301">Nia’s screen showed a line of blue light moving across the city. The Dawn Code was being sent.</p>
+<p id="p-302">“It’s working,” she said.</p>
+<p id="p-303">The singing changed.</p>
+<p id="p-304">For a moment, it sounded like rain.</p>
+<p id="p-305">Then it stopped.</p>
+<p id="p-306">Outside, Brayden heard it.</p>
+<p id="p-307">He looked up at the largest ship. The blue light around it flickered.</p>
+<p id="p-308">“Now!” Brayden shouted.</p>
+<p id="p-309">He fired the cannon.</p>
+<p id="p-310">The shell struck the ship.</p>
+<p id="p-311">This time, the ship screamed.</p>
+<p id="p-312">The sound was so large that the windows of Relay 9 cracked. The ship began to fall. Other ships followed it. Blue beams went out across the city like dying stars.</p>
+<h4 class="sub">The Choir Ship</h4>
+<p id="p-313">Brayden fired again.</p>
+<p id="p-314">A crawler grabbed his leg.</p>
+<p id="p-315">He fell to one knee. Blood ran down his pant leg. He did not care. He fired the machine gun until the barrel grew hot.</p>
+<p id="p-316">Then something struck the door behind him. It opened.</p>
+<p id="p-317">Eli was dragged through it, blood running from a wound in his side. White roots wrapped around his arms and pulled him toward the street.</p>
+<p id="p-318">“Brayden!” Eli said.</p>
+<p id="p-319">Eli tried to speak. His mouth moved, but the words came out wrong.</p>
+<p id="p-320">“Brayden,” said the Choir. “Come home.”</p>
+<p id="p-321">Eli’s eyes turned white. He smiled.</p>
+<p id="p-322">Brayden raised his pistol.</p>
+<p id="p-323">Nia’s voice came through the radio.</p>
+<p id="p-324">“Brayden, don’t!”</p>
+<p id="p-325">Eli looked at him. For one second, his face was his own.</p>
+<p id="p-326">Then the white network moved under his skin.</p>
+<p id="p-327">Brayden fired.</p>
+<p id="p-328">The shot struck Eli in the chest. Blood ran down his shirt. White fluid followed it. Eli fell against Mule. His body broke apart around the impact, and the Choir screamed through every speaker in the city.</p>
+<p id="p-329">Brayden stood with the pistol in his hand. He did not lower it.</p>
+<p id="p-330">“I’m sorry,” Brayden said.</p>
+<p id="p-331">Nia’s voice came through the radio.</p>
+<p id="p-332">“The code is almost done. If that ship stays, the Choir will send the signal back. Brayden, we need you.”</p>
+<p id="p-333">Brayden looked at Eli’s body. Then he looked at the ship.</p>
+<p id="p-334">He ran to Mule’s turret.</p>
+<p id="p-335">He loaded the tank’s last shell. The white network was touching his hands. He saw his mother. He saw Owen. He saw every person he had lost.</p>
+<p id="p-336">Then he saw Eli.</p>
+<p id="p-337">He fired the cannon.</p>
+<p id="p-338">The blast threw him into the street.</p>
+<p id="p-339">The largest ship came down around Mule. Fire filled the sky. Brayden lay on the ground, covered in dust and blood.</p>
+<p id="p-340">For a moment, he could not move.</p>
+<p id="p-341">Then he heard Nia’s voice.</p>
+<p id="p-342">“Brayden!” Nia said.</p>
+<p id="p-343">He tried to stand.</p>
+<p id="p-344">A white root whipped around his side and tore through his uniform. He screamed. Blood filled his boot.</p>
+<p id="p-345">He got up.</p>
+<p id="p-346">The Dawn Code was still broadcasting. Other cities might hear it.</p>
+<p id="p-347">Brayden looked at the burning ship.</p>
+<p id="p-348">“I’m still here,” Brayden said.</p>
+<p id="p-349">Nia pulled him through the relay doors. The blast threw them both inside. Brayden lost consciousness.</p>
+<h3 id="ch7" class="chapter">Chapter Seven: What We Carry</h3>
+<p id="p-350">Brayden woke in the transmitter room.</p>
+<p id="p-351">Nia was beside him. Her radio pack was broken. Her hands were wrapped in bandages.</p>
+<p id="p-352">“Brayden?” she said. “Are you all right?”</p>
+<p id="p-353">He looked at his hands. White lines moved under his skin. They were not scars. They were the Choir’s mark.</p>
+<p id="p-354">“No,” Brayden said. “But I’m here.”</p>
+<p id="p-355">They went outside. Mule was wrecked. Only a burning shape remained in the street. The largest ship was broken above it. Smoke covered everything.</p>
+<p id="p-356">Eli was gone.</p>
+<p id="p-357">Nia found his helmet near the relay doors. Inside was a piece of paper.</p>
+<p id="p-358">Eli, it said. Don’t answer the singing. Keep your name. Tell them what happened.</p>
+<p id="p-359">Brayden sat down on the curb.</p>
+<p id="p-360">Nia sat beside him.</p>
+<p id="p-361">“I’m sorry,” she said.</p>
+<p id="p-362">“Don’t be sorry,” Brayden said. “I killed him.”</p>
+<p id="p-363">Nia looked at him.</p>
+<p id="p-364">“You had to.”</p>
+<p id="p-365">“You don’t have to say it like that,” Brayden said.</p>
+<p id="p-366">“It’s what happened,” Nia said.</p>
+<p id="p-367">They picked up the radio. Nia turned it on. The Dawn Code was still broadcasting.</p>
+<p id="p-368">“Other cities,” she said. “If they heard it, they know.”</p>
+<p id="p-369">They sent the message again. Then they sent it to every radio frequency they could find.</p>
+<p id="p-370">Some cities answered.</p>
+<p id="p-371">Some did not.</p>
+<p id="p-372">Weeks passed. Brayden and Nia traveled through the ruins. They found other survivors. They warned them about the silver seeds and the Hollowed and the voices.</p>
+<p id="p-373">They found a group of survivors in an old shopping center. There were thirty of them. Some had been Hollowed and then freed by the Dawn Code. Some had never been infected at all. A woman named Mara carried a baby wrapped in a red blanket. An old man carried a radio he had saved from his workshop.</p>
+<h4 class="sub">The Hollowed</h4>
+<p id="p-374">Brayden told them about Eli.</p>
+<p id="p-375">He told them about the tank. He told them about the holes in the armor. He told them about the white roots and the black ships. He told them about his mother’s voice and Eli’s voice and the way the Choir used the people you loved.</p>
+<p id="p-376">When he finished, no one spoke.</p>
+<p id="p-377">Mara looked at the baby.</p>
+<p id="p-378">“Can you bring him back?” she asked.</p>
+<p id="p-379">Brayden shook his head.</p>
+<p id="p-380">The old man with the radio looked down. He had lost his son in the first week. He did not want to lose another person to a story.</p>
+<p id="p-381">Brayden did not tell them that everything would be fine. He did not tell them that Eli was a hero. He told them the truth, even the parts that hurt.</p>
+<p id="p-382">“He stayed behind so we could send the warning,” Brayden said. “But he didn’t want to be alone. He wanted me there.”</p>
+<p id="p-383">Mara sat beside him.</p>
+<p id="p-384">“Then we won’t leave you alone,” she said.</p>
+<p id="p-385">That night, Brayden wrote Eli’s name at the top of the survivors’ radio log. He wrote it until his hand hurt.</p>
+<p id="p-386">Brayden still heard singing at night. Sometimes it was Eli’s voice. Sometimes it was his mother’s. Sometimes it was his own voice, saying things he had never said.</p>
+<p id="p-387">He learned to keep his name.</p>
+<p id="p-388">He learned to say it out loud.</p>
+<p id="p-389">“Brayden Workman,” he would say. “I am here. I am human.”</p>
+<p id="p-390">One night, he found a silver seed in his pocket.</p>
+<p id="p-391">He did not remember picking it up.</p>
+<p id="p-392">He held it in his hand. It was warm. It whispered his name.</p>
+<p id="p-393">Brayden crushed it under his heel. The sound was small and wet.</p>
+<p id="p-394">Then every radio in the shopping center turned on at once.</p>
+<p id="p-395">Eli’s voice came through them.</p>
+<p id="p-396">“Brayden,” it said. “You left me.”</p>
+<p id="p-397">Brayden looked at Nia. Nia looked at him.</p>
+<p id="p-398">For a moment, he could not tell whether the voice was real.</p>
+<p id="p-399">Then he said his name.</p>
+<p id="p-400">“Brayden Workman.”</p>
+<p id="p-401">The radios went silent. For a moment, the singing disappeared.</p>
+<p id="p-402">He checked his side in the mirror. The wound had healed badly. A white line ran from his ribs toward his shoulder. When he touched it, the skin pulled tight, as if something underneath was moving.</p>
+<p id="p-403">He did not tell Nia.</p>
+<p id="p-404">He stood in front of the mirror until the face looking back at him stopped changing.</p>
+<p id="p-405">Then he left the room. Nia followed him outside.</p>
+<p id="p-406">One year later, they stood on a hill outside a new city. The city had walls. The walls had lights. People were moving inside them.</p>
+<p id="p-407">In the sky, a black shape moved between the clouds.</p>
+<p id="p-408">A ship.</p>
+<p id="p-409">Brayden’s hand tightened around Nia’s.</p>
+<p id="p-410">Then another light appeared.</p>
+<p id="p-411">And another.</p>
+<p id="p-412">Not alien lights.</p>
+<p id="p-413">Human lights.</p>
+<p id="p-414">People were answering the warning.</p>
+<p id="p-415">Brayden looked at the ruined city in the distance. He thought of Eli, of Owen, of his mother, of every person the Choir had taken.</p>
+<p id="p-416">He did not feel angry anymore.</p>
+<p id="p-417">He felt tired.</p>
+<p id="p-418">But he felt alive.</p>
+<p id="p-419">“Nia,” he said.</p>
+<p id="p-420">“Yes?” Nia said.</p>
+<p id="p-421">“What do we tell them?” Brayden asked.</p>
+<p id="p-422">Nia looked at the city.</p>
+<p id="p-423">“The truth.”</p>
+<p id="p-424">“The whole truth?” Brayden asked.</p>
+<p id="p-425">“The whole truth,” Nia said.</p>
+<p id="p-426">Brayden took a breath.</p>
+<p id="p-427">“Then we tell them,” he said. “We tell them about the tank. We tell them about Eli. We tell them about the singing. And we tell them that humanity did not end here.”</p>
+<p id="p-428">Nia smiled.</p>
+<p id="p-429">Below them, the new city lights came on one by one.</p>
+<p id="p-430">Nia took out the radio. Brayden held it with both hands.</p>
+<p id="p-431">“This is Brayden Workman,” he said. “And this is Nia. We are alive. We are at the hill outside the new city. If you can hear this, listen carefully.”</p>
+<p id="p-432">He looked at the dark shape in the sky.</p>
+<p id="p-433">“Do not pick up silver seeds. Do not follow voices that sound like people you love. If you see someone acting strange, do not let them touch you. Get to a wall. Get to a light. Tell someone your name.”</p>
+<p id="p-434">His voice shook. He kept going.</p>
+<p id="p-435">“My friend Eli stayed behind at Relay 9. I had to kill him. I do not know if he is gone forever. I do know that I chose to save others.”</p>
+<p id="p-436">Nia stood beside him. She did not speak. She did not have to.</p>
+<p id="p-437">Brayden looked at the city below.</p>
+<p id="p-438">“We are not asking you to be brave every minute of every day,” he said. “We are asking you to remember who you are. Say your name. Say the name of someone you love. Keep holding on.”</p>
+<p id="p-439">He pressed the transmit button.</p>
+<p id="p-440">“This is Brayden Workman. I am here. I am human.”</p>
+<p id="p-441">The radio clicked by itself.</p>
+<p id="p-442">A voice came through.</p>
+<p id="p-443">“Brayden Workman.”</p>
+<p id="p-444">It was his own voice.</p>
+<p id="p-445">Then another voice answered.</p>
+<p id="p-446">“Earth is ours now.”</p>
+<p id="p-447">Brayden looked at the black shape in the sky. The white lines under his skin had moved.</p>
+<p id="p-448">For a moment, he could not tell which one was speaking.</p>
+<p id="p-449">Then he said his name again.</p>
+<p id="p-450">“Brayden Workman. I am here. I am human.”</p>
+<p id="p-451">The radio went silent.</p>
+<p id="p-452">The tank was gone.</p>
+<p id="p-453">The city was gone.</p>
+<p id="p-454">Eli was gone.</p>
+<p id="p-455">But Brayden Workman was still there.</p>
+<p id="p-456">And the Choir had not finished with him.</p>
+<h3 id="glossary" class="chapter">Glossary</h3><dl class="glossary">
+<dt>Arc pistol</dt><dd>A fictional weapon that fires blue bolts of energy instead of ordinary bullets.</dd><dt>Arc charge</dt><dd>The energy pack that powers an arc pistol.</dd><dt>Choir</dt><dd>A group of voices joined into one sound. In this story, it is the alien race’s shared mind.</dd><dt>Hollowed</dt><dd>A person who has lost memory, feelings, and sometimes their name because of the Choir.</dd><dt>Signal key</dt><dd>A special key needed to send the Dawn Code through Relay 9.</dd><dt>Dawn Code</dt><dd>A message created to break the Choir’s hold on human minds.</dd><dt>Turret</dt><dd>The rotating part of a tank that holds its guns.</dd><dt>Armor</dt><dd>The thick protective metal around a vehicle.</dd><dt>Transmitter</dt><dd>A device that sends messages through radio or energy signals.</dd><dt>Refugees</dt><dd>People who flee from danger, war, or disaster.</dd><dt>Veyr</dt><dd>The name the aliens use for themselves.</dd></dl>
+    <p class="end">End of The Last Light of Cairn City</p>
+  </main>
+<script>
+(function () {
+  var KEY = "deep-orbit-bookmarks";
+  var slug = "cairn-city";
+  var paras = Array.prototype.slice.call(document.querySelectorAll("main p[id^='p-']"));
+  if (!paras.length) return;
+  function readAll() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function writeAll(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function currentIndex() {
+    var best = 0;
+    for (var i = 0; i < paras.length; i++) {
+      if (paras[i].getBoundingClientRect().top < window.innerHeight * 0.4) best = i; else break;
+    }
+    return best;
+  }
+  function toast(msg) {
+    var t = document.createElement("div");
+    t.className = "bm-toast"; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add("bm-hide"); }, 1800);
+    setTimeout(function () { t.remove(); }, 2300);
+  }
+  var btn = document.createElement("button");
+  btn.className = "bm-btn"; btn.type = "button";
+  btn.setAttribute("aria-label", "Bookmark this spot");
+  document.body.appendChild(btn);
+  var resume = document.createElement("button");
+  resume.className = "bm-resume"; resume.type = "button";
+  var tocEl = document.querySelector("nav.toc");
+  if (tocEl) tocEl.parentNode.insertBefore(resume, tocEl);
+  function refresh() {
+    var mark = readAll()[slug];
+    if (mark && paras[mark.i]) {
+      resume.style.display = "block";
+      resume.textContent = "Continue from your bookmark (" + mark.d + ")";
+      btn.textContent = "Move bookmark here";
+    } else {
+      resume.style.display = "none";
+      btn.textContent = "Bookmark this spot";
+    }
+  }
+  btn.addEventListener("click", function () {
+    var o = readAll();
+    o[slug] = { i: currentIndex(), d: new Date().toLocaleString() };
+    writeAll(o); refresh(); toast("Bookmark saved");
+  });
+  resume.addEventListener("click", function () {
+    var mark = readAll()[slug];
+    if (mark && paras[mark.i]) paras[mark.i].scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
