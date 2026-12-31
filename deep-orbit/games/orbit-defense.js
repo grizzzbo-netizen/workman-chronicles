@@ -1,4 +1,4 @@
-/* Orbit Defense: a Deep Orbit incremental shooter. Protect the Ember Reach from the Reach swarm and the Ilvani.
+/* Orbit Defense: a Dark Frontier incremental shooter. Protect the Ember Reach from the Reach swarm and the Ilvani.
    Kestrite is gathered in battle, spent on upgrades in the Hangar, and saved in this browser. */
 (function () {
   'use strict';
@@ -696,7 +696,7 @@
     var canEndless = save.campaignClear;
     setOverlay(
       '<div class="og-panel">' +
-      '<div class="og-kicker">DEEP ORBIT</div>' +
+      '<div class="og-kicker">THE DARK FRONTIER</div>' +
       '<h2 class="og-title">Orbit Defense</h2>' +
       '<p class="og-lead">' + (msg || 'The Reach swarm is climbing toward the planet. Hold the orbit. Gather the kestrite that falls from the wreckage and spend it in the Hangar on your warship.') + '</p>' +
       '<div class="og-row">' +
